@@ -4,7 +4,7 @@
 
 A patient signs in through CareID, reads information held by participating organisations, and chooses when to share a record or submit a claim. This repository includes the patient hub, the verification registry, and separate interfaces and APIs for the participating providers.
 
-[Try CareRelay’s fictional claim workflow](https://project-workflow-demos.vercel.app/#carerelay)
+[Try CareRelay’s fictional claim workflow](https://project-demos.vercel.app/#carerelay)
 
 ## What runs where
 
