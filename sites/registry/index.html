@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alderbrook Care Registry</title>
+  <meta name="description" content="The trust registry of Alderbrook's care providers: verified listings, signing keys and CareID patient verification. A fictional demo.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+  <script type="module" src="sections.js"></script>
+  <script type="module" src="js/verification-desk.js"></script>
+</head>
+<body>
+  <p class="demo-band" id="demo-note">This is a fictional demo site.</p>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./">
+        <svg class="crest" viewBox="0 0 48 48" aria-hidden="true"><path class="seal-edge" d="M47.0 24.0L44.4 26.3L46.4 29.1L43.3 30.8L44.7 34.0L41.4 34.9L42.0 38.3L38.5 38.5L38.3 42.0L34.9 41.4L34.0 44.7L30.8 43.3L29.1 46.4L26.3 44.4L24.0 47.0L21.7 44.4L18.9 46.4L17.2 43.3L14.0 44.7L13.1 41.4L9.7 42.0L9.5 38.5L6.0 38.3L6.6 34.9L3.3 34.0L4.7 30.8L1.6 29.1L3.6 26.3L1.0 24.0L3.6 21.7L1.6 18.9L4.7 17.2L3.3 14.0L6.6 13.1L6.0 9.7L9.5 9.5L9.7 6.0L13.1 6.6L14.0 3.3L17.2 4.7L18.9 1.6L21.7 3.6L24.0 1.0L26.3 3.6L29.1 1.6L30.8 4.7L34.0 3.3L34.9 6.6L38.3 6.0L38.5 9.5L42.0 9.7L41.4 13.1L44.7 14.0L43.3 17.2L46.4 18.9L44.4 21.7Z"/><circle class="seal-ring" cx="24" cy="24" r="16.5"/><path class="tick" d="m17 24.5 4.6 4.6L31.5 19"/></svg>
+        <span><strong>Alderbrook Care Registry</strong><small>Trust registry · CareID</small></span>
+      </a>
+      <div class="head-actions">
+        <a class="head-link" id="hub-link" href="https://hub.care.example.invalid">Patient hub</a>
+        <a class="head-link staff-link" href="#signin">Staff sign in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="intro-heading">
+      <div class="intro-text">
+        <p class="eyebrow">Public register · Civic Hall, Alderbrook</p>
+        <h1 id="intro-heading">Alderbrook Care Registry</h1>
+        <p class="lede">The public list of verified care providers in Alderbrook, and the home of CareID sign-in.</p>
+        <p class="hero-buttons">
+          <a class="cta" id="hub-cta" href="https://hub.care.example.invalid">Sign in with CareID at the patient hub</a>
+          <a class="cta ghost staff-link" href="#signin">Staff sign in</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="about" data-tab="About" class="panel facts" aria-labelledby="about-heading">
+      <h2 id="about-heading">About the registry</h2>
+      <p class="hint">Every hospital, clinic, pharmacy, laboratory and insurer in the CareRelay network is entered here under certificate, with its licence, its website and the public key it signs its messages with. Anyone, person or agent, can check a site or a signed message before trusting it.</p>
+      <dl>
+        <dt>What we do</dt><dd id="fact-role"></dd>
+        <dt>Address</dt><dd id="fact-address"></dd>
+        <dt>Phone</dt><dd id="fact-phone"></dd>
+        <dt>Hours</dt><dd id="fact-hours"></dd>
+        <dt>Listing</dt><dd id="fact-listing"></dd>
+        <dt>Privacy</dt><dd id="fact-privacy"></dd>
+        <dt>Keys</dt><dd>CareID public key: <a href=".well-known/jwks.json">/.well-known/jwks.json</a>. Provider keys: in each listing of the registry API.</dd>
+        <dt>Read more</dt><dd><a href="careid.html">How CareID sign-in works</a> · <a href="how.html">How verification works</a></dd>
+      </dl>
+    </section>
+
+    <section id="stats" data-tab="Register" class="stats" aria-labelledby="stats-heading">
+      <h2 id="stats-heading" class="visually-hidden">Register statistics</h2>
+      <dl id="stat-list" class="stat-list"></dl>
+    </section>
+
+    <section id="directory" data-tab="Register" class="panel" aria-labelledby="directory-heading">
+      <div class="panel-head">
+        <h2 id="directory-heading">Register of certificates</h2>
+        <p id="dir-summary" class="summary" role="status">Loading the register…</p>
+      </div>
+      <p id="data-note" class="data-note" role="status" hidden></p>
+      <form id="dir-form" class="filters" role="search">
+        <div id="dir-types" class="chips" role="group" aria-label="Filter by type"></div>
+        <label class="visually-hidden" for="dir-name">Search by name</label>
+        <input id="dir-name" name="name" type="search" maxlength="80" placeholder="Search by name" autocomplete="off">
+      </form>
+      <ul id="dir-list" class="cards"></ul>
+      <p class="hint fine">Key fingerprint: the first 16 bytes of the SHA-256 JWK thumbprint (RFC 7638) of the provider's public key, computed in your browser.</p>
+    </section>
+
+    <div class="two-col">
+      <section id="check" data-tab="Check a site" class="panel check" aria-labelledby="check-heading">
+        <h2 id="check-heading">Check a site</h2>
+        <p class="hint">Paste the address of a site or agent network that says it is a care provider. Only an exact match with a verified listing counts.</p>
+        <form id="check-form" class="form" novalidate>
+          <label for="check-origin">Site address</label>
+          <input id="check-origin" name="origin" type="text" inputmode="url" maxlength="200" placeholder="https://hospital.care.example.invalid" autocomplete="off" spellcheck="false" aria-describedby="check-error" required>
+          <p id="check-error" class="error" role="alert"></p>
+          <button type="submit">Check this site</button>
+        </form>
+        <div id="check-result" class="check-result" aria-live="polite" hidden></div>
+      </section>
+
+      <section id="verify" data-tab="Check a site" class="panel" aria-labelledby="verify-heading">
+        <h2 id="verify-heading">Verify a signed message</h2>
+        <details class="more">
+          <summary>More about this</summary>
+          <p class="hint">Paste a compact JWS (three dot-separated parts) and choose who claims to have signed it. The ES256 signature is checked in your browser against that provider's registered public key. Nothing is sent anywhere.</p>
+        </details>
+        <form id="jws-form" class="form" novalidate>
+          <label for="jws-provider">Signed by</label>
+          <select id="jws-provider" name="provider"></select>
+          <label for="jws-input">Signed message (JWS)</label>
+          <textarea id="jws-input" name="jws" rows="4" maxlength="20000" spellcheck="false" autocomplete="off" aria-describedby="jws-error" placeholder="eyJhbGciOiJFUzI1NiIs…"></textarea>
+          <p id="jws-error" class="error" role="alert"></p>
+          <button id="jws-submit" type="submit">Verify signature</button>
+        </form>
+        <div id="jws-result" class="check-result" aria-live="polite" hidden></div>
+      </section>
+    </div>
+
+    <section id="changelog" data-tab="Ledger" class="panel" aria-labelledby="changelog-heading">
+      <h2 id="changelog-heading">Ledger of registry decisions</h2>
+      <p class="hint">Every listing, suspension and key change is a published decision, newest first.</p>
+      <div class="table-scroll">
+        <table class="ledger">
+          <thead><tr><th scope="col">Entry</th><th scope="col">Date</th><th scope="col">Decision</th></tr></thead>
+          <tbody id="changelog-list"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="signin" data-tab="Staff sign in" data-staff-hide class="panel signin" aria-labelledby="signin-heading">
+      <div class="panel-head">
+        <h2 id="signin-heading">Staff sign in</h2>
+        <p class="hint">For registry staff only. The verification desk opens after you sign in.</p>
+      </div>
+      <form id="desk-form" class="form desk-form" autocomplete="off">
+        <label for="desk-code">Staff code</label>
+        <input id="desk-code" name="code" type="password" maxlength="120" required autocomplete="off" spellcheck="false">
+        <p class="hint demo-codes">Demo staff code: <code>browser-fixture-only</code></p>
+        <p id="desk-error" class="error" role="alert"></p>
+        <button type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="desk" data-tab="Verification desk" data-staff-only class="panel desk workspace" aria-labelledby="desk-heading" hidden>
+      <h2 id="desk-heading" class="visually-hidden">Verification desk</h2>
+      <div id="staff-panel" class="steps" hidden>
+        <div class="ws-top">
+          <span id="desk-status" class="summary" role="status">Signed out.</span>
+          <button id="desk-lock" type="button" class="small ghost">Sign out</button>
+        </div>
+        <section data-step="applications" data-title="Applications">
+          <p class="hint">Patients add allergies, conditions, medicines and vaccinations to their CareID profile themselves. When they upload a document as evidence, the item waits here for a registry clerk.</p>
+          <ul id="desk-list" class="pick-list"></ul>
+          <p class="step-help">Pick an application to check.</p>
+        </section>
+        <section data-step="check" data-title="Check">
+          <div id="desk-detail" class="desk-detail"></div>
+          <button type="button" id="desk-check-next" class="step-next">Evidence checked: next</button>
+          <p class="step-help">Open the document and compare it with what the patient wrote.</p>
+        </section>
+        <section data-step="decide" data-title="Approve or reject">
+          <p id="desk-chosen" class="note-box"></p>
+          <label for="desk-note">Note (needed to reject)</label>
+          <input id="desk-note" name="note" type="text" maxlength="300" autocomplete="off">
+          <button type="button" id="desk-approve" class="step-next">Approve: mark verified</button>
+          <p class="step-help">Providers see an item only when the patient shares it. A rejected item stays with the patient, with your note.</p>
+          <p class="links step-links"><button type="button" id="desk-reject" class="link-btn">Reject with this note</button></p>
+          <p id="desk-note-error" class="error" role="alert"></p>
+        </section>
+        <div class="ws-done">
+          <p id="desk-result" class="note-box" role="status"></p>
+          <button type="button" id="desk-next-item" class="step-next" hidden>Next application</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" data-tab="Ask" class="assistant panel" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the Alderbrook Care Registry</h2>
+      <p class="st-intro">Ask about the register, check whether a site is a verified provider, or learn how CareID works.</p>
+      <div class="st-chips" role="group" aria-label="Suggested questions" hidden>
+        <button type="button" class="st-chip" data-ask="Which providers are verified in the register?">Which providers are verified in the register?</button>
+        <button type="button" class="st-chip" data-ask="How does CareID sign-in work?">How does CareID sign-in work?</button>
+        <button type="button" class="st-chip" data-ask="Is Willow Street Family Clinic a verified provider?">Is Willow Street Family Clinic a verified provider?</button>
+      </div>
+      <details class="more">
+        <summary>How the assistant works</summary>
+        <p>The assistant searches the directory, checks whether a site is a verified provider and explains CareID. It never sees a password or a CareID token.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      </details>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Part of CareRelay, an Open Agentic Web demo. Every organisation, person and number here is fictional. Agent network: <code>/alderbrook_care_registry</code>.</p>
+  </footer>
+</body>
+</html>

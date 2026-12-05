@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "oakfield_24h_pharmacy"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

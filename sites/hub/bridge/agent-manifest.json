@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "carerelay_patient_hub"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

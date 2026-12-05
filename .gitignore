@@ -1,0 +1,14 @@
+.tools/
+node_modules/
+.vercel/
+*.log
+.DS_Store
+
+# Operator-only deployment material
+.env
+.env.*
+!.env.example
+deployment.local.json
+deployment-private/
+*.pem
+*.key

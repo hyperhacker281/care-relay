@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clearpath Diagnostics</title>
+  <meta name="description" content="Clearpath Diagnostics: the blood tests and imaging we offer, our sites and opening hours, and how to get a test and your results. A fictional demo.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0d0f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+  <script type="module" src="sections.js"></script>
+</head>
+<body>
+  <p class="demo-band" id="demo-note">This is a fictional demo site.</p>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="3" fill="none" stroke-width="1.6"/><path d="M4 18h5l2.5-8 4 14 3-10 2 4H28" fill="none" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span class="brand-name">CLEARPATH<span>/diagnostics</span></span>
+      </a>
+      <div class="head-actions">
+        <a class="head-link" id="hub-link" href="https://hub.care.example.invalid">Patient hub</a>
+        <a class="head-link staff-link" href="#signin">Staff sign in</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Lab-white</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="intro-heading">
+      <div class="intro-text">
+        <p class="eyebrow"><span class="led" aria-hidden="true"></span>LAB &amp; IMAGING · ALDERBROOK</p>
+        <h1 id="intro-heading">Clearpath Diagnostics</h1>
+        <p class="lede">Blood tests and imaging with clear preparation, and results only where you sign in.</p>
+        <p class="hero-buttons">
+          <a class="btn" id="hub-cta" href="https://hub.care.example.invalid">Sign in with CareID at the patient hub</a>
+          <a class="btn ghost staff-link" href="#signin">Staff sign in</a>
+        </p>
+        <p id="data-note" class="data-note" role="status" hidden></p>
+      </div>
+    </section>
+
+    <section id="about" data-tab="About" class="panel" aria-labelledby="about-heading">
+      <div class="panel-head">
+        <h2 id="about-heading">About Clearpath</h2>
+        <p class="hint">A diagnostics lab with three sites in Alderbrook and a home-collection service. Your doctor sends us the order, you book a visit in your patient hub, and the result goes back to your hub and your doctor, nowhere else.</p>
+      </div>
+      <dl class="contact">
+        <dt>Orders</dt><dd id="fact-orders"></dd>
+        <dt>Results</dt><dd id="fact-results"></dd>
+      </dl>
+      <p class="disclaimer"><span class="tag">NOTE</span> <span id="fact-disclaimer"></span></p>
+    </section>
+
+    <section id="tests" data-tab="What we offer" class="panel" aria-labelledby="tests-heading">
+      <div class="panel-head">
+        <h2 id="tests-heading">Tests we offer</h2>
+        <p class="hint">Prices per test, with how to prepare. You can claim LAB- tests from your insurer in your patient hub; CPD- tests are self-pay.</p>
+      </div>
+      <div id="tests-filter" class="chips" role="group" aria-label="Filter the tests"></div>
+      <p id="tests-count" class="count" role="status"></p>
+      <div id="tests-list" class="test-grid"></div>
+      <details class="more">
+        <summary>How to read a report (an example)</summary>
+        <p class="hint">A made-up example, not anyone's result. Your real reports appear only in your CareRelay hub.</p>
+        <div id="report-tabs" class="chips" role="group" aria-label="Example report"></div>
+        <div id="report-sheet" class="printout"></div>
+      </details>
+    </section>
+
+    <section id="sites" data-tab="Visit us" class="panel" aria-labelledby="sites-heading">
+      <div class="panel-head">
+        <h2 id="sites-heading">Sites, hours and home collection</h2>
+      </div>
+      <div id="sites-list" class="site-grid"></div>
+      <h3 class="sub">Home collection <span class="fee">+<span id="home-fee"></span></span></h3>
+      <p id="fact-home" class="hint"></p>
+      <div class="table-scroll">
+        <table class="grid-table">
+          <caption class="visually-hidden">Home-collection areas, days and time windows</caption>
+          <thead><tr><th scope="col">Area</th><th scope="col">Days</th><th scope="col">Windows</th></tr></thead>
+          <tbody id="areas-rows"></tbody>
+        </table>
+      </div>
+      <dl class="contact">
+        <dt>Main site</dt><dd id="fact-address"></dd>
+        <dt>Phone</dt><dd id="fact-phone"></dd>
+        <dt>Walk-ins</dt><dd id="fact-walkin"></dd>
+      </dl>
+    </section>
+
+    <section id="care" data-tab="Get care" class="panel" aria-labelledby="care-heading">
+      <div class="panel-head">
+        <h2 id="care-heading">How to get a test here</h2>
+        <p class="hint">Patients never sign in on this page. Everything personal happens in your own patient hub, with CareID.</p>
+      </div>
+      <ol class="care-steps">
+        <li><span class="care-n">1</span><div><h3>Sign in with CareID</h3><p>Open the patient hub and sign in. Your doctor's order is waiting there once they send it.</p></div></li>
+        <li><span class="care-n">2</span><div><h3>Book a visit</h3><p>Say which test. The hub finds a free time at one of our sites or at your home, and tells you how to prepare.</p></div></li>
+        <li><span class="care-n">3</span><div><h3>Come to your visit</h3><p>Your result and the bill appear in your hub. The bill waits in your claim basket and you choose what to send to your insurer.</p></div></li>
+      </ol>
+      <p class="hero-buttons"><a class="btn" id="care-cta" href="https://hub.care.example.invalid">Sign in with CareID at the patient hub</a></p>
+      <details class="more">
+        <summary>What happens to your sample</summary>
+        <p id="fact-claims"></p>
+      </details>
+    </section>
+
+    <section id="signin" data-tab="Staff sign in" data-staff-hide class="panel signin" aria-labelledby="signin-heading">
+      <div class="panel-head">
+        <h2 id="signin-heading">Staff sign in</h2>
+        <p class="hint">For laboratory staff only. Nothing is shown until you sign in.</p>
+      </div>
+      <form id="staff-form" class="form">
+        <label for="staff-code">Staff code</label>
+        <input id="staff-code" name="code" type="password" maxlength="64" autocomplete="off" required>
+        <p class="hint demo-codes">Demo staff code: <code id="staff-demo-code"></code></p>
+        <p id="staff-error" class="error" role="alert"></p>
+        <button type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="workspace" data-tab="Lab workspace" data-staff-only class="panel workspace" aria-labelledby="ws-heading" hidden>
+      <h2 id="ws-heading" class="visually-hidden">Lab workspace</h2>
+      <div id="staff-panel" class="steps" hidden>
+        <div class="ws-top">
+          <span id="staff-message" role="status"></span>
+          <button id="staff-lock" type="button" class="small ghost">Sign out</button>
+        </div>
+        <section data-step="today" data-title="Today's bookings">
+          <form id="desk-form" class="form">
+            <label for="desk-date">Day</label>
+            <input id="desk-date" name="date" type="date">
+            <button type="submit" class="small">Show bookings</button>
+            <p id="desk-message" class="hint" role="status"></p>
+          </form>
+          <ul id="desk-rows" class="pick-list"></ul>
+          <p class="step-help">Pick a booking to start.</p>
+        </section>
+        <section data-step="collect" data-title="Collect sample">
+          <div id="desk-detail" class="desk-detail" hidden>
+            <h3 id="desk-title" class="sub"></h3>
+            <div id="desk-shared"></div>
+          </div>
+          <p id="desk-state" class="error" role="alert"></p>
+          <button type="button" id="desk-collect-next" class="step-next" data-step-next="Collected">Sample collected: next</button>
+          <p class="step-help">Label the tube at the patient's side. For imaging, confirm the scan is done.</p>
+        </section>
+        <form id="desk-report" class="form">
+          <section data-step="results" data-title="Enter results">
+            <div id="desk-fields" class="result-fields"></div>
+            <label for="desk-note">Note (optional)</label>
+            <input id="desk-note" name="note" maxlength="600">
+            <label for="desk-file">Report file: PDF, PNG or JPEG up to 5 MB (optional; without one a PDF is written)</label>
+            <input id="desk-file" name="file" type="file" accept="application/pdf,image/png,image/jpeg">
+            <button type="button" id="desk-results-next" class="step-next" data-step-next="Entered">Next: check and release</button>
+            <p class="step-help">Nothing leaves the lab until the next step.</p>
+          </section>
+          <section data-step="release" data-title="Release">
+            <p class="note-box">The report goes to the patient's hub and to the ordering doctor. The bill goes to the patient's claim basket: insurance is handled by the patient.</p>
+            <p id="desk-error" class="error" role="alert"></p>
+            <button id="desk-submit" type="submit" class="step-next">Release report</button>
+            <p class="step-help">A correction later creates a new version.</p>
+            <div id="desk-reports"></div>
+          </section>
+        </form>
+        <div class="ws-done">
+          <p id="desk-released" class="note-box" role="status"></p>
+          <button type="button" id="desk-next-visit" class="step-next" hidden>Next booking</button>
+        </div>
+        <details class="more">
+          <summary>Orders and older bookings</summary>
+          <h3 class="sub">Incoming orders</h3>
+          <div class="table-scroll">
+            <table class="grid-table">
+              <thead><tr><th scope="col">Order</th><th scope="col">Patient</th><th scope="col">Tests</th><th scope="col">From</th><th scope="col">Note</th><th scope="col">Received (UTC)</th></tr></thead>
+              <tbody id="staff-orders"></tbody>
+            </table>
+          </div>
+          <h3 class="sub">Collections</h3>
+          <div class="table-scroll">
+            <table class="grid-table">
+              <thead><tr><th scope="col">Booking</th><th scope="col">Order</th><th scope="col">Patient</th><th scope="col">Tests</th><th scope="col">When</th><th scope="col">Where</th><th scope="col">Status</th></tr></thead>
+              <tbody id="staff-bookings"></tbody>
+            </table>
+          </div>
+          <h3 class="sub">Result entry for older orders</h3>
+          <form id="result-form" class="form">
+            <p id="result-empty" class="hint">No order has a collected sample waiting for a result.</p>
+            <label for="result-order">Order</label>
+            <select id="result-order" name="orderCode"></select>
+            <label for="result-test">Test</label>
+            <select id="result-test" name="testCode"></select>
+            <div id="result-fields" class="result-fields"></div>
+            <p id="result-error" class="error" role="alert"></p>
+            <button type="submit">Release the report</button>
+          </form>
+          <div id="result-confirmation" class="confirmation" hidden></div>
+        </details>
+        <details class="more" id="staff-threads">
+          <summary>Document requests from patients</summary>
+          <p class="hint">A patient asked for a document, for example for their own claim. Reply with the file: it goes back, signed, to the patient's thread in the hub.</p>
+          <button id="threads-load" type="button" class="quiet">Show requests</button>
+          <p id="threads-msg" class="summary" role="status"></p>
+          <ul id="threads-list" class="threads-list"></ul>
+        </details>
+        <details class="more">
+          <summary>Bills log</summary>
+          <p class="hint">Every bill goes to the patient's claim basket. Insurance is handled by the patient; nothing is sent to an insurer from here.</p>
+          <div class="table-scroll">
+            <table class="grid-table">
+              <thead><tr><th scope="col">Bill</th><th scope="col">Patient</th><th scope="col">Service</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Tries</th><th scope="col">Detail</th></tr></thead>
+              <tbody id="staff-claims"></tbody>
+            </table>
+          </div>
+        </details>
+        <details class="more">
+          <summary>Refresh and reset</summary>
+          <p class="toolbar"><button id="staff-refresh" type="button" class="small">Refresh</button> <button id="staff-reset" type="button" class="small warn">Reset demo data</button></p>
+        </details>
+      </div>
+    </section>
+
+    <section id="assistant" data-tab="Ask" class="assistant panel" aria-labelledby="assistant-heading">
+      <div class="panel-head">
+        <p class="channel">CH-08 / ASSISTANT</p>
+        <h2 id="assistant-heading">Ask Clearpath Diagnostics</h2>
+      </div>
+      <p class="st-intro">Ask what a test involves, how to prepare, and when the next free slot is.</p>
+      <div class="st-chips" role="group" aria-label="Suggested questions" hidden>
+        <button type="button" class="st-chip" data-ask="How do I prepare for a fasting blood test?">How do I prepare for a fasting blood test?</button>
+        <button type="button" class="st-chip" data-ask="What is the earliest free slot for a blood test?">What is the earliest free slot for a blood test?</button>
+        <button type="button" class="st-chip" data-ask="Can you collect a sample at my home?">Can you collect a sample at my home?</button>
+      </div>
+      <details class="more">
+        <summary>How the assistant works</summary>
+        <p>The assistant explains tests and how to prepare, finds free slots at our sites or at home, and can ask Meridian Health Mutual whether a test is covered or needs pre-approval. It never sees results or orders: those stay in your CareRelay hub.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. A partner is contacted only after you agree on a card.</p>
+      </details>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Part of CareRelay, an Open Agentic Web demo. Every organisation, test and number here is fictional.</p>
+  </footer>
+</body>
+</html>

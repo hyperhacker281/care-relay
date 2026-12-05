@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alderbrook Donor Circle</title>
+  <meta name="description" content="The Alderbrook Donor Circle: why giving blood matters, how a call reaches you, upcoming sessions and how to become a donor. A fictional demo.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+  <meta name="theme-color" content="#fff8f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10201d" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/theme.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+  <script type="module" src="sections.js"></script>
+</head>
+<body>
+  <p class="demo-band" id="demo-note">This is a fictional demo site.</p>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path class="heart" d="M24 41c-9-6.5-17.5-13-17.5-21.5C6.5 13 11 8.6 16.4 8.8c3.4.1 6 2 7.6 4.9 1.7-3 4.3-4.9 7.7-5 5.4-.1 9.8 4.3 9.8 10.7C41.5 28 33 34.6 24 41z"/>
+          <path class="drop" d="M24 16.5c2.6 3.7 4.7 6.3 4.7 9a4.7 4.7 0 0 1-9.4 0c0-2.7 2.1-5.3 4.7-9z"/>
+        </svg>
+        <span>Alderbrook <em>Donor Circle</em></span>
+      </a>
+      <div class="head-actions">
+        <a class="head-link" id="hub-link" href="https://hub.care.example.invalid">Patient hub</a>
+        <a class="head-link staff-link" href="#signin">Staff sign in</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="intro-heading">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1 id="intro-heading">Alderbrook Donor Circle</h1>
+          <p class="lede">A neighbourhood circle of blood donors: when a hospital runs short of a group, we ask who can give, and only those who say yes are put in touch.</p>
+          <p class="hero-buttons">
+            <a class="cta" id="hub-cta" href="https://hub.care.example.invalid">Sign in with CareID at the patient hub</a>
+            <a class="cta ghost staff-link" href="#signin">Staff sign in</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap stack">
+      <section id="about" data-tab="About" class="panel why" aria-labelledby="about-heading">
+        <h2 id="about-heading">About the circle</h2>
+        <p class="hint">Run with the Alderbrook Blood Centre. Volunteers give blood at community sessions across Alderbrook.</p>
+        <dl class="facts">
+          <dt>The circle</dt><dd id="fact-about"></dd>
+          <dt>Your privacy</dt><dd id="fact-privacy"></dd>
+          <dt>Contact</dt><dd id="fact-contact"></dd>
+        </dl>
+      </section>
+
+      <section id="why" data-tab="Why give blood" class="panel why" aria-labelledby="why-heading">
+        <h2 id="why-heading">Why give blood?</h2>
+        <div class="why-grid">
+          <div class="why-card">
+            <h3>One donation, up to three people</h3>
+            <p>Each whole-blood donation is split into red cells, platelets and plasma at the blood centre, so it can help more than one patient.</p>
+          </div>
+          <div class="why-card">
+            <h3>Rare groups run out first</h3>
+            <p>Only a few neighbours carry AB- or O-. When one of them can give on the right day, a planned operation can go ahead.</p>
+          </div>
+          <div class="why-card">
+            <h3>About an hour, close to home</h3>
+            <p>Sessions run in community halls across Alderbrook with the Alderbrook Blood Centre's nurses. The donation itself takes about ten minutes.</p>
+          </div>
+        </div>
+        <details class="more">
+          <summary>Stickers we hand out</summary>
+          <p class="hint">Recognition is given in person at the session, on the donor card the blood centre keeps. It is never published here.</p>
+          <ul class="badges">
+          <li class="badge badge-1"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="badge-edge" d="M60 6l11 10 15-3 5 14 14 5-3 15 10 11-10 11 3 15-14 5-5 14-15-3-11 10-11-10-15 3-5-14-14-5 3-15L6 60l10-11-3-15 14-5 5-14 15 3z"/></svg><span class="badge-num">1st</span><span class="badge-text">First drop</span><p>Your first donation: a sticker and a thank-you card.</p></li>
+          <li class="badge badge-5"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="badge-edge" d="M60 6l11 10 15-3 5 14 14 5-3 15 10 11-10 11 3 15-14 5-5 14-15-3-11 10-11-10-15 3-5-14-14-5 3-15L6 60l10-11-3-15 14-5 5-14 15 3z"/></svg><span class="badge-num">5th</span><span class="badge-text">Regular</span><p>Five donations: a circle pin for your bag or coat.</p></li>
+          <li class="badge badge-10"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="badge-edge" d="M60 6l11 10 15-3 5 14 14 5-3 15 10 11-10 11 3 15-14 5-5 14-15-3-11 10-11-10-15 3-5-14-14-5 3-15L6 60l10-11-3-15 14-5 5-14 15 3z"/></svg><span class="badge-num">10th</span><span class="badge-text">Lifesaver</span><p>Ten donations: your name on the hall's thank-you wall, if you want it there.</p></li>
+        </ul>
+        </details>
+      </section>
+
+      <section id="journey" data-tab="How a call reaches you" class="panel journey" aria-labelledby="journey-heading">
+        <h2 id="journey-heading">How a call reaches you</h2>
+        <p class="hint" id="fact-calls"></p>
+        <ol class="journey-steps">
+          <li class="journey-step">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path class="hand" d="M14 50V16c0-3 2-5 5-5h26c3 0 5 2 5 5v34z"/><path class="hand" d="M22 24h20M22 32h20M22 40h12"/><path class="hand fill-accent" d="M46 44l4 4 8-10"/></svg>
+            <h3>Sign up</h3><p>Group, area and when you are free. Your contact is kept private.</p>
+          </li>
+          <li class="journey-step">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path class="hand" d="M10 20h44v28H10z"/><path class="hand" d="M10 20l22 16 22-16"/><circle class="fill-accent" cx="50" cy="16" r="7"/></svg>
+            <h3>Invited</h3><p>The hospital needs your group. You see the call on My invitations.</p>
+          </li>
+          <li class="journey-step">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="hand" cx="22" cy="32" r="13"/><circle class="hand" cx="44" cy="32" r="13"/><path class="hand fill-accent" d="M16 32l4 4 8-8"/><path class="hand" d="M39 27l10 10M49 27L39 37"/></svg>
+            <h3>Say yes or no</h3><p>No is always fine. Nobody is told who said no.</p>
+          </li>
+          <li class="journey-step">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path class="hand" d="M32 54c-11-8-21-15-21-26 0-7 5-12 11-12 4 0 8 2 10 6 2-4 6-6 10-6 6 0 11 5 11 12 0 11-10 18-21 26z"/><path class="hand" d="M24 32h16M34 26l6 6-6 6"/></svg>
+            <h3>Contact shared</h3><p>Only after your yes, only to the hospital that asked.</p>
+          </li>
+          <li class="journey-step">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path class="hand fill-accent" d="M32 10c8 11 14 18 14 26a14 14 0 0 1-28 0c0-8 6-15 14-26z"/><path class="hand" d="M26 38c1 3 3 5 6 5"/></svg>
+            <h3>Donate</h3><p>About an hour at a session, ten minutes in the chair, then tea and biscuits.</p>
+          </li>
+        </ol>
+        <p class="hint">Already a volunteer? <a href="volunteer.html">Open My invitations</a> with your volunteer code.</p>
+      </section>
+
+      <section id="sessions" data-tab="Sessions" class="panel" aria-labelledby="sessions-heading">
+        <div class="panel-head">
+          <h2 id="sessions-heading">Upcoming sessions</h2>
+          <label class="filter" for="sessions-area">Show <select id="sessions-area" name="area"></select></label>
+        </div>
+        <p class="hint">Run with the Alderbrook Blood Centre. Walk in during the times shown and bring photo ID.</p>
+        <ul id="sessions-list" class="sessions"></ul>
+      </section>
+
+      <section id="join" data-tab="Become a donor" class="panel join" aria-labelledby="join-heading">
+        <h2 id="join-heading">Become a donor</h2>
+        <p class="hint" id="fact-joining"></p>
+        <ol class="care-steps">
+          <li><span class="care-n">1</span><div><h3>Sign in with CareID</h3><p>Open the patient hub and sign in. It is where your own details live.</p></div></li>
+          <li><span class="care-n">2</span><div><h3>Say you want to give</h3><p>Choose your blood group, area and when you are free. Your contact stays private.</p></div></li>
+          <li><span class="care-n">3</span><div><h3>Wait for a call</h3><p>When your group is needed you see an invitation. You say yes or no, and no is always fine.</p></div></li>
+        </ol>
+        <p class="hero-buttons"><a class="cta" id="care-cta" href="https://hub.care.example.invalid">Sign in with CareID at the patient hub</a></p>
+      </section>
+
+      <section id="signin" data-tab="Staff sign in" data-staff-hide class="panel signin" aria-labelledby="signin-heading">
+        <div class="panel-head">
+          <h2 id="signin-heading">Staff sign in</h2>
+          <p class="hint">For circle coordinators only. Nothing is shown until you sign in.</p>
+        </div>
+        <form id="staff-form" class="form">
+          <label for="staff-code">Staff code</label>
+          <input id="staff-code" name="code" type="password" maxlength="80" autocomplete="off" required>
+          <p class="hint demo-codes">Demo staff code: <code id="staff-demo-code">browser-fixture-only</code></p>
+          <p id="staff-error" class="error" role="alert"></p>
+          <button type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <section id="workspace" data-tab="Circle workspace" data-staff-only class="panel workspace" aria-labelledby="ws-heading" hidden>
+        <h2 id="ws-heading" class="visually-hidden">Circle workspace</h2>
+        <div id="staff-panel" class="steps" hidden>
+          <div class="ws-top">
+            <span id="staff-message" class="summary" role="status">Signed in.</span>
+            <button id="staff-lock" type="button" class="small ghost">Sign out</button>
+          </div>
+          <section data-step="requests" data-title="Open requests">
+            <p class="hint">Calls from the hospital. Contacts are never shown here, only volunteer codes.</p>
+            <ul id="staff-requests" class="pick-list"></ul>
+            <p class="step-help">Pick a request to find volunteers for it.</p>
+          </section>
+          <section data-step="match" data-title="Match volunteers">
+            <p id="match-chosen" class="note-box"></p>
+            <div class="ready-top">
+              <div class="counter" aria-hidden="true">
+                <span id="ready-total" class="counter-number">–</span>
+                <span class="counter-label">neighbours ready to give today</span>
+              </div>
+              <div>
+                <p id="board-summary" class="summary" role="status">Counting the circle…</p>
+                <p id="data-note" class="data-note" role="status" hidden></p>
+                <p class="hint">Counts only. Nobody on this board can be named or contacted from here.</p>
+              </div>
+            </div>
+            <ul id="board-groups" class="tiles" aria-label="Donors ready by blood group"></ul>
+            <h3 class="map-heading">Around Alderbrook</h3>
+            <ul id="area-map" class="area-map" aria-label="Donors ready by area and blood group"></ul>
+            <h3 class="calls-heading">Open calls from the hospital</h3>
+            <ul id="open-calls" class="calls"></ul>
+            <button type="button" id="match-next" class="step-next">Next: invite</button>
+            <p class="step-help">Volunteers whose group and area fit are invited automatically when the hospital's request arrives.</p>
+          </section>
+          <section data-step="invite" data-title="Invite">
+            <div id="invite-detail"></div>
+            <p class="note-box">Invitations went to matching volunteers when the request arrived. A volunteer's contact goes to the hospital only after they say yes, and never shows here.</p>
+            <button type="button" id="invite-simulate" class="step-next" hidden>Simulate replies (demo)</button>
+            <p id="invite-error" class="error" role="alert"></p>
+            <button type="button" id="invite-done" class="step-next">Done: back to requests</button>
+          </section>
+          <details class="more">
+            <summary>Reset the demo</summary>
+            <p class="hint">Removes every request, invitation, reply and new volunteer, and brings back the seed volunteers and sessions.</p>
+            <p class="form-actions"><button id="staff-reset" type="button" class="small warn">Reset demo data</button></p>
+            <p id="staff-reset-status" class="note" role="status"></p>
+          </details>
+        </div>
+      </section>
+
+      <section id="assistant" data-tab="Ask" class="assistant panel" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the Alderbrook Donor Circle</h2>
+        <p class="st-intro">Ask why giving blood matters, how a call reaches you, or when the next session is.</p>
+        <div class="st-chips" role="group" aria-label="Suggested questions" hidden>
+          <button type="button" class="st-chip" data-ask="Why should I give blood?">Why should I give blood?</button>
+          <button type="button" class="st-chip" data-ask="How does a call from the hospital reach me?">How does a call reach me?</button>
+          <button type="button" class="st-chip" data-ask="When is the next donation session?">When is the next donation session?</button>
+        </div>
+        <details class="more">
+          <summary>How the assistant works</summary>
+          <p>The assistant explains the circle and finds sessions. After staff sign in it can also read the board of donors ready now and ask the blood centre about its stock. It never sees any volunteer's contact.</p>
+          <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        </details>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Part of CareRelay, an Open Agentic Web demo. Every organisation, volunteer and number here is fictional. Not medical advice.</p>
+  </footer>
+</body>
+</html>

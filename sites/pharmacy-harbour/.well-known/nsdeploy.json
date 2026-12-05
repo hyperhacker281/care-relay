@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "harbourside_chemist",
+      "front_man": "harbourside_pharmacist",
+      "aliases": [
+        "harbourside_chemist",
+        "harbourside_pharmacist"
+      ],
+      "url": "harbourside_chemist"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

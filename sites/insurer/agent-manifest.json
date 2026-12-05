@@ -1,0 +1,86 @@
+{
+  "brand": "Meridian Health Mutual Assistant",
+  "networks": [
+    {
+      "name": "meridian_health_mutual",
+      "front_man": "insurer_assistant",
+      "hocon": "./meridian_health_mutual.network.json",
+      "description": "Compare Meridian Health Mutual's plans, estimate what a service costs you on each plan, see the in-network providers and learn how claims and pre-approval work.",
+      "tags": [
+        "agentified-website",
+        "health",
+        "insurance",
+        "carerelay"
+      ],
+      "sample_queries": [
+        "Which plan has the lowest deductible, and what does it cost a month?",
+        "I'm on Silver. What would a knee MRI cost me, and do I need pre-approval?",
+        "Compare what I'd pay for 2 specialist visits on Basic, Silver and Gold.",
+        "Is Harbourside Chemist in your network, and is it a verified provider?",
+        "Can you show me my claims and how much of my deductible I've used?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://registry.care.example.invalid",
+    "https://clinic.care.example.invalid",
+    "https://hospital.care.example.invalid",
+    "https://lab.care.example.invalid"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the partner sites in allowed_peers only after the registry lists them as verified and the visitor agrees on a card. Other sites may run this network with the actions its bridge shares."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "meridian_health_mutual",
+    "front_man": "insurer_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#163f3a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "meridian_health_mutual",
+        "front_man": "insurer_assistant",
+        "aliases": [
+          "meridian_health_mutual",
+          "insurer_assistant"
+        ],
+        "url": "meridian_health_mutual"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_insurer_state",
+      "estimate_coverage",
+      "coverage_rules"
+    ]
+  }
+}

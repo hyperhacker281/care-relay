@@ -1,0 +1,73 @@
+# Linden Pharmacy's own backend: its API and its own Postgres. Nothing here is shared with
+# any other CareRelay site. No port is published: the reverse proxy reaches the api, and
+# only the api reaches the database, through the internal-only alias pharmacy-linden-db.
+# DB_PASSWORD, PROVIDER_PRIVATE_JWK (JSON on one line) and STAFF_CODE (demo value
+# browser-fixture-only) come from the deployment environment (the deployment host), never this file.
+# DB isolation: the internal network has the fixed subnet 172.31.6.0/24 and Postgres
+# accepts TCP connections only from it (its own pg_hba.conf, written at start).
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    environment:
+      # pharmacy-linden-db exists only on the internal network, so the api never reaches the
+      # database through the proxy network the deployment host adds (pg_hba would refuse that).
+      DB_HOST: pharmacy-linden-db
+      DB_PORT: "5432"
+      DB_NAME: linden
+      DB_USER: linden
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      PROVIDER_PRIVATE_JWK: ${PROVIDER_PRIVATE_JWK:-}
+      STAFF_CODE: ${STAFF_CODE:-}
+      ALLOWED_ORIGINS: https://pharmacy-linden.care.example.invalid,https://hub.care.example.invalid
+      CARE_ENABLE_DEMO_RESET: ${CARE_ENABLE_DEMO_RESET:-0}
+      PORT: "8080"
+    expose:
+      - "8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - default
+      - pharmacy-linden-internal
+    restart: unless-stopped
+    mem_limit: 160m
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: linden
+      POSTGRES_USER: linden
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    command:
+      - sh
+      - -c
+      - |
+        printf 'local all all trust\nhost all all 172.31.6.0/24 scram-sha-256\n' > /tmp/pg_hba.conf
+        chmod 644 /tmp/pg_hba.conf
+        exec docker-entrypoint.sh postgres -c hba_file=/tmp/pg_hba.conf -c password_encryption=scram-sha-256
+    volumes:
+      - linden-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U linden -d linden"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      pharmacy-linden-internal:
+        aliases:
+          - pharmacy-linden-db
+    restart: unless-stopped
+    mem_limit: 256m
+
+networks:
+  pharmacy-linden-internal:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.31.6.0/24
+
+volumes:
+  linden-data:

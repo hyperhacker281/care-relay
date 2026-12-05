@@ -1,0 +1,28 @@
+[
+  {
+    "id": "CR-1001",
+    "name": "Alex Morgan",
+    "dob": "1984-03-12",
+    "guardianOf": []
+  },
+  {
+    "id": "CR-1002",
+    "name": "Sam Lee",
+    "dob": "1991-07-30",
+    "guardianOf": []
+  },
+  {
+    "id": "CR-1003",
+    "name": "Maria Rossi",
+    "dob": "1958-11-02",
+    "guardianOf": [
+      "CR-1004"
+    ]
+  },
+  {
+    "id": "CR-1004",
+    "name": "Jonas Weber",
+    "dob": "2015-05-21",
+    "guardianOf": []
+  }
+]

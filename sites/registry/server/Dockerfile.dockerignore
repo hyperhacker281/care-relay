@@ -1,0 +1,10 @@
+# Only what the image needs from sites/registry.
+*
+!js/registry-data.js
+!js/registry-rules.js
+!server/package.json
+!server/package-lock.json
+!server/seed
+!server/seed/**
+!server/src
+!server/src/**

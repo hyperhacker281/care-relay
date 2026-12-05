@@ -1,0 +1,86 @@
+{
+  "brand": "Alderbrook Blood Centre Assistant",
+  "networks": [
+    {
+      "name": "alderbrook_blood_centre",
+      "front_man": "blood_centre_assistant",
+      "hocon": "./alderbrook_blood_centre.network.json",
+      "description": "Ask about today's blood stock, check what a recipient's blood group can safely receive, and reserve units for a registered hospital.",
+      "tags": [
+        "agentified-website",
+        "health",
+        "blood-stock",
+        "carerelay"
+      ],
+      "sample_queries": [
+        "Which blood groups are critically low today?",
+        "Can you supply 2 units of red cells for an O- recipient in an emergency?",
+        "What platelets could an AB+ patient receive, and how fast?",
+        "I'm at Alderbrook General Hospital. Reserve 2 units of O+ red cells for an O+ recipient, urgent, request AGH-2231.",
+        "Can I book a blood donation appointment here?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://donors.care.example.invalid",
+    "https://hospital.care.example.invalid",
+    "https://clinic.care.example.invalid",
+    "https://registry.care.example.invalid"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the partner sites in allowed_peers only after the registry lists them as verified and the visitor agrees on a card. Other sites may run this network with the actions its bridge shares."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "alderbrook_blood_centre",
+    "front_man": "blood_centre_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#a3122a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "alderbrook_blood_centre",
+        "front_man": "blood_centre_assistant",
+        "aliases": [
+          "alderbrook_blood_centre",
+          "blood_centre_assistant"
+        ],
+        "url": "alderbrook_blood_centre"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_centre_state",
+      "check_availability",
+      "reserve_units"
+    ]
+  }
+}

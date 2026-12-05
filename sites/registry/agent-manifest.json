@@ -1,0 +1,81 @@
+{
+  "brand": "Alderbrook Care Registry Assistant",
+  "networks": [
+    {
+      "name": "alderbrook_care_registry",
+      "front_man": "registry_assistant",
+      "hocon": "./alderbrook_care_registry.network.json",
+      "description": "Find verified care providers in Alderbrook, check whether a website is a verified provider, and learn how CareID patient verification works.",
+      "tags": [
+        "agentified-website",
+        "health",
+        "trust-registry",
+        "carerelay"
+      ],
+      "sample_queries": [
+        "Is https://pharmacy-oakfield.care.example.invalid a verified provider?",
+        "Which pharmacies are verified in Alderbrook, and what are their licence numbers?",
+        "Can I trust carerelay-hospital.example.com? It says it is Alderbrook General Hospital.",
+        "What does the CareID scope prescriptions:send allow?",
+        "Sign me in with CareID and show my medical records."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no partner sites. Page-local actions only; every site may run this network with the three reads its bridge shares."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "alderbrook_care_registry",
+    "front_man": "registry_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f3a5f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "alderbrook_care_registry",
+        "front_man": "registry_assistant",
+        "aliases": [
+          "alderbrook_care_registry",
+          "registry_assistant"
+        ],
+        "url": "alderbrook_care_registry"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_registry_state",
+      "find_providers",
+      "verify_origin"
+    ]
+  }
+}

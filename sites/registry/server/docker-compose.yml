@@ -1,0 +1,78 @@
+# The Alderbrook Care Registry's own backend: its API and its own Postgres.
+# Nothing here is shared with any other CareRelay site. No port is published: the
+# reverse proxy reaches the api service, and only the api reaches the database.
+# DB_PASSWORD and REGISTRY_SIGNING_JWK (the CareID private JWK, JSON on one line) come
+# from the deployment's environment (the deployment host), never from this file.
+#
+# DB isolation: the internal network has the fixed subnet 172.31.1.0/24, and Postgres
+# accepts TCP connections only from that subnet (its own pg_hba.conf, written at start),
+# so a proxy network added to the db container still cannot log in.
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    environment:
+      # registry-db exists only on the internal network, so the api never reaches the
+      # database through the proxy network the deployment host adds (pg_hba would refuse that).
+      DB_HOST: registry-db
+      DB_PORT: "5432"
+      DB_NAME: registry
+      DB_USER: registry
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      REGISTRY_SIGNING_JWK: ${REGISTRY_SIGNING_JWK:?set REGISTRY_SIGNING_JWK}
+      CARERELAY_PATIENT_PASSWORDS: ${CARERELAY_PATIENT_PASSWORDS:-}
+      AUDIT_SALT: ${AUDIT_SALT:-}
+      # Staff code for POST /registry/api/staff/reset-demo; empty disables it (503).
+      STAFF_CODE: ${STAFF_CODE:-}
+      ALLOWED_ORIGINS: https://registry.care.example.invalid,https://hub.care.example.invalid
+      CARE_ENABLE_DEMO_RESET: ${CARE_ENABLE_DEMO_RESET:-0}
+      PORT: "8080"
+    expose:
+      - "8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - default
+      - registry-internal
+    restart: unless-stopped
+    mem_limit: 160m
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: registry
+      POSTGRES_USER: registry
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    command:
+      - sh
+      - -c
+      - |
+        printf 'local all all trust\nhost all all 172.31.1.0/24 scram-sha-256\n' > /tmp/pg_hba.conf
+        chmod 644 /tmp/pg_hba.conf
+        exec docker-entrypoint.sh postgres -c hba_file=/tmp/pg_hba.conf -c password_encryption=scram-sha-256
+    volumes:
+      - registry-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U registry -d registry"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      registry-internal:
+        aliases:
+          - registry-db
+    restart: unless-stopped
+    mem_limit: 256m
+
+networks:
+  registry-internal:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.31.1.0/24
+
+volumes:
+  registry-db:

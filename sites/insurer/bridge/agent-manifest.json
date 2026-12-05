@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "meridian_health_mutual"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

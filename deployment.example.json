@@ -1,0 +1,16 @@
+{
+  "apiOrigin": "https://api.care.example.invalid",
+  "sites": {
+    "bloodbank": "https://bloodbank.care.example.invalid",
+    "clinic": "https://clinic.care.example.invalid",
+    "donors": "https://donors.care.example.invalid",
+    "hospital": "https://hospital.care.example.invalid",
+    "hub": "https://hub.care.example.invalid",
+    "insurer": "https://insurer.care.example.invalid",
+    "lab": "https://lab.care.example.invalid",
+    "pharmacy-harbour": "https://pharmacy-harbour.care.example.invalid",
+    "pharmacy-linden": "https://pharmacy-linden.care.example.invalid",
+    "pharmacy-oakfield": "https://pharmacy-oakfield.care.example.invalid",
+    "registry": "https://registry.care.example.invalid"
+  }
+}

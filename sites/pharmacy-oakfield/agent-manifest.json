@@ -1,0 +1,93 @@
+{
+  "brand": "Oakfield 24h Pharmacy Assistant",
+  "networks": [
+    {
+      "name": "oakfield_24h_pharmacy",
+      "front_man": "oakfield_pharmacist",
+      "hocon": "./oakfield_24h_pharmacy.network.json",
+      "description": "Check Oakfield 24h Pharmacy's night board and shortage register at any hour, see what can be supplied without a prescription in an emergency, send the ward courier for hospital staff, and ask the other Alderbrook pharmacies who has a medicine in stock.",
+      "tags": [
+        "agentified-website",
+        "health",
+        "pharmacy",
+        "medicine-stock",
+        "24-hours",
+        "shortages",
+        "carerelay"
+      ],
+      "sample_queries": [
+        "It's 2 am. Do you have amoxicillin oral suspension 250 mg/5 ml for my child's prescription?",
+        "I ran out of my levothyroxine and the clinic is closed. Can you give me some without a prescription?",
+        "Which medicines are short right now, and when are they expected back?",
+        "Ward 4B here, reference W4B-0193: send 2 packs of salbutamol inhalers, stat.",
+        "Atorvastatin 20 mg is out here. Who else in Alderbrook has it?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://pharmacy-linden.care.example.invalid",
+    "https://pharmacy-harbour.care.example.invalid",
+    "https://registry.care.example.invalid",
+    "https://clinic.care.example.invalid",
+    "https://hospital.care.example.invalid"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the partner sites in allowed_peers only after the registry lists them as verified and the visitor agrees on a card. Other sites may run this network with the actions its bridge shares."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "oakfield_24h_pharmacy",
+    "front_man": "oakfield_pharmacist",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d3b8f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "oakfield_24h_pharmacy",
+        "front_man": "oakfield_pharmacist",
+        "aliases": [
+          "oakfield_24h_pharmacy",
+          "oakfield_pharmacist"
+        ],
+        "url": "oakfield_24h_pharmacy"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_pharmacy_state",
+      "find_medicine",
+      "check_list",
+      "check_emergency_supply",
+      "request_ward_courier",
+      "hold_items"
+    ]
+  }
+}
