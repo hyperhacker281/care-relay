@@ -70,7 +70,7 @@ The same fictional IDs are used across test organisations. Each site seeds its o
 
 | From → To | How | Content (never more than needed) |
 | --- | --- | --- |
-| hub → any provider (public) | agent-to-agent partner call (consent card) | stock, slots, prices, coverage rules |
+| hub → verified provider (public) | agent-to-agent partner call allowed automatically after registry verification | stock, slots, prices, coverage rules |
 | hub → any provider (private, own records) | hub site action → provider API with CareID token | that patient's appointments, prescriptions, lab reports, claims |
 | clinic → pharmacy | clinic server → pharmacy `POST /<pharmacy>/api/prescriptions/inbox` (signed) after the patient picks the pharmacy (CareID `prescriptions:send`) | rx code, patient ID, medicines (name, strength, qty, dosage text), prescriber, valid until |
 | clinic → lab | clinic server → lab `POST /lab/api/orders/inbox` (signed) | order code, patient ID, tests, clinical note (short) |
@@ -85,6 +85,8 @@ The same fictional IDs are used across test organisations. Each site seeds its o
 - Every site's page gate (`js/partner-gate.js`, a copy per site) asks
   `GET /registry/api/providers/verify?origin=<partner origin>` (cache 10 min) before each partner
   call and refuses a partner that is not `verified`. The hub keeps its provider-list gate (10 min).
+- The hub allows public partner calls automatically after verification. The request carries the
+  public question only. Patient-specific sharing and actions use their own approval flows.
 - Public reads stay shared with `"*"`. A bridge action that holds or changes something is shared only
   with the relations below (static `callerOrigins`), and its handler re-checks the caller origin with
   the registry before acting.

@@ -4,7 +4,7 @@
 
 A patient signs in through CareID, reads information held by participating organisations, and chooses when to share a record or submit a claim. This repository includes the patient hub, the verification registry, and separate interfaces and APIs for the participating providers.
 
-[Try CareRelay’s fictional claim workflow](https://project-demos.vercel.app/#carerelay)
+[Explore all eleven sites and try the agent-to-agent walkthrough](https://care-relay-live-demo.vercel.app/)
 
 ## What runs where
 
@@ -26,7 +26,7 @@ Use Node.js 22. From this checkout:
 node vendor/agentify-website/scripts/serve_site.mjs sites/hub --port 8080
 ```
 
-Open [the local patient hub](http://127.0.0.1:8080). Before provisioning an independent network, sign-in and provider calls have only reserved example domains to target. The hosted demo linked above simulates the claim workflow with no backend.
+Open [the local patient hub](http://127.0.0.1:8080). Before provisioning an independent network, sign-in and provider calls have only reserved example domains to target. In the hosted demo, you can step through booking, referrals, pharmacy availability, claims, blood and donor coordination, and an unverified provider request. Each walkthrough shows fictional messages, registry checks, and any required approval in the browser.
 
 Run the browser unit tests and the registry’s isolated API suite:
 
