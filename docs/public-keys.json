@@ -1,0 +1,92 @@
+{
+  "registry": {
+    "kty": "EC",
+    "x": "kFE8IrESiG5eA7_d3FKZu8MEOcGHyLI4TMto14NLjfA",
+    "y": "lTAvuGALZvD_WphbifpIVXtWaiMg74JeApmAZgLgvY8",
+    "crv": "P-256",
+    "kid": "careid-registry-2026-11",
+    "alg": "ES256",
+    "use": "sig"
+  },
+  "hospital": {
+    "kty": "EC",
+    "x": "WMVQsbCHCY41M3Xe4LvkY6f0TFXEc4CBYFbuoojCL6g",
+    "y": "Rnh0De_SmRgZT9AjFjWTDPdBqJkb9HTb8NcCcJSjVYg",
+    "crv": "P-256",
+    "kid": "provider-hospital-2026-11",
+    "alg": "ES256",
+    "use": "sig"
+  },
+  "clinic": {
+    "kty": "EC",
+    "x": "Y9_whr0ZlYVgRn0vwYx3hXvfhscWRCoUPesWvDZBhE4",
+    "y": "9TsfdBeZAwHnHXoF69AWAYDKfFoE2Ueqqmq9X9_txQw",
+    "crv": "P-256",
+    "kid": "provider-clinic-2026-11",
+    "alg": "ES256",
+    "use": "sig"
+  },
+  "bloodbank": {
+    "kty": "EC",
+    "x": "kHO9KBu9_qVcN83e2vDo38UT_MIOj4fL7VykDzEOstk",
+    "y": "6-AvcD8EZ7r20nlhR5XAC9_4-Z9CmvJ7s6nv80Ot9sc",
+    "crv": "P-256",
+    "kid": "provider-bloodbank-2026-11",
+    "alg": "ES256",
+    "use": "sig"
+  },
+  "donors": {
+    "kty": "EC",
+    "x": "ib6kYm856UCFvXAG8Ep__PTjrRogZ0eNtb3fJVMjDCY",
+    "y": "fsRNfZcFVX9qOlk0OT2NMOrABBP3d3k6Fs5RLktfnzw",
+    "crv": "P-256",
+    "kid": "provider-donors-2026-11",
+    "alg": "ES256",
+    "use": "sig"
+  },
+  "pharmacy-linden": {
+    "kty": "EC",
+    "x": "az2KdjRLuzHC_Thx_a1MeQCEvstv2SlUGpAd1CPX93g",
+    "y": "hBHhrmAkCceFW4LG_PIaVZKhzJ4aYHPEaYmAR9Hy0hk",
+    "crv": "P-256",
+    "kid": "provider-pharmacy-linden-2026-11",
+    "alg": "ES256",
+    "use": "sig"
+  },
+  "pharmacy-harbour": {
+    "kty": "EC",
+    "x": "xT2pk9ugSFdoXn3SdWqZYImfIj61hhe0rpUBfXAQqkg",
+    "y": "DxGxvo2fjK-45lW8CB4txGHBlmCqXWreqIlXCzsdTLY",
+    "crv": "P-256",
+    "kid": "provider-pharmacy-harbour-2026-11",
+    "alg": "ES256",
+    "use": "sig"
+  },
+  "pharmacy-oakfield": {
+    "kty": "EC",
+    "x": "8IqKHjcajn6n5ZKw6p-TNLJ4ZwXCNsCCvmRinFAmrJE",
+    "y": "tCBIeSyXlMkcN0Jzujy4oVxEirkdPXtvTZxL3SIRN2o",
+    "crv": "P-256",
+    "kid": "provider-pharmacy-oakfield-2026-11",
+    "alg": "ES256",
+    "use": "sig"
+  },
+  "lab": {
+    "kty": "EC",
+    "x": "85cQyVAwWwPa64sZBOcUmkTyB1-g255Y9lgHnoZIjEM",
+    "y": "nJ4S_x4vwlrZrIORgnKtjPQoEJD86CDLuFZbDR1yA4Q",
+    "crv": "P-256",
+    "kid": "provider-lab-2026-11",
+    "alg": "ES256",
+    "use": "sig"
+  },
+  "insurer": {
+    "kty": "EC",
+    "x": "7CjjyspnqgSsvpuYmYA5DJiALop0IG65gc-GO_MKZYA",
+    "y": "LeFIbvST6eRNlmjgwAr49x6JwtNzjmvQumErJ1uWAN8",
+    "crv": "P-256",
+    "kid": "provider-insurer-2026-11",
+    "alg": "ES256",
+    "use": "sig"
+  }
+}

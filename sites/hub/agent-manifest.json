@@ -1,0 +1,107 @@
+{
+  "brand": "CareRelay Care Coordinator",
+  "networks": [
+    {
+      "name": "carerelay_patient_hub",
+      "front_man": "care_coordinator",
+      "hocon": "./carerelay_patient_hub.network.json",
+      "description": "Your care coordinator, after you sign in with CareID on the page: your profile, records, notifications and claim basket, appointments and prescriptions; it books, sends claims and answers sharing requests after you confirm, and asks verified Alderbrook providers public questions.",
+      "tags": [
+        "agentified-website",
+        "health",
+        "patient-hub",
+        "carerelay"
+      ],
+      "sample_queries": [
+        "What do I have coming up, and are any of my prescriptions ready?",
+        "Anything new in my notifications? Send my ticked claim basket items to my insurer.",
+        "Find a cardiology appointment at the hospital this week and book the first one.",
+        "Send my new clinic prescription to Harbourside Chemist and reserve it for collection.",
+        "Which pharmacy has amoxicillin 500 mg in stock right now, and what does it cost?",
+        "Does my Meridian plan cover a knee MRI, and can you ask for pre-approval?",
+        "Can you tell me what my lab result means and what dose I should take?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://carerelay-registry.vercel.app",
+    "https://carerelay-hospital.vercel.app",
+    "https://carerelay-clinic.vercel.app",
+    "https://carerelay-bloodbank.vercel.app",
+    "https://carerelay-donors.vercel.app",
+    "https://carerelay-pharmacy-linden.vercel.app",
+    "https://carerelay-pharmacy-harbour.vercel.app",
+    "https://carerelay-pharmacy-oakfield.vercel.app",
+    "https://carerelay-lab.vercel.app",
+    "https://carerelay-insurer.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the CareRelay partner sites in allowed_peers only after the visitor agrees on a card, and only when the Alderbrook Care Registry lists the partner as verified. Private records are read by page code with CareID, never through partners."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "carerelay_patient_hub",
+    "front_man": "care_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f5e5b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "carerelay_patient_hub",
+        "front_man": "care_coordinator",
+        "aliases": [
+          "carerelay_patient_hub",
+          "care_coordinator"
+        ],
+        "url": "carerelay_patient_hub"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_my_care",
+      "send_prescription",
+      "reserve_at_pharmacy",
+      "request_pre_approval",
+      "find_providers",
+      "find_medicines",
+      "list_slots",
+      "book_slot",
+      "get_profile",
+      "update_profile_item",
+      "list_record_copies",
+      "list_notifications",
+      "respond_to_grant",
+      "get_basket",
+      "set_basket_item",
+      "send_claim"
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "brand": "Linden Pharmacy Assistant",
+  "networks": [
+    {
+      "name": "linden_pharmacy",
+      "front_man": "linden_pharmacist",
+      "hocon": "./linden_pharmacy.network.json",
+      "description": "Find medicines, stock and prices at Linden Pharmacy, ask the other Alderbrook pharmacies who has one in stock, book the pharmacist for counselling or a medicine-use review, and request compounded preparations.",
+      "tags": [
+        "agentified-website",
+        "health",
+        "pharmacy",
+        "medicine-stock",
+        "carerelay"
+      ],
+      "sample_queries": [
+        "Do you have atorvastatin 20 mg in stock, and what does it cost?",
+        "Amoxicillin oral suspension 250mg/5ml is out everywhere. Who in Alderbrook has it, and what else could you do?",
+        "Book me a medicine-use review next Tuesday afternoon about all my regular medicines.",
+        "I have a prescription for an amoxicillin liquid. Can you make 1 bottle by next Friday?",
+        "Can you deliver my prescription to my home?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://carerelay-pharmacy-harbour.vercel.app",
+    "https://carerelay-pharmacy-oakfield.vercel.app",
+    "https://carerelay-registry.vercel.app",
+    "https://carerelay-clinic.vercel.app",
+    "https://carerelay-hospital.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the partner sites in allowed_peers only after the registry lists them as verified and the visitor agrees on a card. Other sites may run this network with the actions its bridge shares."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "linden_pharmacy",
+    "front_man": "linden_pharmacist",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4d3a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "linden_pharmacy",
+        "front_man": "linden_pharmacist",
+        "aliases": [
+          "linden_pharmacy",
+          "linden_pharmacist"
+        ],
+        "url": "linden_pharmacy"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_pharmacy_state",
+      "find_medicine",
+      "check_list",
+      "book_pharmacist_appointment",
+      "request_compounding",
+      "hold_items"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "alderbrook_donor_circle"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

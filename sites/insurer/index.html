@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian Health Mutual</title>
+  <meta name="description" content="Meridian Health Mutual: the three plans compared, the provider network, how claims and pre-approval work, and how to reach us. A fictional CareRelay demo.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#f6f4fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16112a" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Sora:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+  <script type="module" src="sections.js"></script>
+</head>
+<body>
+  <p class="demo-band" id="demo-note">This is a fictional demo site.</p>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9"/><path d="M9 21V11l7 7 7-7v10"/></svg>
+        <span><span class="brand-name">Meridian</span> Health Mutual</span>
+      </a>
+      <div class="head-actions">
+        <a class="head-link" id="hub-link" href="https://carerelay-hub.vercel.app/">Patient hub</a>
+        <a class="head-link staff-link" href="#signin">Staff sign in</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="intro-heading">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pill">Member-owned</span> Health mutual for Alderbrook</p>
+        <h1 id="intro-heading">Meridian Health Mutual</h1>
+        <p class="lede">Three clear plans, one rulebook, and decisions you can check yourself.</p>
+        <div class="hero-actions">
+          <a class="cta" id="hub-cta" href="https://carerelay-hub.vercel.app/">Sign in with CareID at the patient hub</a>
+          <a class="cta ghost staff-link" href="#signin">Staff sign in</a>
+        </div>
+      </div>
+    </section>
+
+    <p id="data-note" class="data-note" role="status" hidden></p>
+
+    <section id="about" data-tab="About" class="section" aria-labelledby="about-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="about-heading">The mutual</h2>
+          <p class="summary">A mutual: owned by its members, with no shareholders. Every provider verified in the Alderbrook Care Registry is in our network.</p>
+        </div>
+      </div>
+      <dl class="facts cards4">
+        <div><dt>Ownership</dt><dd id="fact-mutual"></dd></div>
+        <div><dt>Plan year</dt><dd id="fact-planyear"></dd></div>
+        <div><dt>Your privacy</dt><dd id="fact-privacy"></dd></div>
+      </dl>
+      <h3 class="sub-heading">In-network providers</h3>
+      <ul id="network-list" class="network-list"></ul>
+      <p class="hint">Not sure a provider is genuine? <a id="registry-link" href="https://carerelay-registry.vercel.app/">Check it in the Alderbrook Care Registry</a>.</p>
+    </section>
+
+    <section id="plans" data-tab="What we offer" class="section" aria-labelledby="plans-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="plans-heading">Three plans, compared</h2>
+          <p class="summary">Deductible and out-of-pocket maximum are per plan year. The bar shows the most a year could cost you: premiums plus the out-of-pocket maximum.</p>
+        </div>
+        <div class="segmented" role="group" aria-label="Show premiums">
+          <button id="premium-monthly" type="button" aria-pressed="true">Monthly</button>
+          <button id="premium-yearly" type="button" aria-pressed="false">Yearly</button>
+        </div>
+      </div>
+      <div id="plan-cards" class="plan-cards"></div>
+      <details class="compare-wrap">
+        <summary>What each plan pays, service by service</summary>
+        <div class="table-scroll">
+          <table class="compare">
+            <caption>List prices are the CareRelay network's.</caption>
+            <thead>
+              <tr><th scope="col">Service</th><th scope="col">List price</th><th scope="col">Basic</th><th scope="col">Silver</th><th scope="col">Gold</th></tr>
+            </thead>
+            <tbody id="coverage-rows"></tbody>
+          </table>
+        </div>
+      </details>
+      <p class="hint" id="fact-oon"></p>
+    </section>
+
+    <section id="visit" data-tab="Visit us" class="section" aria-labelledby="visit-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="visit-heading">Visit us</h2>
+        </div>
+      </div>
+      <dl class="facts cards4">
+        <div><dt>Address</dt><dd id="fact-address"></dd></div>
+        <div><dt>Phone</dt><dd id="fact-phone"></dd></div>
+      </dl>
+    </section>
+
+    <section id="care" data-tab="Get cover" class="section" aria-labelledby="care-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="care-heading">How claims and pre-approval work</h2>
+          <p class="summary">Members do everything in the patient hub, with CareID. Providers never send us anything.</p>
+        </div>
+      </div>
+      <ol class="care-steps">
+        <li><span class="care-n">1</span><div><h3>Sign in with CareID</h3><p>Open the patient hub. Each bill from a clinic, hospital, lab or pharmacy is added to your claim basket there.</p></div></li>
+        <li><span class="care-n">2</span><div><h3>Choose what to send</h3><p>Pick the bills and documents you want us to see and press Send. For planned care that needs pre-approval, ask for it in the hub first.</p></div></li>
+        <li><span class="care-n">3</span><div><h3>See the decision</h3><p>Your plan, your deductible and the visit limits decide the claim, line by line. If we need a document we ask you, in the hub.</p></div></li>
+      </ol>
+      <p class="hero-buttons"><a class="cta" id="care-cta" href="https://carerelay-hub.vercel.app/">Sign in with CareID at the patient hub</a></p>
+      <dl class="facts cards3">
+        <div><dt>Pre-approval</dt><dd id="fact-preapproval"></dd></div>
+      </dl>
+    </section>
+
+    <section id="signin" data-tab="Staff sign in" data-staff-hide class="section card signin" aria-labelledby="signin-heading">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Staff only</p>
+          <h2 id="signin-heading">Staff sign in</h2>
+          <p class="hint">For claims staff only. Nothing is shown until you sign in.</p>
+        </div>
+      </div>
+      <form id="desk-form" class="desk-form">
+        <label for="desk-code">Staff code</label>
+        <input id="desk-code" name="staffCode" type="password" autocomplete="off" maxlength="64" required>
+        <p class="hint demo-codes">Demo staff code: <code id="desk-demo-code"></code></p>
+        <p id="desk-error" class="error" role="alert"></p>
+        <button type="submit" class="cta">Sign in</button>
+      </form>
+    </section>
+
+    <section id="workspace" data-tab="Claims desk" data-staff-only class="section desk workspace" aria-labelledby="ws-heading" hidden>
+      <h2 id="ws-heading" class="visually-hidden">Claims desk</h2>
+      <div class="ws-top">
+        <p id="desk-live" class="summary" role="status">Signed out.</p>
+        <button id="desk-signout" type="button" class="secondary small">Sign out</button>
+      </div>
+      <p id="desk-message" class="note-box ws-msg" role="status"></p>
+      <div id="desk-body" class="desk-body steps" hidden>
+        <section data-step="queue" data-title="Claims queue">
+          <div class="filters">
+            <div><label for="desk-filter-status">Status</label>
+            <select id="desk-filter-status"><option value="">All</option></select></div>
+            <div><label for="desk-filter-provider">Care from</label>
+            <select id="desk-filter-provider"><option value="">All</option></select></div>
+          </div>
+          <ul id="desk-claims" class="pick-list"></ul>
+          <h3 class="sub-heading">Pre-approval requests</h3>
+          <ul id="desk-preapprovals" class="pick-list"></ul>
+          <p class="step-help">Pick a claim to review, or a pre-approval request to decide.</p>
+        </section>
+        <section data-step="review" data-title="Review a claim">
+          <div id="desk-review"></div>
+          <button type="button" id="desk-review-next" class="step-next">Next: decide or ask the patient</button>
+        </section>
+        <section data-step="decide" data-title="Decide or ask the patient">
+          <div id="desk-decide"></div>
+          <form id="desk-ask" class="form" hidden>
+            <h3>Missing a document?</h3>
+            <label for="desk-ask-text">What do you need from the patient?</label>
+            <textarea id="desk-ask-text" rows="2" minlength="5" maxlength="600" placeholder="Please send the itemised bill for this claim."></textarea>
+            <button type="submit" class="secondary">Ask the patient</button>
+            <p class="step-help">The patient gets the request in the hub and decides what to send. You never ask a provider.</p>
+          </form>
+        </section>
+        <div class="ws-done">
+          <button type="button" id="desk-next-claim" class="step-next" hidden>Back to the queue</button>
+        </div>
+        <details class="more">
+          <summary>Overview and demo tools</summary>
+          <div class="desk-top">
+            <div class="card desk-chart">
+              <div id="desk-donut" class="donut" aria-hidden="true"></div>
+              <ul id="desk-legend" class="legend"></ul>
+            </div>
+            <div class="card desk-kpis">
+              <div class="stat"><span class="stat-num" id="desk-kpi-claims">0</span><span class="stat-label">Claims shown</span></div>
+              <div class="stat"><span class="stat-num" id="desk-kpi-paid">€0</span><span class="stat-label">Meridian pays</span></div>
+              <div class="stat"><span class="stat-num" id="desk-kpi-waiting">0</span><span class="stat-label">Pre-approvals waiting</span></div>
+              <div class="desk-tools">
+                <button id="desk-refresh" type="button" class="cta ghost small">Refresh now</button>
+                <button id="desk-reset" type="button" class="cta danger small">Reset demo data</button>
+              </div>
+            </div>
+          </div>
+          <h3>Delivery log</h3>
+          <p class="hint">Claims reach this desk from the patients, through the Alderbrook Care Registry. Anything else is refused and listed here.</p>
+          <ul id="desk-inbox" class="inbox card"></ul>
+        </details>
+      </div>
+    </section>
+
+    <section id="assistant" data-tab="Ask" class="assistant section card" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Meridian Health Mutual</h2>
+      <p class="st-intro">Ask to compare the plans, estimate a cost or see who is in the network.</p>
+      <div class="st-chips" role="group" aria-label="Suggested questions" hidden>
+        <button type="button" class="st-chip" data-ask="Compare the three plans for me.">Compare the three plans for me.</button>
+        <button type="button" class="st-chip" data-ask="What would a knee MRI cost me on each plan?">What would a knee MRI cost me on each plan?</button>
+        <button type="button" class="st-chip" data-ask="Is Alderbrook General Hospital in the network?">Is Alderbrook General Hospital in the network?</button>
+      </div>
+      <details class="more">
+        <summary>How the assistant works</summary>
+        <p>The assistant compares the plans, estimates what a service would cost you on each one, lists the in-network providers and explains how claims and pre-approval work. It can ask the Alderbrook Care Registry whether a provider is verified. It never sees your own claims.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      </details>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Part of CareRelay, an Open Agentic Web demo. Every organisation, plan and amount here is fictional.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Only what the image needs from sites/pharmacy-oakfield.
+*
+!js/oakfield-formulary.js
+!js/oakfield-clock.js
+!js/oakfield-rules.js
+!js/oakfield-page.js
+!server/package.json
+!server/package-lock.json
+!server/src
+!server/src/**

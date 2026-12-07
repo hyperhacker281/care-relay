@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CareRelay Patient Hub</title>
+  <meta name="description" content="One place for an Alderbrook patient's visits, prescriptions, tests and claims, with a care assistant that asks only verified providers. A fictional demo.">
+  <meta name="theme-color" content="#fbf4ea">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/hub-page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <p class="demo-band" id="demo-note">Fictional demo. Alderbrook and every organisation here are made up. Nothing here is medical advice.</p>
+
+  <header class="topbar">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="16" r="7"/><circle cx="21" cy="16" r="7"/></svg>
+      <span>CareRelay</span>
+    </a>
+    <div class="top-actions">
+      <div id="signed-in" class="signed-in" hidden>
+        <span class="who"><span class="who-label">Signed in as </span><strong id="signed-in-name"></strong></span>
+        <button type="button" id="signout-button" class="quiet small">Sign out</button>
+      </div>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+    </div>
+  </header>
+
+  <div class="app">
+    <nav class="rail" id="rail" aria-label="Sections" hidden>
+      <div class="tabs" id="app-tabs" role="tablist" hidden>
+        <button type="button" role="tab" class="tab" id="tab-home" data-view="home" aria-controls="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span>Home</span><span id="notif-badge" class="tab-badge" hidden></span></button>
+        <button type="button" role="tab" class="tab" id="tab-assistant" data-view="assistant" aria-controls="assistant" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg><span>Ask</span></button>
+        <button type="button" role="tab" class="tab" id="tab-today" data-view="today" aria-controls="today" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Visits</span></button>
+        <button type="button" role="tab" class="tab" id="tab-profile" data-view="profile" aria-controls="profile" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg><span>My records</span></button>
+        <button type="button" role="tab" class="tab" id="tab-basket" data-view="basket" aria-controls="basket" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-2 11H6z"/><path d="M9 9l3-5 3 5"/></svg><span>Claims</span></button>
+      </div>
+    </nav>
+
+    <main class="stage">
+      <section id="signin" class="card welcome" aria-labelledby="welcome-title">
+        <h1 id="welcome-title">Your care, in one place.</h1>
+        <p class="lead">CareRelay gathers your clinic, hospital, lab, pharmacies and insurer behind one CareID. You decide who sees what, and what goes to your insurer.</p>
+        <form id="signin-form" class="signin-form">
+          <h2 id="signin-heading">Sign in with CareID</h2>
+          <label for="signin-id">Patient ID</label>
+          <input id="signin-id" name="patientId" autocomplete="username" placeholder="CR-1001" required maxlength="20">
+          <label for="signin-password">Password</label>
+          <input id="signin-password" name="password" type="password" autocomplete="current-password" required maxlength="80">
+          <button type="submit">Sign in</button>
+          <p class="hint">Checked by the Alderbrook Care Registry. Your token stays in this tab and is never shown to the assistant.</p>
+        </form>
+        <p id="signin-message" role="status"></p>
+        <div id="how" class="how">
+          <h2>How it works</h2>
+          <ol class="how-steps">
+            <li><span><strong>Sign in</strong> with your CareID.</span></li>
+            <li><span><strong>Ask the assistant</strong> or pick what you need.</span></li>
+            <li><span><strong>Share only what you choose</strong> with a provider or your insurer.</span></li>
+          </ol>
+        </div>
+        <details id="demo-data" class="more demo-data">
+          <summary>Demo</summary>
+          <p class="hint">Demo accounts: <strong>CR-1001</strong> / demo-morgan, or <strong>CR-1003</strong> / demo-rossi (guardian of CR-1004). The demo starts clean: load the example data at every organisation, or clear it again.</p>
+          <div class="demo-actions">
+            <button type="button" id="demo-load" class="quiet small">Load demo data</button>
+            <button type="button" id="demo-clear" class="quiet small">Clear demo data</button>
+          </div>
+          <div id="demo-confirm" class="demo-confirm" hidden>
+            <p>Clear the demo data at all ten organisations? Every demo record goes, for everyone using this demo, and CR-1001 is left with no data.</p>
+            <div class="demo-actions">
+              <button type="button" id="demo-clear-yes" class="small">Yes, clear the demo data</button>
+              <button type="button" id="demo-clear-no" class="quiet small">Keep it</button>
+            </div>
+          </div>
+          <ul id="demo-progress" class="demo-progress" hidden></ul>
+          <p id="demo-message" role="status"></p>
+        </details>
+      </section>
+
+      <div id="session-note" class="session-note" role="status" hidden>
+        <strong>Sign in again to continue.</strong>
+        <form id="session-form" class="session-form">
+          <label for="session-password" class="visually-hidden">Password</label>
+          <input id="session-password" type="password" autocomplete="current-password" maxlength="80" placeholder="Password" required>
+          <button type="submit" class="small">Sign in</button>
+        </form>
+        <span id="session-message"></span>
+      </div>
+
+      <div id="family-switch" class="family-switch" role="group" aria-label="Whose care to show" hidden></div>
+      <p id="care-status" class="care-status" role="status"></p>
+
+      <section id="share-card" class="card share-card" aria-labelledby="share-heading" hidden>
+        <h2 id="share-heading">What may the doctor see?</h2>
+        <p id="share-intro" class="hint"></p>
+        <ul id="share-items" class="share-items"></ul>
+        <div class="form-actions">
+          <button type="button" id="share-go">Share the ticked items</button>
+          <button type="button" id="share-skip" class="quiet">Not now</button>
+        </div>
+        <p id="share-message" role="status"></p>
+      </section>
+
+      <section id="home" class="view" role="tabpanel" aria-labelledby="tab-home" hidden>
+        <h1 id="greeting" class="view-title">Hello there.</h1>
+        <section id="next-card" class="card next-card" aria-label="Your next step">
+          <p class="kicker">Your next step</p>
+          <div id="next-step" class="next-step" aria-live="polite"></div>
+          <details id="start-more" class="more start-more">
+            <summary>Or start something else</summary>
+            <div id="start-tiles" class="tiles">
+              <button type="button" class="tile" id="tile-visit" aria-controls="find-care" aria-expanded="false"><strong>Find a clinic or hospital</strong><span>Who treats it, nearest first</span></button>
+              <button type="button" class="tile" id="tile-lab"><strong>Book a test</strong><span>Blood tests and scans</span></button>
+              <button type="button" class="tile" id="tile-pharmacy"><strong>Find a medicine</strong><span>Which pharmacy has it</span></button>
+              <button type="button" class="tile" id="tile-blood"><strong>Donate blood</strong><span>Join the donor circle</span></button>
+            </div>
+          </details>
+        </section>
+
+        <div id="find-care" class="card find-care" hidden>
+          <h2 id="find-heading">Find a clinic or hospital</h2>
+          <p class="hint">Say what it is about. We show who treats it, then their free times. Tap a time to book it.</p>
+          <form id="fc-form" class="item-form">
+            <label for="fc-condition">Condition or symptom</label>
+            <input id="fc-condition" maxlength="120" required placeholder="asthma, rash, high blood pressure">
+            <button type="submit">Find</button>
+          </form>
+          <div id="fc-result" class="fc-result" aria-live="polite"></div>
+        </div>
+        <div id="med-finder" class="card med-finder" aria-live="polite" hidden></div>
+
+        <section class="block" aria-labelledby="notif-heading">
+          <div class="panel-head">
+            <h2 id="notif-heading" class="sec">Notifications</h2>
+            <button type="button" id="notif-read-all" class="quiet small">Mark all read</button>
+          </div>
+          <ul id="notif-list" class="items"></ul>
+          <details id="notif-older" class="more" hidden>
+            <summary id="notif-older-summary">Older notifications</summary>
+            <ul id="notif-older-list" class="items"></ul>
+          </details>
+        </section>
+      </section>
+
+      <section id="assistant" class="view assistant" role="tabpanel" aria-labelledby="tab-assistant" hidden>
+        <h1 id="assistant-heading" class="view-title">Ask your care assistant</h1>
+        <p class="hint">Visits, records, bookings and claims, in your own words.</p>
+        <div id="ask-chips" class="ask-chips" role="group" aria-label="Suggested questions"></div>
+        <p id="assistant-gate" class="gate" role="status"></p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the other tabs.</p>
+        <div class="assistant-layout">
+          <div id="agent-app" hidden>
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+          <aside class="contacted card" aria-labelledby="contacted-heading">
+            <h2 id="contacted-heading" class="contacted-title">Contacted</h2>
+            <p class="hint">Who this tab asked, and what came back.</p>
+            <p id="contacted-empty" class="empty">No one contacted yet.</p>
+            <ol id="contacted-list" class="contacted-list"></ol>
+          </aside>
+        </div>
+        <details class="more">
+          <summary>How the assistant works</summary>
+          <p>It reads your records and profile through this page, finds free times, books, sends prescriptions and claims after you confirm, and asks registry-verified providers public questions such as stock and prices. It never sees your password or token, and you choose what goes to your insurer.</p>
+          <p class="assistant-note">Your messages and the records it reads go to the model provider you choose in the settings above. You confirm anything that cannot be undone, and every partner contact first shows a card.</p>
+        </details>
+      </section>
+
+      <section id="today" class="view" role="tabpanel" aria-labelledby="tab-today" hidden>
+        <h1 id="visits-heading" class="view-title">Visits</h1>
+        <p class="hint">One visit gathers the doctor, tests, medicines and the bill. The button shows what to do next.</p>
+        <div id="current-visits" class="visit-list"></div>
+        <section id="past-block" class="block" aria-labelledby="past-heading" hidden>
+          <h2 id="past-heading" class="sec">Completed</h2>
+          <div id="past-visits" class="visit-list"></div>
+        </section>
+        <details id="past-more" class="more more-card" hidden>
+          <summary id="past-more-summary">Earlier visits</summary>
+          <div id="past-older" class="visit-list"></div>
+        </details>
+        <details id="direct-fold" class="more more-card" hidden>
+          <summary id="direct-summary">Booked without a visit</summary>
+          <ul id="direct-list" class="items"></ul>
+        </details>
+        <details class="more">
+          <summary>How visits work</summary>
+          <p>A visit starts on the day of a clinic or hospital appointment. Tests, prescriptions, notes, hospital stays and bills from the next 14 days join it. A test or pharmacy order you start yourself needs no visit.</p>
+        </details>
+      </section>
+
+      <section id="profile" class="view" role="tabpanel" aria-labelledby="tab-profile" hidden>
+        <h1 class="view-title">My records</h1>
+
+        <section class="block" aria-labelledby="profile-heading">
+          <div class="panel-head">
+            <h2 id="profile-heading" class="sec">Profile</h2>
+            <button type="button" id="details-edit" class="quiet small">Edit details</button>
+          </div>
+          <div class="card">
+            <div id="details-view"></div>
+            <form id="details-form" class="details-form" hidden>
+              <label for="pf-address">Address</label><input id="pf-address" maxlength="120" autocomplete="street-address">
+              <label for="pf-city">Town</label><input id="pf-city" maxlength="60" autocomplete="address-level2">
+              <label for="pf-phone">Phone</label><input id="pf-phone" maxlength="30" autocomplete="tel">
+              <label for="pf-email">Email</label><input id="pf-email" type="email" maxlength="120" autocomplete="email">
+              <label for="pf-ename">Emergency contact</label><input id="pf-ename" maxlength="80">
+              <label for="pf-ephone">Their phone</label><input id="pf-ephone" maxlength="30">
+              <label for="pf-member">Meridian Health Mutual member no.</label><input id="pf-member" maxlength="16" placeholder="MHM-55102">
+              <div class="form-actions"><button type="submit">Save details</button><button type="button" id="details-cancel" class="quiet">Cancel</button></div>
+            </form>
+            <p id="details-message" class="hint" role="status"></p>
+          </div>
+          <p class="kicker health-label">Allergies, conditions, medicines and vaccinations</p>
+          <ul id="item-list" class="items"></ul>
+          <details class="more add-item">
+            <summary>Add one, or how it is verified</summary>
+            <p>What you add is self-reported until registry staff verify a document you upload (PDF, PNG or JPEG, up to 5 MB).</p>
+            <form id="item-form" class="item-form">
+              <label for="item-kind">Kind</label>
+              <select id="item-kind">
+                <option value="allergy">Allergy</option>
+                <option value="condition">Condition</option>
+                <option value="medicine">Medicine</option>
+                <option value="vaccination">Vaccination</option>
+                <option value="note">Note</option>
+              </select>
+              <label for="item-label">What</label>
+              <input id="item-label" maxlength="80" required placeholder="Penicillin">
+              <label for="item-detail">Detail</label>
+              <input id="item-detail" maxlength="300" placeholder="Rash, 2019">
+              <button type="submit">Add</button>
+            </form>
+          </details>
+          <p id="item-message" class="hint" role="status"></p>
+        </section>
+
+        <section class="block" aria-labelledby="documents-heading">
+          <h2 id="documents-heading" class="sec">Reports and prescriptions</h2>
+          <p class="hint">Read-only copies of what your providers wrote. They keep the originals.</p>
+          <div id="report-filter" class="chips-row" role="group" aria-label="Filter by kind"></div>
+          <ul id="report-list" class="items"></ul>
+        </section>
+
+        <section class="block" aria-labelledby="family-heading">
+          <h2 id="family-heading" class="sec">Family</h2>
+          <div id="family-cards" class="family-cards"><p class="empty">Sign in to see your family.</p></div>
+        </section>
+
+        <details id="sharing-fold" class="more more-card">
+          <summary id="sharing-summary">Sharing: who can see what</summary>
+          <p class="hint">A provider sees part of your profile only when you approve it. You can stop any time.</p>
+          <ul id="grant-list" class="items"></ul>
+          <details class="more">
+            <summary>What this tab shared</summary>
+            <div class="panel-head"><p class="hint">Kept in this tab only.</p><button type="button" id="log-clear" class="quiet small">Clear</button></div>
+            <p id="log-empty" class="empty">Nothing shared yet.</p>
+            <ol id="log-list" class="log-list"></ol>
+          </details>
+        </details>
+
+        <details id="messages-fold" class="more more-card">
+          <summary id="messages-summary">Messages</summary>
+          <p class="hint">Questions from providers. Reply and they see it at once.</p>
+          <ul id="thread-list" class="items"></ul>
+        </details>
+      </section>
+
+      <section id="basket" class="view" role="tabpanel" aria-labelledby="tab-basket" hidden>
+        <h1 class="view-title">Claims</h1>
+        <p class="hint">You choose what goes to your insurer. Nothing is sent until you press Send.</p>
+        <div id="claim-requests" class="claim-requests"></div>
+
+        <div id="claim-flow" class="claim-flow">
+          <ol id="claim-bar" class="step-bar" aria-label="Claim steps">
+            <li><button type="button" class="step-chip" id="claim-chip-1" data-state="open"><span class="step-n">1</span><span class="step-name">Pick what to send</span></button></li>
+            <li><button type="button" class="step-chip" id="claim-chip-2" data-state="locked"><span class="step-n">2</span><span class="step-name">Check</span></button></li>
+            <li><button type="button" class="step-chip" id="claim-chip-3" data-state="locked"><span class="step-n">3</span><span class="step-name">Send</span></button></li>
+          </ol>
+
+          <section id="claim-step-1" class="cstep" data-state="open" aria-labelledby="claim-title-1">
+            <div class="cstep-head"><span class="step-n">1</span><h2 id="claim-title-1" class="step-title">Pick what to send</h2><span id="claim-sum-1" class="step-sum"></span></div>
+            <div id="claim-body-1" class="cstep-body">
+              <p id="basket-summary" class="hint">Your claims show here after you sign in.</p>
+              <div id="basket-focus" class="basket-banner" role="status" hidden></div>
+              <ul id="basket-list" class="items"></ul>
+              <details id="basket-sent-fold" class="more" hidden>
+                <summary id="basket-sent-summary">Already sent</summary>
+                <ul id="basket-sent" class="items"></ul>
+              </details>
+              <div class="step-next"><button type="button" id="claim-next-1" disabled>Next: check what the insurer will see</button></div>
+            </div>
+          </section>
+
+          <section id="claim-step-2" class="cstep" data-state="locked" aria-labelledby="claim-title-2">
+            <div class="cstep-head"><span class="step-n">2</span><h2 id="claim-title-2" class="step-title">Check what the insurer will see</h2><span id="claim-sum-2" class="step-sum"></span></div>
+            <div id="claim-body-2" class="cstep-body" hidden>
+              <div id="claim-preview" class="claim-preview"></div>
+              <div class="step-next"><button type="button" id="claim-next-2">Next: send</button> <button type="button" id="claim-back-2" class="quiet">Back</button></div>
+            </div>
+          </section>
+
+          <section id="claim-step-3" class="cstep" data-state="locked" aria-labelledby="claim-title-3">
+            <div class="cstep-head"><span class="step-n">3</span><h2 id="claim-title-3" class="step-title">Send</h2><span id="claim-sum-3" class="step-sum"></span></div>
+            <div id="claim-body-3" class="cstep-body" hidden>
+              <p id="claim-final" class="hint"></p>
+              <div class="basket-send">
+                <button type="button" id="basket-send" disabled>Send to my insurer</button>
+                <button type="button" id="claim-back-3" class="quiet">Back</button>
+              </div>
+              <p id="basket-message" class="hint" role="status"></p>
+            </div>
+          </section>
+        </div>
+
+        <details id="spend-fold" class="more more-card">
+          <summary>Spending and claims so far</summary>
+          <div id="spend" class="spend"><p class="empty">Your claims and deductible show here after you sign in.</p></div>
+        </details>
+        <details class="more">
+          <summary>How claims work</summary>
+          <p>Every bill from a provider waits here. Providers never send anything to your insurer: only you do. Tick the bills, check what the insurer will see, then send. If your insurer needs a document, it asks you here.</p>
+        </details>
+      </section>
+
+      <footer class="footer">CareRelay patient hub · a fictional demo · no real patients, brands or medical advice.</footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "willow_street_clinic",
+      "front_man": "clinic_assistant",
+      "aliases": [
+        "willow_street_clinic",
+        "clinic_assistant"
+      ],
+      "url": "willow_street_clinic"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

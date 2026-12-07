@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oakfield 24h Pharmacy</title>
+  <meta name="description" content="Oakfield 24h Pharmacy by Alderbrook General Hospital: open all night, what we offer, our address and how to get your medicines. A fictional demo.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#05070f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Oswald:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+  <script type="module" src="sections.js"></script>
+</head>
+<body>
+  <p class="demo-band" id="demo-note">This is a fictional demo site.</p>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path class="moon" d="M20 5a11 11 0 1 0 7 19.5A9 9 0 0 1 20 5z"/><path class="cross" d="M11 13h4v-4h3v4h4v3h-4v4h-3v-4h-4z"/></svg>
+        <span>OAKFIELD <em>24h</em></span>
+      </a>
+      <div class="head-actions">
+        <a class="head-link" id="hub-link" href="https://carerelay-hub.vercel.app">Patient hub</a>
+        <a class="head-link staff-link" href="#signin">Staff sign in</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Daytime view</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="intro-heading">
+      <div class="hero-copy">
+        <p class="neon" aria-hidden="true"><span class="neon-open">OPEN</span> <span class="neon-hours">24/7</span></p>
+        <h1 id="intro-heading">Oakfield 24h Pharmacy</h1>
+        <p class="lede">The all-night pharmacy beside Alderbrook General Hospital, open every hour of every day.</p>
+        <p id="open-status" class="open-status" role="status">Open 24 hours.</p>
+        <p class="hero-buttons">
+          <a class="cta" id="hub-cta" href="https://carerelay-hub.vercel.app">Sign in with CareID at the patient hub</a>
+          <a class="cta ghost staff-link" href="#signin">Staff sign in</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="about" data-tab="About" class="panel facts" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Oakfield</h2>
+      <p class="hint">Oakfield is the pharmacy that is awake when the town is asleep. When the door is closed at night, ring the bell at the hatch: the pharmacist serves you through it.</p>
+      <dl>
+        <dt>Privacy</dt><dd id="fact-privacy"></dd>
+      </dl>
+    </section>
+
+    <section id="offer" data-tab="What we offer" class="panel" aria-labelledby="offer-heading">
+      <h2 id="offer-heading">What we offer</h2>
+      <ul class="offer-grid">
+        <li><h3>Night hatch</h3><p id="fact-night"></p></li>
+        <li><h3>Emergency supply</h3><p id="fact-emergency"></p></li>
+        <li><h3>Prescriptions</h3><p id="fact-prescriptions"></p></li>
+        <li><h3>Ward courier</h3><p id="fact-courier"></p></li>
+      </ul>
+    </section>
+
+    <section id="visit" data-tab="Visit us" class="panel facts" aria-labelledby="visit-heading">
+      <h2 id="visit-heading">Visit us</h2>
+      <dl>
+        <dt>Address</dt><dd id="fact-address"></dd>
+        <dt>Phone</dt><dd id="fact-phone"></dd>
+        <dt>Hours</dt><dd id="fact-hours"></dd>
+      </dl>
+      <section class="clock-card" aria-labelledby="clock-heading">
+        <h2 id="clock-heading" class="clock-heading">Alderbrook time</h2>
+        <p class="clock"><time id="clock-time">--:--</time></p>
+        <p id="clock-date" class="clock-date"></p>
+        <p class="mode"><span id="mode-label" class="mode-label">DAY COUNTER</span> <span id="mode-detail" class="mode-detail"></span></p>
+        <div class="dial" aria-hidden="true">
+          <div class="dial-track"><span class="dial-night dial-night-late"></span><span class="dial-night dial-night-early"></span><span id="dial-now" class="dial-now"></span></div>
+          <div class="dial-ticks"><span>00</span><span>07</span><span>12</span><span>18</span><span>22</span><span>24</span></div>
+        </div>
+        <p class="window-note">Night window <strong>22:00–07:00</strong>: door closed, service at the hatch.</p>
+      </section>
+      <h3>Other Alderbrook services</h3>
+      <ul id="partner-links" class="plain"></ul>
+    </section>
+
+    <section id="care" data-tab="Get medicines" class="panel" aria-labelledby="care-heading">
+      <h2 id="care-heading">How to get your medicines from Oakfield</h2>
+      <p class="hint">Patients never sign in on this page. Everything personal happens in your own patient hub, with CareID, at any hour.</p>
+      <ol class="care-steps">
+        <li><span class="care-n">1</span><div><h3>Sign in with CareID</h3><p>Open the patient hub and sign in. Your doctor's prescription is waiting there.</p></div></li>
+        <li><span class="care-n">2</span><div><h3>Ask the assistant</h3><p>Tell the assistant in the hub to send the prescription to Oakfield. If you ran out of a medicine, ask it about an emergency supply.</p></div></li>
+        <li><span class="care-n">3</span><div><h3>Pick up at the counter or the hatch</h3><p>Come when the hub says it is ready, day or night. The bill goes to your claim basket in the hub, and you choose what to send to your insurer.</p></div></li>
+      </ol>
+      <p class="hero-buttons"><a class="cta" id="care-cta" href="https://carerelay-hub.vercel.app">Sign in with CareID at the patient hub</a></p>
+    </section>
+
+    <section id="signin" data-tab="Staff sign in" data-staff-hide class="panel signin" aria-labelledby="signin-heading">
+      <div class="panel-head">
+        <h2 id="signin-heading">Staff sign in</h2>
+        <p class="hint">For Oakfield's pharmacists only. Nothing is shown until you sign in.</p>
+      </div>
+      <form id="staff-form" class="form">
+        <label for="staff-code">Staff code</label>
+        <input id="staff-code" name="staffCode" type="password" maxlength="64" autocomplete="off" required>
+        <p class="hint demo-codes">Demo staff code: <code id="staff-demo-code">alderbrook-staff-demo</code></p>
+        <p id="staff-error" class="error" role="alert"></p>
+        <button type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="workspace" data-tab="Pharmacy workspace" data-staff-only class="panel workspace" aria-labelledby="ws-heading" hidden>
+      <h2 id="ws-heading" class="visually-hidden">Pharmacy workspace</h2>
+      <div id="staff-panel" class="steps" hidden>
+        <div class="ws-top">
+          <span id="staff-message" class="summary" role="status">Signed in.</span>
+          <button id="staff-refresh" type="button" class="small ghost">Refresh</button>
+          <button id="staff-lock" type="button" class="small ghost">Sign out</button>
+        </div>
+        <p id="staff-result" class="note-box" role="status"></p>
+        <section data-step="incoming" data-title="Incoming">
+          <p class="hint">Prescriptions sent by doctors, and the ones patients reserved for collection.</p>
+          <ul id="rx-list" class="pick-list"></ul>
+          <p class="step-help">Pick a prescription to start.</p>
+        </section>
+        <section data-step="stock" data-title="Check stock">
+          <h3 id="rx-title" class="sub"></h3>
+          <p class="hint">As prescribed by the doctor:</p>
+          <ul id="rx-lines" class="rx-lines"></ul>
+          <h3 class="sub">On the shelf tonight</h3>
+          <ul id="stock-check" class="rx-lines"></ul>
+          <p id="stock-state" class="error" role="alert"></p>
+          <button type="button" id="stock-next" class="step-next">Next: dispense</button>
+          <p class="step-help">The shelf is checked live.</p>
+        </section>
+        <section data-step="dispense" data-title="Dispense">
+          <form id="dispense-form" class="form">
+            <label for="staff-rx">Prescription code</label>
+            <input id="staff-rx" name="rxCode" type="text" maxlength="24" autocomplete="off" readonly>
+            <ul id="dispense-lines" class="rx-lines"></ul>
+            <p class="note-box">The packs come off the shelf and the bill goes to the patient's claim basket. Insurance is handled by the patient; nothing is sent to an insurer from here.</p>
+            <button id="dispense-submit" type="submit" class="step-next">Dispense these medicines</button>
+            <p class="step-help">This cannot be undone.</p>
+          </form>
+        </section>
+        <section data-step="done" data-title="Done">
+          <p id="done-summary" class="note-box" role="status"></p>
+          <button type="button" id="rx-next" class="step-next">Next prescription</button>
+        </section>
+        <details class="more">
+          <summary>Ward courier for hospital staff</summary>
+          <p class="hint">Use the ward's request reference, never a patient's name.</p>
+          <div class="courier-grid">
+        <div>
+          <h3 class="sub">Priorities from now</h3>
+          <ol id="courier-timeline" class="timeline"></ol>
+        </div>
+        <div>
+          <form id="courier-form" class="form">
+            <label for="courier-ward">Ward</label>
+            <select id="courier-ward" name="wardId"></select>
+            <label for="courier-ref">Ward request reference</label>
+            <input id="courier-ref" name="wardReference" type="text" maxlength="40" placeholder="W4B-0193" autocomplete="off" required>
+            <label for="courier-code">Medicine</label>
+            <select id="courier-code" name="code"></select>
+            <label for="courier-packs">Packs</label>
+            <input id="courier-packs" name="packs" type="number" min="1" max="5" value="1" required>
+            <label for="courier-urgency">Priority</label>
+            <select id="courier-urgency" name="urgency"></select>
+            <p id="courier-error" class="error" role="alert"></p>
+            <button type="submit">Dispatch the courier</button>
+          </form>
+          <div id="courier-confirmation" class="confirmation" tabindex="-1" hidden></div>
+        </div>
+      </div>
+        </details>
+        <details class="more">
+          <summary>Emergency supply: check the rule for a medicine</summary>
+          <ol class="how-steps" aria-label="Steps">
+        <li id="wiz-step-1" aria-current="step"><span>1</span> Medicine</li>
+        <li id="wiz-step-2"><span>2</span> The rule</li>
+        <li id="wiz-step-3"><span>3</span> What to bring</li>
+      </ol>
+      <form id="supply-form" class="form step-form">
+        <label for="supply-medicine">Which medicine ran out?</label>
+        <div class="inline">
+          <input id="supply-medicine" name="medicine" type="text" minlength="3" maxlength="60" placeholder="levothyroxine" required>
+          <button type="submit">Check the rule</button>
+        </div>
+        <div id="supply-picks" class="picks" aria-label="Common medicines"></div>
+      </form>
+      <div id="supply-result" class="result wizard-result" aria-live="polite"></div>
+        </details>
+      </div>
+    </section>
+
+    <section id="shelf" data-tab="Shelf" data-staff-only class="panel" aria-labelledby="shelf-heading" hidden>
+      <h2 id="shelf-heading" class="visually-hidden">Shelf</h2>
+      <div class="panel-head">
+        <h2 id="board-heading">On the shelf tonight</h2>
+        <p id="stock-summary" class="summary" role="status">Loading the board…</p>
+      </div>
+      <p id="data-note" class="data-note" role="status" hidden></p>
+      <div class="table-scroll">
+        <table class="board">
+          <caption class="visually-hidden">Formulary lines with code, price, type, packs on hand and level</caption>
+          <thead><tr><th scope="col">Code</th><th scope="col">Medicine</th><th scope="col">Price</th><th scope="col">Type</th><th scope="col">On hand</th><th scope="col">Level</th></tr></thead>
+          <tbody id="formulary-rows"></tbody>
+        </table>
+      </div>
+      <h3 id="shortages-heading" class="sub">Shortage register</h3>
+      <div class="table-scroll">
+        <table class="flapboard">
+          <caption class="visually-hidden">Medicines in shortage with since, expected restock, alternatives and status</caption>
+          <thead><tr><th scope="col">Medicine</th><th scope="col">Since</th><th scope="col">Expected</th><th scope="col">Alternatives</th><th scope="col">Status</th></tr></thead>
+          <tbody id="shortage-rows"></tbody>
+        </table>
+      </div>
+      <details class="more">
+        <summary>Look up a medicine</summary>
+        <form id="search-form" class="form row">
+        <div><label for="search-query">Medicine</label>
+        <input id="search-query" name="query" type="text" minlength="3" maxlength="60" placeholder="amoxicillin oral suspension" required></div>
+        <div><label for="search-strength">Strength (optional)</label>
+        <input id="search-strength" name="strength" type="text" maxlength="30" placeholder="250 mg/5 ml"></div>
+        <button type="submit">Search</button>
+      </form>
+      <div id="search-result" class="result" aria-live="polite"></div>
+      </details>
+      <details class="more">
+        <summary>Reset the demo</summary>
+        <p class="hint">Puts back the seeded stock (with the last 2 amoxicillin suspension bottles), the prescriptions inbox and the shortage register, and clears couriers, bills and reservations.</p>
+        <p class="toolbar"><button type="button" id="staff-reset" class="ghost">Reset demo data</button></p>
+      </details>
+    </section>
+
+    <section id="assistant" data-tab="Ask" class="assistant panel" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Oakfield 24h Pharmacy</h2>
+      <p class="st-intro">Ask what we offer, when we are open, and how the night hatch works.</p>
+      <div class="st-chips" role="group" aria-label="Suggested questions" hidden>
+        <button type="button" class="st-chip" data-ask="What does Oakfield 24h Pharmacy offer?">What do you offer?</button>
+        <button type="button" class="st-chip" data-ask="How does the night hatch work?">How does the night hatch work?</button>
+        <button type="button" class="st-chip" data-ask="Where is Oakfield and when is it open?">Where are you and when are you open?</button>
+      </div>
+      <details class="more">
+        <summary>How the assistant works</summary>
+        <p>The assistant explains the pharmacy. After staff sign in it can also read the night board and the shortage register, check emergency supply rules, send the ward courier for hospital staff, and ask Linden Pharmacy and Harbourside Chemist who has a medicine in stock.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens, and the assistant asks another site only after the Care Registry has verified it.</p>
+      </details>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Part of CareRelay, an Open Agentic Web demo. Every organisation, medicine price and stock number here is fictional. Not medical or legal advice.</p>
+  </footer>
+</body>
+</html>

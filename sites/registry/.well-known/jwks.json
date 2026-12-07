@@ -1,0 +1,13 @@
+{
+  "keys": [
+    {
+      "kty": "EC",
+      "x": "kFE8IrESiG5eA7_d3FKZu8MEOcGHyLI4TMto14NLjfA",
+      "y": "lTAvuGALZvD_WphbifpIVXtWaiMg74JeApmAZgLgvY8",
+      "crv": "P-256",
+      "kid": "careid-registry-2026-11",
+      "alg": "ES256",
+      "use": "sig"
+    }
+  ]
+}

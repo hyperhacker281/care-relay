@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbourside Chemist</title>
+  <meta name="description" content="Harbourside Chemist on Alderbrook's harbour front: what we offer, delivery zones, 24-hour lockers, hours and how to get your medicines. A fictional demo.">
+  <meta name="theme-color" content="#1f5eff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+  <script type="module" src="sections.js"></script>
+</head>
+<body>
+  <p class="demo-band" id="demo-note">This is a fictional demo site.</p>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" class="mark-bg"/>
+          <circle cx="28" cy="12" r="4" class="mark-sun"/>
+          <path d="M6 22c3.5-3 7-3 10.5 0s7 3 10.5 0 5.5-2.4 7-1.2" class="mark-wave"/>
+          <path d="M6 29c3.5-3 7-3 10.5 0s7 3 10.5 0 5.5-2.4 7-1.2" class="mark-wave"/>
+        </svg>
+        <span class="brand-name">harbourside<span class="brand-dot">.</span><small>chemist</small></span>
+      </a>
+      <div class="head-actions">
+        <a class="head-link" id="hub-link" href="https://carerelay-hub.vercel.app">Patient hub</a>
+        <a class="head-link staff-link" href="#signin">Staff sign in</a>
+        <button type="button" id="theme-toggle" class="icon-button" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p id="open-badge" class="open-badge" role="status">Checking opening hours…</p>
+          <h1 id="hero-heading">Harbourside Chemist</h1>
+          <p class="lede">Your pharmacy on the harbour front: prescriptions, 24-hour pickup lockers and delivery to your door.</p>
+          <p class="hero-buttons">
+            <a class="btn btn-primary" id="hub-cta" href="https://carerelay-hub.vercel.app">Sign in with CareID at the patient hub</a>
+            <a class="btn btn-ghost staff-link" href="#signin">Staff sign in</a>
+          </p>
+        </div>
+      </div>
+      <svg class="hero-waves" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v40H0z"/></svg>
+    </section>
+
+    <div class="wrap stack">
+      <section id="about" data-tab="About" class="card" aria-labelledby="about-heading">
+        <p class="eyebrow">About us</p>
+        <h2 id="about-heading">About Harbourside Chemist</h2>
+        <p class="muted">A pharmacy on Quay Street with two pharmacists on duty at all times the shop is open, lockers that never close, and a delivery service for prescriptions.</p>
+        <dl class="facts">
+          <dt>Pharmacists</dt><dd id="fact-pharmacists"></dd>
+          <dt>Privacy</dt><dd id="fact-privacy"></dd>
+        </dl>
+      </section>
+    </div>
+
+    <section id="delivery" data-tab="What we offer" class="band" aria-labelledby="delivery-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">What we offer</p>
+            <h2 id="delivery-heading">Prescriptions, click and collect, lockers and delivery</h2>
+          </div>
+        </div>
+        <ul class="offer-grid">
+          <li><h3>Prescriptions</h3><p id="fact-prescriptions"></p></li>
+          <li><h3>Click and collect</h3><p id="fact-collect"></p></li>
+          <li><h3>Home delivery</h3><p id="fact-delivery"></p></li>
+        </ul>
+        <div class="delivery-grid">
+          <figure class="map-card">
+            <svg class="zone-map" viewBox="0 0 480 300" role="img" aria-labelledby="map-title">
+              <title id="map-title">Stylised map of Alderbrook's delivery zones: Northfield to the north, Riverside to the west, Harbour and Old Town on the waterfront, and the area outside Alderbrook around them.</title>
+              <defs>
+                <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" class="hatch-bg"/><line x1="0" y1="0" x2="0" y2="8" class="hatch-line"/></pattern>
+              </defs>
+              <rect class="zone zone-outside" x="0" y="0" width="480" height="300" rx="18" fill="url(#hatch)"/>
+              <polygon class="zone zone-northfield" points="56,30 424,30 446,112 300,124 160,118 36,102"/>
+              <polygon class="zone zone-riverside" points="36,102 160,118 206,192 160,246 30,238"/>
+              <polygon class="zone zone-harbour" points="160,118 300,124 446,112 452,206 380,220 300,210 206,192"/>
+              <path class="river" d="M92 30c10 40-20 70 10 110s70 60 70 110"/>
+              <path class="sea" d="M0 238c60 14 120 14 180 2s120-36 180-30 90 14 120 6V282q0 18-18 18H18q-18 0-18-18z"/>
+              <text class="sea-label" x="300" y="282">Alderbrook Harbour</text>
+              <g class="zone-text"><text x="150" y="62">Northfield &amp; Linden Row</text><text id="zone-fee-northfield" class="fee" x="150" y="82"></text></g>
+              <g class="zone-text"><text x="44" y="160">Riverside</text><text id="zone-fee-riverside" class="fee" x="44" y="180"></text></g>
+              <g class="zone-text"><text x="250" y="152">Harbour &amp; Old Town</text><text id="zone-fee-harbour" class="fee" x="250" y="172"></text></g>
+              <g class="zone-text outside-text"><text x="16" y="20">Outside Alderbrook ·</text><text id="zone-fee-outside" class="fee" x="138" y="20"></text></g>
+              <g class="pin pin-shop" transform="translate(372 186)"><circle r="9"/><path d="M-3.5 0h7M0 -3.5v7"/></g>
+              <g class="pin pin-locker" transform="translate(206 138)"><circle r="8"/><rect x="-3.5" y="-3.5" width="7" height="7" rx="1"/></g>
+            </svg>
+            <figcaption>
+              <ul id="zones-list" class="legend"></ul>
+              <p class="map-key"><span class="key key-shop"></span> Harbourside Chemist, 22 Quay Street <span class="key key-locker"></span> Station lockers</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="lockers" data-tab="What we offer" class="lockers-section" aria-labelledby="lockers-heading">
+      <div class="wrap lockers-inner">
+        <svg class="locker-art" viewBox="0 0 260 220" aria-hidden="true">
+          <rect x="10" y="10" width="200" height="200" rx="14" class="lk-body"/>
+          <g class="lk-doors">
+            <rect x="24" y="24" width="52" height="40" rx="5"/><rect x="84" y="24" width="52" height="40" rx="5"/><rect x="144" y="24" width="52" height="40" rx="5"/>
+            <rect x="24" y="72" width="52" height="40" rx="5"/><rect x="144" y="72" width="52" height="40" rx="5"/>
+            <rect x="24" y="120" width="52" height="40" rx="5"/><rect x="84" y="120" width="52" height="40" rx="5"/><rect x="144" y="120" width="52" height="40" rx="5"/>
+            <rect x="24" y="168" width="112" height="30" rx="5"/>
+          </g>
+          <rect x="84" y="72" width="52" height="40" rx="5" class="lk-open"/>
+          <rect x="96" y="86" width="28" height="22" rx="3" class="lk-parcel"/>
+          <path d="M96 92h28" class="lk-tape"/>
+          <path d="M136 72l22 -8v56l-22 -8z" class="lk-door-open"/>
+          <rect x="150" y="168" width="46" height="30" rx="5" class="lk-pad"/>
+          <g class="lk-keys"><circle cx="161" cy="177" r="2.4"/><circle cx="173" cy="177" r="2.4"/><circle cx="185" cy="177" r="2.4"/><circle cx="161" cy="189" r="2.4"/><circle cx="173" cy="189" r="2.4"/><circle cx="185" cy="189" r="2.4"/></g>
+          <rect x="218" y="160" width="36" height="22" rx="11" class="lk-pin-bg"/>
+          <text x="236" y="175" class="lk-pin">PIN</text>
+        </svg>
+        <div>
+          <p class="eyebrow">Locker pickup</p>
+          <h2 id="lockers-heading">Collect any time, day or night</h2>
+          <ol class="how-steps">
+            <li><strong>We load it</strong> at the next run, 12:00 or 17:00.</li>
+            <li><strong>You get a PIN</strong> in your patient hub when your order is ready.</li>
+            <li><strong>Type your PIN</strong> on the keypad and take your bag.</li>
+          </ol>
+          <ul id="lockers-list" class="locker-cards"></ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap stack">
+      <section id="store" data-tab="Visit us" class="card store" aria-labelledby="store-heading">
+        <div class="store-grid">
+          <div>
+            <p class="eyebrow">Visit us</p>
+            <h2 id="store-heading">Opening hours</h2>
+            <p id="hours-status" class="open-badge" role="status"></p>
+            <table class="hours">
+              <caption class="visually-hidden">Opening hours by day</caption>
+              <tbody id="hours-list"></tbody>
+            </table>
+          </div>
+          <dl class="facts">
+            <dt>Address</dt><dd id="fact-address"></dd>
+            <dt>Phone</dt><dd id="fact-phone"></dd>
+            <dt>Opening hours</dt><dd id="fact-hours"></dd>
+            <dt>Pharmacists</dt><dd id="fact-pharmacists"></dd>
+            <dt>Click &amp; collect</dt><dd id="fact-collect"></dd>
+            <dt>Prescriptions</dt><dd id="fact-prescriptions"></dd>
+            <dt>Home delivery</dt><dd id="fact-delivery"></dd>
+            <dt>Privacy</dt><dd id="fact-privacy"></dd>
+          </dl>
+        </div>
+        <h3>Other Alderbrook services</h3>
+        <ul id="partner-links" class="partners"></ul>
+      </section>
+
+      <section id="care" data-tab="Get medicines" class="card" aria-labelledby="care-heading">
+        <p class="eyebrow">Get medicines</p>
+        <h2 id="care-heading">How to get your medicines from Harbourside</h2>
+        <p class="muted">Patients never sign in on this page. Everything personal happens in your own patient hub, with CareID.</p>
+        <ol class="care-steps">
+          <li><span class="care-n">1</span><div><h3>Sign in with CareID</h3><p>Open the patient hub and sign in. Your doctor's prescription is waiting there.</p></div></li>
+          <li><span class="care-n">2</span><div><h3>Ask the assistant</h3><p>Tell the assistant in the hub to send the prescription to Harbourside and how you want it: at the counter, in a locker or at your door.</p></div></li>
+          <li><span class="care-n">3</span><div><h3>Pick up or get it delivered</h3><p>Collect it when the hub says it is ready, or take the delivery. The bill goes to your claim basket in the hub, and you choose what to send to your insurer.</p></div></li>
+        </ol>
+        <p class="hero-buttons"><a class="btn btn-primary" id="care-cta" href="https://carerelay-hub.vercel.app">Sign in with CareID at the patient hub</a></p>
+      </section>
+
+      <section id="signin" data-tab="Staff sign in" data-staff-hide class="card signin" aria-labelledby="signin-heading">
+        <h2 id="signin-heading">Staff sign in</h2>
+        <p class="muted">For Harbourside's pharmacists only. Nothing is shown until you sign in.</p>
+        <form id="staff-form" class="form">
+          <label for="staff-code">Staff code</label>
+          <input id="staff-code" name="staffCode" type="password" maxlength="64" autocomplete="off" required>
+          <p class="muted demo-codes">Demo staff code: <code id="staff-demo-code">alderbrook-staff-demo</code></p>
+          <p id="staff-error" class="error" role="alert"></p>
+          <button type="submit" class="btn btn-primary">Sign in</button>
+        </form>
+      </section>
+
+      <section id="workspace" data-tab="Pharmacy workspace" data-staff-only class="card workspace" aria-labelledby="ws-heading" hidden>
+        <h2 id="ws-heading" class="visually-hidden">Pharmacy workspace</h2>
+        <div id="staff-panel" class="steps" hidden>
+          <div class="ws-top">
+            <span id="staff-message" class="muted" role="status">Signed in.</span>
+            <button id="staff-refresh" type="button" class="btn btn-ghost small">Refresh</button>
+            <button id="staff-lock" type="button" class="btn btn-ghost small">Sign out</button>
+          </div>
+          <p id="staff-result" class="note-box" role="status"></p>
+          <section data-step="incoming" data-title="Incoming">
+            <p class="muted">Prescriptions sent by doctors, and the ones patients reserved for collection or delivery.</p>
+            <ul id="rx-list" class="pick-list"></ul>
+            <p class="step-help">Pick a prescription to start.</p>
+            <details class="more">
+              <summary>A customer is collecting a click and collect order</summary>
+              <label for="staff-order">Order code</label>
+              <input id="staff-order" name="orderCode" type="text" maxlength="10" autocomplete="off" placeholder="HSC-7K2QMA">
+              <button type="button" id="staff-collect" class="btn btn-ghost small">Mark collected</button>
+              <p class="step-help">Its packs leave the shelf.</p>
+            </details>
+          </section>
+          <section data-step="stock" data-title="Check stock">
+            <h3 id="rx-title" class="sub"></h3>
+            <p class="muted">As prescribed by the doctor:</p>
+            <ul id="rx-lines" class="rx-lines"></ul>
+            <h3 class="sub">On the shelf</h3>
+            <ul id="stock-check" class="rx-lines"></ul>
+            <p id="stock-state" class="error" role="alert"></p>
+            <button type="button" id="stock-next" class="btn btn-primary step-next">Next: dispense</button>
+            <p class="step-help">The shelf is checked live.</p>
+          </section>
+          <section data-step="dispense" data-title="Dispense">
+            <form id="dispense-form" class="form">
+              <label for="staff-rx">Prescription code</label>
+              <input id="staff-rx" name="rxCode" type="text" maxlength="24" autocomplete="off" readonly>
+              <ul id="dispense-lines" class="rx-lines"></ul>
+              <p class="note-box">The packs come off the shelf and the bill goes to the patient's claim basket. Insurance is handled by the patient; nothing is sent to an insurer from here.</p>
+              <button id="dispense-submit" type="submit" class="btn btn-primary step-next">Dispense these medicines</button>
+              <p class="step-help">This cannot be undone.</p>
+            </form>
+          </section>
+          <section data-step="done" data-title="Done">
+            <p id="done-summary" class="note-box" role="status"></p>
+            <button type="button" id="rx-next" class="btn btn-primary step-next">Next prescription</button>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <section id="shop" data-tab="Shelf" data-staff-only class="shop" aria-labelledby="shop-heading" hidden>
+      <div class="wrap">
+        <a id="basket-toggle" class="basket-button" href="#basket" aria-controls="basket">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.3 10.2a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+          <span class="basket-word">Basket</span>
+          <span id="basket-count" class="count">0</span>
+        </a>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Stock</p>
+            <h2 id="shop-heading">The shelf</h2>
+          </div>
+          <p id="stock-summary" class="muted" role="status">Loading the aisles…</p>
+        </div>
+
+        <form id="search-form" class="searchbar" role="search">
+          <label for="search-query" class="visually-hidden">Search products and medicines</label>
+          <input id="search-query" name="query" type="search" minlength="3" maxlength="60" placeholder="Search: paracetamol, atorvastatin 20 mg…" required>
+          <label for="search-strength" class="visually-hidden">Strength (optional)</label>
+          <input id="search-strength" name="strength" type="text" maxlength="30" placeholder="Strength (optional)">
+          <button type="submit" class="btn btn-primary">Find</button>
+        </form>
+        <div id="search-result" class="result" aria-live="polite"><p class="muted">Typing filters the shelf. Press Find for prices, stock and generic equivalents.</p></div>
+
+        <div class="toolbar">
+          <div id="category-chips" class="chips" role="group" aria-label="Categories"></div>
+          <div class="sort">
+            <label for="sort-select">Sort</label>
+            <select id="sort-select">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name A to Z</option>
+            </select>
+          </div>
+        </div>
+        <p id="data-note" class="data-note" role="status" hidden></p>
+
+        <div class="shop-body">
+          <div id="product-grid" class="product-grid" aria-label="Products"></div>
+
+          <aside id="basket" class="drawer" aria-labelledby="basket-heading" data-open="false">
+            <button type="button" id="basket-handle" class="drawer-handle" aria-expanded="false" aria-controls="basket-body">
+              <span id="basket-heading" class="drawer-title">Your basket</span>
+              <span id="basket-handle-total" class="drawer-sum">€0.00</span>
+            </button>
+            <div id="basket-body" class="drawer-body">
+              <p class="muted">Click and collect: over-the-counter products, paid when you collect.</p>
+              <ul id="basket-list" class="basket" aria-live="polite"></ul>
+              <p id="add-error" class="error" role="alert"></p>
+              <dl class="totals">
+                <dt>Packs</dt><dd id="basket-items">0</dd>
+                <dt>Collection</dt><dd>Free</dd>
+                <dt class="grand">Total</dt><dd id="basket-total" class="grand">€0.00</dd>
+              </dl>
+              <form id="order-form" class="form">
+                <label for="order-collection">Collect</label>
+                <select id="order-collection" name="collection">
+                  <option value="locker">From a 24-hour locker</option>
+                  <option value="store">At the counter</option>
+                </select>
+                <label for="order-locker">Locker</label>
+                <select id="order-locker" name="lockerId"></select>
+                <p id="order-error" class="error" role="alert"></p>
+                <button type="submit" class="btn btn-primary btn-block">Place the order</button>
+              </form>
+              <div id="order-confirmation" class="tracker" tabindex="-1" hidden></div>
+            </div>
+          </aside>
+        </div>
+
+        <details class="more">
+          <summary>Reset the demo</summary>
+          <p class="muted">Puts back the seeded stock and prescriptions and clears orders, reservations and bills.</p>
+          <button type="button" id="staff-reset" class="btn btn-danger">Reset demo data</button>
+        </details>
+      </div>
+    </section>
+
+    <div class="wrap stack">
+      <section id="assistant" data-tab="Ask" class="assistant card" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Harbourside Chemist</h2>
+        <p class="st-intro">Ask what we offer, how delivery and lockers work, and when we are open.</p>
+        <div class="st-chips" role="group" aria-label="Suggested questions" hidden>
+          <button type="button" class="st-chip" data-ask="What does Harbourside Chemist offer?">What do you offer?</button>
+          <button type="button" class="st-chip" data-ask="How do the 24-hour lockers work?">How do the lockers work?</button>
+          <button type="button" class="st-chip" data-ask="Which areas do you deliver to?">Which areas do you deliver to?</button>
+        </div>
+        <details class="more">
+          <summary>How the assistant works</summary>
+          <p>The assistant explains the pharmacy. After staff sign in it can also search the aisles, fill a click and collect basket, answer about lockers and delivery windows, and ask Linden Pharmacy and Oakfield 24h Pharmacy who has a medicine in stock.</p>
+          <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens, and the assistant asks another site only after the Care Registry has verified it.</p>
+        </details>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap"><p>Part of CareRelay, an Open Agentic Web demo. Every organisation, product, price and stock number here is fictional. Not medical advice.</p></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+sites/*/server/
+sites/*/tests/
+tests/
+.docs/

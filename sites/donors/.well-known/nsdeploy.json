@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "alderbrook_donor_circle",
+      "front_man": "donor_circle_assistant",
+      "aliases": [
+        "alderbrook_donor_circle",
+        "donor_circle_assistant"
+      ],
+      "url": "alderbrook_donor_circle"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

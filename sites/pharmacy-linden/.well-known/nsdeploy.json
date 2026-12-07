@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "linden_pharmacy",
+      "front_man": "linden_pharmacist",
+      "aliases": [
+        "linden_pharmacy",
+        "linden_pharmacist"
+      ],
+      "url": "linden_pharmacy"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

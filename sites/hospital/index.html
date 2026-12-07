@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alderbrook General Hospital</title>
+  <meta name="description" content="Alderbrook General Hospital: what we are, our departments and services, visiting hours, address and how to get care. A fictional demo.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Overpass:wght@600;800;900&family=Overpass+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+  <script type="module" src="sections.js"></script>
+</head>
+<body>
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M12.5 5l7 7-7 7"/></symbol>
+      <symbol id="p-emergency" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+      <symbol id="p-cardiology" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.4 4.4 0 0 1 12 6.6a4.4 4.4 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3z"/><path d="M5 12h3.5l1.5-2.5 2.5 5 1.5-2.5H19"/></symbol>
+      <symbol id="p-orthopaedics" viewBox="0 0 24 24" fill="currentColor"><path d="M8.6 7.2 16.8 15.4" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="5.6" cy="7.6" r="2.4"/><circle cx="7.6" cy="5.6" r="2.4"/><circle cx="16.4" cy="18.4" r="2.4"/><circle cx="18.4" cy="16.4" r="2.4"/></symbol>
+      <symbol id="p-maternity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5h16a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z"/><path d="M11.5 10.5V4a7 7 0 0 1 7.5 6.5"/><circle cx="8" cy="19.5" r="1.6"/><circle cx="15" cy="19.5" r="1.6"/></symbol>
+      <symbol id="p-paediatrics" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="6.5"/><circle cx="6.5" cy="6.5" r="2.4"/><circle cx="17.5" cy="6.5" r="2.4"/><path d="M9.5 16q2.5 1.8 5 0"/><path d="M9.7 12h.01M14.3 12h.01" stroke-width="2.6"/></symbol>
+      <symbol id="p-radiology" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M12 6v12M8 8.5h8M7.5 11.5h9M8 14.5h8"/></symbol>
+      <symbol id="p-oncology" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c-2.4 0-3.6 1.8-3.6 3.6 0 2.1 1.6 4.4 3.6 6.8 2-2.4 3.6-4.7 3.6-6.8 0-1.8-1.2-3.6-3.6-3.6z"/><path d="M10 10.4 5.2 20.6l3-.9 1.7 2.6L13 15"/><path d="M14 10.4l4.8 10.2-3-.9-1.7 2.6L11 15"/></symbol>
+      <symbol id="p-parking" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5"/></symbol>
+      <symbol id="p-cafe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v3M12 3.5v3"/></symbol>
+      <symbol id="p-chapel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5M9.8 4.3h4.4M5 21.5V12l7-4.2 7 4.2v9.5z"/><path d="M10 21.5v-4.5a2 2 0 0 1 4 0v4.5"/></symbol>
+      <symbol id="p-interpreters" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h11v8H8l-3 3v-3H3z"/><path d="M10 15v2h6l3 3v-3h2V9h-4"/></symbol>
+      <symbol id="p-wheelchairs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4" r="1.6" fill="currentColor"/><path d="M10 7.5v5.5h5.5l2.5 6.5M10 10h5"/><path d="M7.5 10.8a5.6 5.6 0 1 0 7.4 7.2"/></symbol>
+      <symbol id="p-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a4.8 4.8 0 0 1 6.4 0"/><circle cx="12" cy="19.5" r="1.3" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="p-pharmacy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.8a4.9 4.9 0 0 1 6.9 6.9l-6.5 6.5a4.9 4.9 0 0 1-6.9-6.9z"/><path d="M7 7.1l6.9 6.9"/></symbol>
+      <symbol id="p-visiting" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+      <symbol id="p-staff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    </defs>
+  </svg>
+
+  <p class="demo-band" id="demo-note">This is a fictional demo site.</p>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="4"/><path d="M9 7h4v7h6V7h4v18h-4v-7h-6v7H9z" fill="#fff"/></svg>
+        <span class="brand-text"><span class="brand-name">Alderbrook General</span><span class="brand-sub">Hospital · open 24 hours</span></span>
+      </a>
+      <div class="head-actions">
+        <a class="head-link" id="hub-link" href="https://carerelay-hub.vercel.app/">Patient hub</a>
+        <a class="head-link staff-link" href="#signin">Staff sign in</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark signs</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="lvl-badge">G</span> Main entrance · 1 Infirmary Road</p>
+        <h1 id="hero-heading">Alderbrook General Hospital</h1>
+        <p class="lede">Emergency care around the clock, outpatient clinics and wards for the whole of Alderbrook.</p>
+        <p class="hero-buttons">
+          <a class="btn" id="hub-cta" href="https://carerelay-hub.vercel.app/">Sign in with CareID at the patient hub</a>
+          <a class="btn ghost staff-link" href="#signin">Staff sign in</a>
+        </p>
+        <p class="emergency-note" id="fact-emergency"></p>
+      </div>
+    </section>
+    <p id="data-note" class="data-note" role="status" hidden></p>
+
+    <section id="about" data-tab="About" class="panel" aria-labelledby="about-heading">
+      <div class="sign-head" style="--zone: var(--z-info)">
+        <h2 id="about-heading">About the hospital</h2>
+      </div>
+      <p class="hint">A general hospital with an emergency department, specialist clinics, wards, a children's unit and a maternity wing. Staff and patients are helped in many languages.</p>
+      <h3 class="sub-sign">Who we work with</h3>
+      <ul class="partners" id="partner-list"></ul>
+    </section>
+
+    <section id="offer" data-tab="What we offer" class="panel" aria-labelledby="offer-heading">
+      <div class="sign-head" style="--zone: var(--z-cardiology)">
+        <h2 id="offer-heading">What we offer</h2>
+      </div>
+      <p class="hint">Each department has its own colour and symbol, the same as the signs inside the hospital. Choose one for its level, specialists and languages.</p>
+      <ul class="departments" id="department-list"></ul>
+      <div class="dept-panel" id="dept-panel" role="region" aria-live="polite" aria-label="Department details" hidden></div>
+      <h3 class="sub-sign">Visitor guide</h3>
+      <ul class="amenities" id="amenity-list"></ul>
+    </section>
+
+    <section id="visit" data-tab="Visit us" class="panel facts" aria-labelledby="visit-heading">
+      <div class="sign-head" style="--zone: var(--z-oncology)">
+        <h2 id="visit-heading">Visit us</h2>
+      </div>
+      <dl>
+        <dt>Address</dt><dd id="fact-address"></dd>
+        <dt>Phone</dt><dd id="fact-phone"></dd>
+        <dt>Visiting</dt><dd id="fact-visiting"></dd>
+      </dl>
+      <h3 class="sub-sign"><svg class="picto" aria-hidden="true"><use href="#p-visiting"/></svg> Visiting hours by ward</h3>
+      <dl class="visiting" id="visiting-list"></dl>
+    </section>
+
+    <section id="care" data-tab="Get care" class="panel" aria-labelledby="care-heading">
+      <div class="sign-head" style="--zone: var(--z-orthopaedics)">
+        <h2 id="care-heading">How to get care here</h2>
+      </div>
+      <p class="hint">Patients never sign in on this page. Everything personal happens in your own patient hub, with CareID.</p>
+      <ol class="care-steps">
+        <li><span class="care-n">1</span><div><h3>Sign in with CareID</h3><p>Open the patient hub and sign in. Your assistant there knows what you choose to share.</p></div></li>
+        <li><span class="care-n">2</span><div><h3>Pick a clinic and a time</h3><p>Say what you need. The hub finds the department and books a free time or a bed for you.</p></div></li>
+        <li><span class="care-n">3</span><div><h3>Come to your visit</h3><p>Your notes and prescriptions appear in your hub afterwards. Bills wait in your claim basket and you choose what to send to your insurer.</p></div></li>
+      </ol>
+      <p class="hero-buttons"><a class="btn" id="care-cta" href="https://carerelay-hub.vercel.app/">Sign in with CareID at the patient hub</a></p>
+      <dl class="facts-list">
+        <dt>Booking</dt><dd id="fact-booking"></dd>
+        <dt>Insurance</dt><dd id="fact-insurance"></dd>
+        <dt>Insurers we work with</dt><dd id="insurer-list"></dd>
+      </dl>
+    </section>
+
+    <section id="signin" data-tab="Staff sign in" data-staff-hide class="panel signin" aria-labelledby="signin-heading">
+      <div class="sign-head" style="--zone: var(--z-staff)">
+        <svg class="picto" aria-hidden="true"><use href="#p-staff"/></svg>
+        <h2 id="signin-heading">Staff sign in</h2>
+      </div>
+      <p class="hint">For hospital staff only. Nothing is shown until you sign in.</p>
+      <form id="portal-form" class="form signin-form">
+        <h3>Specialists</h3>
+        <div class="field">
+          <label for="portal-doctor">Clinician</label>
+          <select id="portal-doctor" name="doctorId"></select>
+        </div>
+        <div class="field">
+          <label for="portal-pin">PIN</label>
+          <input id="portal-pin" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required>
+        </div>
+        <p class="hint demo-codes" id="demo-pins"></p>
+        <p id="portal-error" class="error" role="alert"></p>
+        <button type="submit">Sign in</button>
+      </form>
+      <form id="staff-form" class="form signin-form">
+        <h3>Front desk</h3>
+        <div class="field">
+          <label for="staff-code">Staff code</label>
+          <input id="staff-code" name="code" type="password" maxlength="64" autocomplete="off" required>
+        </div>
+        <p class="hint demo-codes">Demo staff code: <code id="staff-demo-code"></code></p>
+        <p id="staff-error" class="error" role="alert"></p>
+        <button type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="workspace" data-tab="Specialist workspace" data-staff-only="doctor" class="panel workspace" aria-labelledby="ws-heading" hidden>
+      <h2 id="ws-heading" class="visually-hidden">Specialist workspace</h2>
+      <div class="ws-top">
+        <p id="portal-status" class="summary" role="status" tabindex="-1"></p>
+        <button id="portal-signout" type="button" class="quiet small">Sign out</button>
+      </div>
+      <p id="portal-msg" class="note-box ws-msg" role="status"></p>
+      <div id="portal-panel" class="steps" hidden>
+        <section data-step="today" data-title="Today's patients">
+          <label for="portal-date">Day</label>
+          <input id="portal-date" type="date">
+          <ul id="portal-list" class="portal-list pick-list"></ul>
+          <p class="step-help">Pick a patient to open their visit.</p>
+        </section>
+        <section data-step="open" data-title="Open the patient">
+          <div id="portal-detail" class="portal-detail" hidden>
+            <h3 id="portal-detail-title"></h3>
+            <div id="portal-shared" class="portal-shared"></div>
+            <div id="portal-records" class="portal-records"></div>
+          </div>
+          <button type="button" class="step-next" data-step-next="Opened">Next: notes and diagnosis</button>
+          <p class="step-help">You only see what the patient chose to share in the hub.</p>
+        </section>
+        <section data-step="note" data-title="Notes and diagnosis">
+          <form id="pf-note" class="form">
+            <label for="pf-note-summary">Note</label>
+            <textarea id="pf-note-summary" rows="3" maxlength="2000" required></textarea>
+            <label for="pf-note-diagnosis">Diagnosis</label>
+            <input id="pf-note-diagnosis" type="text" maxlength="300">
+            <button type="submit" class="step-next">Save and go to prescribing</button>
+            <p class="step-help">Saved as a new version and added to the patient's profile.</p>
+          </form>
+        </section>
+        <section data-step="rx" data-title="Prescribe" data-optional>
+          <form id="pf-rx" class="form">
+            <p class="step-help">Pick each medicine from the formulary. The dose and quantity come from fixed lists.</p>
+            <div id="pf-rx-lines"></div>
+            <button type="button" id="pf-rx-add" class="quiet small">Add another medicine</button>
+            <label for="pf-rx-pharmacy">Suggest a pharmacy (optional)</label>
+            <select id="pf-rx-pharmacy"></select>
+            <p id="pf-rx-error" class="error" role="alert"></p>
+            <button type="submit" class="step-next">Prescribe and go to requests</button>
+            <p class="step-links"><button type="button" class="link-btn" data-skip="No prescription">No prescription needed</button></p>
+          </form>
+        </section>
+        <section data-step="tests" data-title="Needs from other organisations" data-optional>
+          <form id="pf-lab" class="form">
+            <fieldset id="pf-lab-tests" class="ticks"><legend>Tests at Clearpath Diagnostics</legend></fieldset>
+            <label for="pf-lab-mode">Who books</label>
+            <select id="pf-lab-mode"><option value="patient_arranges">Patient arranges it</option><option value="doctor_booked">I book it (asks the patient to share)</option></select>
+            <label for="pf-lab-note">Clinical note</label>
+            <input id="pf-lab-note" type="text" maxlength="300">
+            <button type="submit" class="step-next">Order tests and go to finish</button>
+          </form>
+          <details class="more">
+            <summary>Request blood</summary>
+            <form id="pf-blood" class="form">
+              <label for="pf-blood-group">Group</label>
+              <select id="pf-blood-group"></select>
+              <label for="pf-blood-component">Component</label>
+              <select id="pf-blood-component"></select>
+              <label for="pf-blood-units">Units</label>
+              <input id="pf-blood-units" type="number" min="1" max="20" value="1" required>
+              <label for="pf-blood-urgency">Urgency</label>
+              <select id="pf-blood-urgency"></select>
+              <button type="submit" class="danger">Request blood</button>
+            </form>
+          </details>
+          <p class="step-help">Admitting and discharging a patient is done by the front desk, when the visit is completed.</p>
+          <p class="step-links"><button type="button" class="link-btn" data-skip="No requests">Nothing needed from others</button></p>
+        </section>
+        <section data-step="finish" data-title="Finish the visit">
+          <form id="pf-inv" class="form">
+            <p class="hint">Bills the specialist visit and completes the appointment; the latest note goes with it.</p>
+            <p class="note-box">Insurance is handled by the patient: this bill is added to their claim basket.</p>
+            <button type="submit" class="step-next">Finish the visit</button>
+            <p class="step-help">The bill is added to the claim basket and the visit is marked done.</p>
+          </form>
+        </section>
+        <div class="ws-done">
+          <p id="portal-done" class="note-box" role="status" hidden></p>
+          <button type="button" id="portal-next-patient" class="step-next" hidden>Next patient</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="frontdesk" data-tab="Front desk" data-staff-only="desk" class="panel staff" aria-labelledby="staff-heading" hidden>
+      <div class="sign-head" style="--zone: var(--z-staff)">
+        <svg class="picto" aria-hidden="true"><use href="#p-staff"/></svg>
+        <h2 id="staff-heading">Front desk</h2>
+      </div>
+      <div id="staff-panel" class="steps" hidden>
+        <p id="staff-message" class="notice" role="status"></p>
+        <div class="staff-buttons">
+          <button type="button" id="staff-refresh" class="quiet">Refresh</button>
+          <button type="button" id="staff-close" class="quiet">Sign out</button>
+        </div>
+        <details class="more" open>
+          <summary>Appointments: complete a visit</summary>
+          <div class="table-scroll">
+            <table class="grid">
+              <thead><tr><th scope="col">Appointment</th><th scope="col">Patient</th><th scope="col">When</th><th scope="col">Clinic</th><th scope="col">Status</th><th scope="col">Complete</th></tr></thead>
+              <tbody id="staff-appointments"></tbody>
+            </table>
+          </div>
+        </details>
+        <details class="more">
+          <summary>Bills added to patients' claim baskets</summary>
+          <div class="table-scroll">
+            <table class="grid">
+              <thead><tr><th scope="col">Bill</th><th scope="col">Patient</th><th scope="col">Services</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
+              <tbody id="staff-claims"></tbody>
+            </table>
+          </div>
+        </details>
+        <details class="more">
+          <summary>Blood requests</summary>
+          <form id="blood-form" class="form form-inline">
+            <div class="field"><label for="blood-group">Blood group</label><select id="blood-group" name="bloodGroup"></select></div>
+            <div class="field"><label for="blood-component">Component</label><select id="blood-component" name="component"></select></div>
+            <div class="field"><label for="blood-units">Units</label><input id="blood-units" name="units" type="number" min="1" max="20" value="2" required></div>
+            <div class="field"><label for="blood-urgency">Urgency</label><select id="blood-urgency" name="urgency"></select></div>
+            <div class="field"><label for="blood-ward">Ward</label><select id="blood-ward" name="wardId"></select></div>
+            <button type="submit">Raise blood request</button>
+          </form>
+          <p id="blood-error" class="error" role="alert"></p>
+          <p class="hint">Emergency and urgent requests also go, signed, to the Alderbrook Donor Circle. Reserve the units themselves at the <a id="bloodbank-link" href="https://carerelay-bloodbank.vercel.app/#reserve">Alderbrook Blood Centre</a> with the request reference.</p>
+          <div class="table-scroll">
+            <table class="grid">
+              <thead><tr><th scope="col">Reference</th><th scope="col">Blood</th><th scope="col">Urgency</th><th scope="col">Needed by</th><th scope="col">Donor Circle</th></tr></thead>
+              <tbody id="staff-blood"></tbody>
+            </table>
+          </div>
+        </details>
+        <details class="more" id="staff-threads">
+          <summary>Document requests from patients</summary>
+          <p class="hint">A patient asked for a document, for example for their own claim. Reply with the file: it goes back, signed, to the patient's thread in the hub.</p>
+          <button id="threads-load" type="button" class="quiet">Show requests</button>
+          <p id="threads-msg" class="summary" role="status"></p>
+          <ul id="threads-list" class="threads-list"></ul>
+        </details>
+        <details class="more">
+          <summary>Reset demo data</summary>
+          <p class="hint">Puts this hospital's own data back to the demo's start: wards and the emergency wait as seeded, fresh clinic slots, only the three seeded appointments, and no bills or blood requests waiting to be sent. Other CareRelay sites keep their data.</p>
+          <button type="button" id="staff-reset" class="danger">Reset demo data</button>
+        </details>
+      </div>
+    </section>
+
+    <section id="assistant" data-tab="Ask" class="assistant panel" aria-labelledby="assistant-heading">
+      <div class="sign-head" style="--zone: var(--z-ask)">
+        <h2 id="assistant-heading">Ask Alderbrook General Hospital</h2>
+      </div>
+      <p class="st-intro">Ask about the emergency wait, beds, departments, free clinic slots and visiting hours.</p>
+      <div class="st-chips" role="group" aria-label="Suggested questions" hidden>
+        <button type="button" class="st-chip" data-ask="How long is the emergency wait right now?">How long is the emergency wait right now?</button>
+        <button type="button" class="st-chip" data-ask="Which departments have free beds?">Which departments have free beds?</button>
+        <button type="button" class="st-chip" data-ask="When is a cardiologist free next week?">When is a cardiologist free next week?</button>
+      </div>
+      <details class="more">
+        <summary>How the assistant works</summary>
+        <p>The assistant reads the live emergency wait, beds, departments, free clinic slots, visiting hours and amenities. With your agreement it can also ask the Blood Centre, the Donor Circle, Meridian Health Mutual or the Care Registry. It never books: patients book in their CareRelay hub with CareID.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Never type a patient's name or details into the chat.</p>
+      </details>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Part of CareRelay, an Open Agentic Web demo. Every organisation, person and number here is fictional, and nothing here is medical advice.</p>
+  </footer>
+</body>
+</html>

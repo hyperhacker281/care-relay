@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "alderbrook_blood_centre",
+      "front_man": "blood_centre_assistant",
+      "aliases": [
+        "alderbrook_blood_centre",
+        "blood_centre_assistant"
+      ],
+      "url": "alderbrook_blood_centre"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

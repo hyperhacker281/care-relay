@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "willow_street_clinic"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

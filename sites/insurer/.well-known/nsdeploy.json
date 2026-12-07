@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "meridian_health_mutual",
+      "front_man": "insurer_assistant",
+      "aliases": [
+        "meridian_health_mutual",
+        "insurer_assistant"
+      ],
+      "url": "meridian_health_mutual"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

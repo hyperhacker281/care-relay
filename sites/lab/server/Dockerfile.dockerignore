@@ -1,0 +1,10 @@
+# Only what the image needs from sites/lab.
+*
+!js/lab-data.js
+!js/lab-rules.js
+!js/lab-page.js
+!js/lab-v2.js
+!server/package.json
+!server/package-lock.json
+!server/src
+!server/src/**

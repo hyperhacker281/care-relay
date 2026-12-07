@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "clearpath_diagnostics",
+      "front_man": "lab_assistant",
+      "aliases": [
+        "clearpath_diagnostics",
+        "lab_assistant"
+      ],
+      "url": "clearpath_diagnostics"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

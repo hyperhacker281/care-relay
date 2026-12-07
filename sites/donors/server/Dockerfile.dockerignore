@@ -1,0 +1,10 @@
+# Only what the image needs from sites/donors.
+*
+!js/circle-data.js
+!js/eligibility-rules.js
+!js/circle-board.js
+!js/signup-rules.js
+!server/package.json
+!server/package-lock.json
+!server/src
+!server/src/**

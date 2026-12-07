@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alderbrook Blood Centre</title>
+  <meta name="description" content="The Alderbrook Blood Centre: what we collect and supply, who can give blood, our address and hours, and how hospitals and donors work with us. A fictional demo.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0a0b" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+  <script type="module" src="sections.js"></script>
+</head>
+<body>
+  <p class="demo-band" id="demo-note">This is a fictional demo site.</p>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 7 9 11.5 9 17a9 9 0 0 1-18 0c0-5.5 4-10 9-17z"/></svg>
+        <span class="brand-name">Alderbrook <b>Blood Centre</b></span>
+      </a>
+      <div class="head-actions">
+        <a class="head-link" id="hub-link" href="https://carerelay-hub.vercel.app">Patient hub</a>
+        <a class="head-link staff-link" href="#signin">Staff sign in</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="ops wrap" aria-labelledby="intro-heading">
+      <div class="ops-title">
+        <p class="eyebrow">Regional blood service · Alderbrook</p>
+        <h1 id="intro-heading">Alderbrook Blood Centre</h1>
+        <p class="lede">The regional blood service: we collect, test and supply blood to every hospital in the region.</p>
+        <p class="hero-buttons">
+          <a class="cta" id="hub-cta" href="https://carerelay-hub.vercel.app">Sign in with CareID at the patient hub</a>
+          <a class="cta ghost staff-link" href="#signin">Staff sign in</a>
+        </p>
+      </div>
+    </section>
+
+    <div class="wrap stack">
+      <section id="about" data-tab="About" class="board" aria-labelledby="about-heading">
+        <header class="board-head"><h2 id="about-heading">About the centre</h2></header>
+        <p class="hint">We are the one blood service for Alderbrook and the towns around it. Volunteer donors give blood at our sessions; we split each donation into red cells, platelets and plasma, test it, and supply hospitals around the clock.</p>
+        <dl class="facts">
+          <dt>Hospital requests</dt><dd id="fact-who"></dd>
+          <dt>Privacy</dt><dd id="fact-privacy"></dd>
+          <dt>Giving blood</dt><dd id="fact-giving"></dd>
+        </dl>
+      </section>
+
+      <section id="offer" data-tab="What we offer" class="board" aria-labelledby="offer-heading">
+        <header class="board-head"><h2 id="offer-heading">What we collect and supply</h2></header>
+        <ul class="offer-grid">
+          <li><h3>Red cells</h3><p>For surgery, injury, anaemia and cancer care. Kept up to 42 days.</p></li>
+          <li><h3>Platelets</h3><p>For patients whose blood does not clot well, such as during chemotherapy. Kept 7 days.</p></li>
+          <li><h3>Plasma</h3><p>For burns, liver disease and major bleeding. Frozen and kept for a year.</p></li>
+        </ul>
+        <h3 class="sub">Who can give blood</h3>
+        <p class="hint">In general terms: adults in good health, weighing at least 50 kg, with a gap of at least 12 weeks between whole-blood donations. A nurse checks every donor privately before each donation. Join the <a href="https://carerelay-donors.vercel.app/">Donor Circle</a> to give.</p>
+        <h3 class="sub">Which groups can receive which</h3>
+        <p id="fact-compat" class="hint"></p>
+        <div class="compat-controls">
+          <div class="tabs" role="group" aria-label="Component to match">
+            <button id="compat-red_cells" class="tab" type="button" aria-pressed="true">Red cells</button>
+            <button id="compat-plasma" class="tab" type="button" aria-pressed="false">Plasma</button>
+          </div>
+          <p class="hint">Pick the recipient's group, on the left, to light up who can give.</p>
+        </div>
+        <div class="compat-layout">
+          <div class="table-scroll">
+            <table class="matrix">
+              <caption class="visually-hidden">Which donor groups each recipient group can receive</caption>
+              <thead id="compat-head"></thead>
+              <tbody id="compat-grid"></tbody>
+            </table>
+          </div>
+          <div id="compat-detail" class="compat-detail" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="visit" data-tab="Visit us" class="board facts" aria-labelledby="visit-heading">
+        <header class="board-head"><h2 id="visit-heading">Visit us</h2></header>
+        <dl>
+          <dt>Address</dt><dd id="fact-address"></dd>
+          <dt>Phone</dt><dd id="fact-phone"></dd>
+          <dt>Hours</dt><dd><span id="fact-issue"></span> <span id="fact-donors"></span></dd>
+        </dl>
+      </section>
+
+      <section id="care" data-tab="Get blood" class="board" aria-labelledby="care-heading">
+        <header class="board-head"><h2 id="care-heading">How blood reaches a patient, and how to give</h2></header>
+        <p class="hint">Patients and families never order blood from this page. Everything personal happens in your own patient hub, with CareID.</p>
+        <ol class="care-steps">
+          <li><span class="care-n">1</span><div><h3>Your doctor decides</h3><p>If you need blood, your hospital doctor asks for it. You do not need to do anything here.</p></div></li>
+          <li><span class="care-n">2</span><div><h3>The hospital asks us</h3><p>The hospital reserves the right group for you using its request reference, never your name, and a courier brings it.</p></div></li>
+          <li><span class="care-n">3</span><div><h3>Want to give instead?</h3><p>Join the Donor Circle. We call you when your group is needed, and only after you say yes.</p></div></li>
+        </ol>
+        <p class="hero-buttons">
+          <a class="cta" id="care-cta" href="https://carerelay-hub.vercel.app">Sign in with CareID at the patient hub</a>
+          <a class="cta ghost" href="https://carerelay-donors.vercel.app/">Give blood at the Donor Circle</a>
+        </p>
+      </section>
+
+      <section id="signin" data-tab="Staff sign in" data-staff-hide class="board signin" aria-labelledby="signin-heading">
+        <header class="board-head"><h2 id="signin-heading">Staff sign in</h2></header>
+        <p class="hint">For blood centre staff only. Nothing is shown until you sign in.</p>
+        <form id="staff-form" class="form">
+          <label for="staff-code">Staff code</label>
+          <input id="staff-code" name="code" type="password" maxlength="64" autocomplete="off" required>
+          <p class="hint demo-codes">Demo staff code: <code id="staff-demo-code">alderbrook-staff-demo</code></p>
+          <p id="staff-error" class="error" role="alert"></p>
+          <button type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <section id="workspace" data-tab="Blood centre workspace" data-staff-only class="board workspace" aria-labelledby="ws-heading" hidden>
+        <h2 id="ws-heading" class="visually-hidden">Blood centre workspace</h2>
+        <div id="staff-panel" class="steps" hidden>
+          <div class="ws-top">
+            <span id="staff-message" class="summary" role="status">Signed in.</span>
+            <button id="staff-lock" type="button" class="small ghost">Sign out</button>
+          </div>
+          <section data-step="request" data-title="Requests">
+            <p class="hint">A hospital asks for blood through its doctor. Enter the request exactly as the hospital sent it.</p>
+            <form id="check-form" class="form">
+              <label for="req-hospital">Hospital</label>
+              <select id="req-hospital" name="hospitalId"></select>
+              <label for="check-group">Recipient's blood group</label>
+              <select id="check-group" name="recipientGroup"></select>
+              <label for="check-component">Component</label>
+              <select id="check-component" name="component"></select>
+              <label for="check-units">Units needed</label>
+              <input id="check-units" name="units" type="number" min="1" max="10" value="2" required>
+              <label for="check-urgency">Urgency</label>
+              <select id="check-urgency" name="urgency"></select>
+              <button type="submit" class="step-next">Check stock</button>
+              <p class="step-help">Nothing is reserved yet.</p>
+            </form>
+            <details class="more">
+              <summary>Reservations made today</summary>
+              <ul id="today-list" class="today"></ul>
+              <p id="today-empty" class="hint">None yet from this browser. The centre keeps hospital reservations private.</p>
+            </details>
+          </section>
+          <section data-step="check" data-title="Check stock">
+            <div id="check-result" class="result" aria-live="polite"></div>
+            <button type="button" id="check-next" class="step-next" data-step-next="Reserve" disabled>Next: reserve or dispatch</button>
+            <p class="step-help">Stock is checked live. The hospital's laboratory makes the final crossmatch.</p>
+          </section>
+          <section data-step="reserve" data-title="Reserve or dispatch">
+            <form id="reserve-form" class="form">
+              <label for="res-hospital">Hospital</label>
+              <select id="res-hospital" name="hospitalId"></select>
+              <label for="res-reference">Request reference</label>
+              <input id="res-reference" name="requestReference" type="text" maxlength="40" placeholder="AGH-2231" autocomplete="off" required>
+              <label for="res-unit-group">Blood group of the units to send</label>
+              <select id="res-unit-group" name="unitGroup"></select>
+              <details class="more">
+                <summary>Request details (from step 1)</summary>
+                <label for="res-recipient">Recipient's blood group</label>
+                <select id="res-recipient" name="recipientGroup"></select>
+                <label for="res-component">Component</label>
+                <select id="res-component" name="component"></select>
+                <label for="res-units">Units</label>
+                <input id="res-units" name="units" type="number" min="1" max="10" value="1" required>
+                <label for="res-urgency">Urgency</label>
+                <select id="res-urgency" name="urgency"></select>
+              </details>
+              <p id="reserve-error" class="error" role="alert"></p>
+              <button type="submit" class="step-next">Reserve these units</button>
+              <p class="step-help">The units are held and the courier is planned below. Use the hospital's request reference, never a patient's name.</p>
+            </form>
+            <h3 class="sub">When would the units arrive?</h3>
+            <div class="form form-row">
+              <div><label for="plan-hospital">Hospital</label><select id="plan-hospital"></select></div>
+              <div><label for="plan-urgency">Urgency</label><select id="plan-urgency"></select></div>
+            </div>
+            <ol id="plan-timeline" class="timeline"></ol>
+            <p id="plan-route" class="route"></p>
+          </section>
+          <div class="ws-done">
+            <div id="reserve-confirmation" class="confirmation" tabindex="-1" hidden></div>
+            <button type="button" id="next-request" class="step-next" hidden>Next request</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="stock" data-tab="Stock" data-staff-only class="board" aria-labelledby="stock-heading" hidden>
+        <header class="board-head">
+          <h2 id="stock-heading">Stock</h2>
+          <p id="stock-summary" class="summary" role="status">Loading the stock…</p>
+        </header>
+        <p id="data-note" class="data-note" role="status" hidden></p>
+        <dl class="kpis">
+          <div><dt>Red cell units</dt><dd id="kpi-red">–</dd></div>
+          <div><dt>Critical lines</dt><dd id="kpi-critical">–</dd></div>
+          <div><dt>Stock version</dt><dd id="kpi-version">–</dd></div>
+          <div><dt>Source</dt><dd id="kpi-source" class="kpi-text">–</dd></div>
+        </dl>
+        <h3 class="sub">Who needs what</h3>
+        <ul id="needs-list" class="needs-list needs-inline"></ul>
+        <div class="tabs" role="group" aria-label="Component">
+          <button id="tab-red_cells" class="tab" type="button" aria-pressed="true" data-component="red_cells">Red cells</button>
+          <button id="tab-platelets" class="tab" type="button" aria-pressed="false" data-component="platelets">Platelets</button>
+          <button id="tab-plasma" class="tab" type="button" aria-pressed="false" data-component="plasma">Plasma</button>
+        </div>
+        <ul id="stock-wall" class="wall" aria-label="Units in stock for the chosen component"></ul>
+        <p class="legend"><span class="dot good"></span>Good <span class="dot low"></span>Low <span class="dot critical"></span>Critical <span class="legend-note">Fill shows units against a full shelf.</span></p>
+        <details class="ledger">
+          <summary>Stock ledger: every group and component</summary>
+          <div class="table-scroll">
+            <table class="stock">
+              <caption class="visually-hidden">Units in stock by blood group and component</caption>
+              <thead>
+                <tr><th scope="col">Group</th><th scope="col">Red cells</th><th scope="col">Platelets</th><th scope="col">Plasma</th></tr>
+              </thead>
+              <tbody id="stock-rows"></tbody>
+            </table>
+          </div>
+        </details>
+        <details class="more">
+          <summary>Reset the demo</summary>
+          <p class="hint">Stock changes when units are reserved. This puts the seeded stock back and clears today's reservations.</p>
+          <p class="form-actions"><button id="reset-demo" class="ghost" type="button">Reset demo data</button></p>
+          <p id="reset-status" class="reset-status" role="status"></p>
+        </details>
+      </section>
+
+      <section id="assistant" data-tab="Ask" class="assistant board" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the Alderbrook Blood Centre</h2>
+        <p class="st-intro">Ask what we collect and supply, who can give blood, and where to find us.</p>
+        <div class="st-chips" role="group" aria-label="Suggested questions" hidden>
+          <button type="button" class="st-chip" data-ask="What does the blood centre collect and supply?">What do you collect and supply?</button>
+          <button type="button" class="st-chip" data-ask="Who can give blood?">Who can give blood?</button>
+          <button type="button" class="st-chip" data-ask="Where is the blood centre and when is it open?">Where are you and when are you open?</button>
+        </div>
+        <details class="more">
+          <summary>How the assistant works</summary>
+          <p>The assistant explains the centre. After staff sign in it can also read the live stock, check what a recipient can safely receive, and reserve units for registered hospital staff.</p>
+          <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        </details>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Part of CareRelay, an Open Agentic Web demo. Every organisation and number here is fictional.</p>
+  </footer>
+</body>
+</html>

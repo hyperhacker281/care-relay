@@ -1,0 +1,15 @@
+.tools/
+node_modules/
+.vercel/
+*.log
+.DS_Store
+
+# Local credentials and deployment configuration.
+.env
+.env.*
+!.env.example
+
+# Local audit and browser-test output.
+gitleaks-*.json
+playwright-report/
+test-results/
