@@ -65,7 +65,7 @@ node scripts/serve-static.mjs . --port 8080
 ```
 
 Explore **What we offer**, open a department, switch between light and dark signage, then
-open the **Front desk demo**. The visible code and PINs are demo conveniences, not real
+open the **Front desk demo**. The visible code is a demo convenience, not real
 authentication. Complete a synthetic visit or create a blood request, then use **Reset demo
 data**. Changes stay in the current browser's local storage and the demo makes no core-flow
 network requests beyond its own static assets.
