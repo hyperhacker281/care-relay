@@ -10,6 +10,8 @@ fully synthetic provider demo on the local `demo` branch. All organisations and 
 are fictional. This is not medical advice, a production healthcare product, or a claim of
 HIPAA compliance.
 
+[Open the hosted provider demo](https://care-relay-demo-vert.vercel.app) · [Run it offline](#run-the-offline-provider-demo) · [Architecture](#architecture)
+
 ![Alderbrook General Hospital synthetic provider demo](docs/demo-preview.png)
 
 ## What is implemented
