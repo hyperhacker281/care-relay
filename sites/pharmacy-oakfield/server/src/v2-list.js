@@ -8,7 +8,7 @@ import { newCode } from "./codes.js";
  * notify), signed and queued in `outbound_messages`. Nothing is sent to the insurer.
  */
 export class OakfieldV2 {
-  static API_HOST = "https://carerelay-api.ritechy.com";
+  static API_HOST = "https://api.carerelay.example";
 
   static INBOX = {
     record_push: "/registry/api/records/inbox",

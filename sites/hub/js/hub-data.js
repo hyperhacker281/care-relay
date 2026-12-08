@@ -6,10 +6,10 @@
  */
 export class HubData {
   /** The public API host every provider serves under its own prefix. */
-  static API_HOST = "https://carerelay-api.ritechy.com";
+  static API_HOST = "https://api.carerelay.example";
 
   /** The registry's provider list, used by the consent gate in site.js. */
-  static PROVIDERS_URL = "https://carerelay-api.ritechy.com/registry/api/providers";
+  static PROVIDERS_URL = "https://api.carerelay.example/registry/api/providers";
 
   /** Every CareRelay site: key, name, what it does, website and network URL. */
   static SITES = [

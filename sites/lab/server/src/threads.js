@@ -15,7 +15,7 @@ import { Jws } from "./jws.js";
  */
 export class ProviderThreads {
   /** Where replies may go: the registry only, never an insurer. */
-  static REGISTRY_THREADS = "https://carerelay-api.ritechy.com/registry/api/threads/inbox";
+  static REGISTRY_THREADS = "https://api.carerelay.example/registry/api/threads/inbox";
 
   static REF = /^PT-[0-9]{1,12}$/;
   static MAX_FILE_BODY = 8 * 1024 * 1024;

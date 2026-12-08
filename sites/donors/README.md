@@ -8,7 +8,7 @@ Fictional demo, not medical advice.
 
 - Website: https://carerelay-donors.vercel.app (Vercel project `carerelay-donors`)
 - Network URL: https://carerelay-donors.vercel.app/alderbrook_donor_circle (front agent `donor_circle_assistant`)
-- API: https://carerelay-api.ritechy.com/donors/api (same-origin `/donors/api/*` via `vercel.json`)
+- API: https://api.carerelay.example/donors/api (same-origin `/donors/api/*` via `vercel.json`)
 
 ## Pages
 
@@ -67,7 +67,7 @@ call costs more than the card's token estimate.
 ### Signed hospital messages
 
 Sender check (copied from `sites/lab/server/src/jws.js`): `X-CareRelay-Provider` must be a
-`verified` provider of type `hospital` in `GET https://carerelay-api.ritechy.com/registry/api/providers`
+`verified` provider of type `hospital` in `GET https://api.carerelay.example/registry/api/providers`
 (cached 10 min), and `X-CareRelay-Signature` a compact JWS ES256 by its registered key
 (`kid` must match). Otherwise 401 (403 for another provider type, 503 if the registry is unreachable).
 

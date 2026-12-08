@@ -47,7 +47,7 @@ test("login posts to the registry, keeps the token in session storage and gives 
   const client = new CareIdClient({storage, fetchFn, now: () => now});
   const result = await client.login(" CR-1001 ", "demo-morgan");
   assert.deepEqual(result, {ok: true, patient: OK.patient, scope: OK.scope, expiresAt: OK.expiresAt});
-  assert.equal(fetchFn.calls[0].url, "https://carerelay-api.ritechy.com/registry/api/careid/login");
+  assert.equal(fetchFn.calls[0].url, "https://api.carerelay.example/registry/api/careid/login");
   assert.deepEqual(JSON.parse(fetchFn.calls[0].options.body), {patientId: "CR-1001", password: "demo-morgan"});
   assert.equal(client.getToken(), TOKEN);
   assert.deepEqual(client.authHeader(), {Authorization: `Bearer ${TOKEN}`});

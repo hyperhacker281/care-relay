@@ -1,7 +1,7 @@
 # Meridian Health Mutual's own backend: its API and its own Postgres.
 # Nothing here is shared with any other CareRelay site. No port is published: the
 # reverse proxy reaches the api service, and only the api reaches the database.
-# DB_PASSWORD and STAFF_CODE come from the deployment's environment (Coolify).
+# DB_PASSWORD and STAFF_CODE come from the deployment's environment (the deployment platform).
 #
 # DB isolation: the internal network has the fixed subnet 10.250.10.0/24, and Postgres
 # accepts TCP connections only from that subnet (its own pg_hba.conf, written at start),

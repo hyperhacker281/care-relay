@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/lab/api/:path*",
-      "destination": "https://carerelay-api.ritechy.com/lab/api/:path*"
+      "destination": "https://api.carerelay.example/lab/api/:path*"
     }
   ],
   "headers": [

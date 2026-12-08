@@ -1,12 +1,14 @@
 # CareRelay network contract
 
 Every CareRelay site is an independent organisation: its own folder (`sites/<site>/`), its own
-website (Vercel project `carerelay-<site>`), its own API and its own Postgres (Coolify app, VM),
+website (Vercel project `carerelay-<site>`), its own API and its own Postgres (the deployment platform app, VM),
 its own data structure, pages and agent network. **No site imports code or data from another
 site's folder.** Copy a pattern if you need it. What the sites share is only this contract.
 
 All organisations are fictional and live in the fictional town of Alderbrook. Demo only, no
 real brands, no country-specific systems, not medical advice. Currency: EUR (€), shown as "€12.40".
+
+`api.carerelay.example` is a placeholder: replace it with the hostname of the API you deploy.
 
 ## 1. Sites, addresses, networks
 
@@ -24,9 +26,9 @@ real brands, no country-specific systems, not medical advice. Currency: EUR (€
 | `insurer` | Meridian Health Mutual | https://carerelay-insurer.vercel.app | /insurer/api | `meridian_health_mutual` (`insurer_assistant`) |
 | `hub` | CareRelay patient hub | https://carerelay-hub.vercel.app | none (browser only) | `carerelay_patient_hub` (`care_coordinator`) |
 
-- Public API host: `https://carerelay-api.ritechy.com`. A site's server serves **under its own
+- Public API host: `https://api.carerelay.example`. A site's server serves **under its own
   prefix** (e.g. `/hospital/api/health`), no prefix stripping. The website reaches it same-origin
-  through a `vercel.json` rewrite `/<site>/api/:path*` → `https://carerelay-api.ritechy.com/<site>/api/:path*`.
+  through a `vercel.json` rewrite `/<site>/api/:path*` → `https://api.carerelay.example/<site>/api/:path*`.
 - Network URL of a site = `<origin>/<network name>` (agent-manifest.json at the site root).
 - Every server has `GET /<site>/api/health` → `{"ok":true,"service":"..."}` (200 only when its DB answers).
 
@@ -59,7 +61,7 @@ a live database and never seeds patient data.
   `scope` (array, see below), `aud` = `"carerelay"`, `iat`, `exp` (15 minutes), `jti`.
 - Scopes: `records:read` (see own records at any provider), `appointments:write`,
   `prescriptions:send`, `claims:submit`, `consent:share` (let a provider pass data to another provider).
-- Public keys: `GET https://carerelay-api.ritechy.com/registry/api/jwks` → `{"keys":[JWK...]}`
+- Public keys: `GET https://api.carerelay.example/registry/api/jwks` → `{"keys":[JWK...]}`
   (also published statically on the registry site as `/.well-known/jwks.json`).
 - Provider servers verify tokens with Node `crypto` against the JWKS (cache 10 min), check
   `iss`, `aud`, `exp`, `scope`. A request for private data **must** carry
@@ -70,7 +72,7 @@ a live database and never seeds patient data.
   provider APIs directly with it.
 
 ### 3b. Providers (organisations)
-- Each provider server owns an **ES256 key pair** (private key in Coolify env `PROVIDER_PRIVATE_JWK`,
+- Each provider server owns an **ES256 key pair** (private key in the deployment platform's environment, `PROVIDER_PRIVATE_JWK`,
   generated at deploy; the public JWK is registered in the registry DB).
 - Registry `GET /registry/api/providers` → list of
   `{ key, name, type, origin, networkUrl, apiBase, licenceId, status: "verified"|"suspended", publicJwk }`
@@ -79,7 +81,7 @@ a live database and never seeds patient data.
   JSON body plus header `X-CareRelay-Signature: <compact JWS ES256 over the exact body, kid = provider key>`
   and `X-CareRelay-Provider: <site key>`. The receiver looks the sender up in the registry,
   checks `status: "verified"` and the signature, and refuses otherwise (401).
-- Server-to-server calls use the public API host (`https://carerelay-api.ritechy.com/<site>/api/...`).
+- Server-to-server calls use the public API host (`https://api.carerelay.example/<site>/api/...`).
 
 ## 4. Cross-organisation flows
 
@@ -151,13 +153,13 @@ Service codes (shared vocabulary, used in claims and coverage):
   (postgres:16-alpine), modelled on `sites/bloodbank/server` but its own schema and code.
   DB isolation: give the internal network a fixed subnet `10.250.<N>.0/24` (N below) and make
   Postgres accept connections **only** from that subnet (custom `pg_hba.conf` via init script or
-  `command: postgres -c hba_file=...`), so the Coolify-added proxy network cannot reach it.
+  `command: postgres -c hba_file=...`), so the platform-added proxy network cannot reach it.
   The api must connect through a **network alias that exists only on the internal network**
   (`db` service: `networks: { <site>-internal: { aliases: [<site>-db] } }`, api `DB_HOST: <site>-db`);
-  the plain service name `db` resolves to the Coolify network first and is refused.
+  the plain service name `db` resolves to the deployment platform network first and is refused.
   N: registry 1, hospital 2, clinic 3, bloodbank 4, donors 5, pharmacy-linden 6,
   pharmacy-harbour 7, pharmacy-oakfield 8, lab 9, insurer 10.
-- Env from Coolify: `DB_PASSWORD`, `PROVIDER_PRIVATE_JWK` (providers), `REGISTRY_SIGNING_JWK` (registry only).
+- Env from the deployment platform: `DB_PASSWORD`, `PROVIDER_PRIVATE_JWK` (providers), `REGISTRY_SIGNING_JWK` (registry only).
   Server tests run without Postgres (in-memory repository).
 - Website store falls back to demo data with a visible note when its API is unreachable.
 - `vercel.json`: rewrite above + the static-hosting headers from the skill; `.vercelignore` with `server/` and `tests/`.
@@ -170,6 +172,6 @@ Service codes (shared vocabulary, used in claims and coverage):
 - `docs/public-keys.json`: the public ES256 JWK of every provider and the registry's CareID key
   (`kid` = `provider-<site>-2026-11` / `careid-registry-2026-11`). The registry copies it into
   its own seed (`sites/registry/server/seed/`) to fill the providers table.
-- Private keys exist only on the VM (`~/.config/carerelay/keys/`, mode 600) and in each Coolify
+- Private keys exist only in a keys directory outside the repository (mode 600) and in each deployment platform
   app's env (`PROVIDER_PRIVATE_JWK` / `REGISTRY_SIGNING_JWK`, the JSON JWK on one line). Never
   commit a private key. Tests generate their own throwaway keys.

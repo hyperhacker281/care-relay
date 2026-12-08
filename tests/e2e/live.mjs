@@ -2,7 +2,7 @@
 /**
  * Live end-to-end patient journey against the deployed CareRelay APIs.
  *
- * Usage: node tests/e2e/live.mjs [--base https://carerelay-api.ritechy.com]
+ * Usage: node tests/e2e/live.mjs [--base https://api.carerelay.example]
  *
  * Plain Node 22, no dependencies. Prints PASS/FAIL per step (with a response snippet on
  * failure) and exits 1 when any step failed. Starts with demo/clear on every site and ends
@@ -12,7 +12,7 @@
 import { createPrivateKey, generateKeyPairSync, sign as cryptoSign, randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 
-const BASE = (process.argv.includes("--base") ? process.argv[process.argv.indexOf("--base") + 1] : "https://carerelay-api.ritechy.com").replace(/\/$/, "");
+const BASE = (process.argv.includes("--base") ? process.argv[process.argv.indexOf("--base") + 1] : "https://api.carerelay.example").replace(/\/$/, "");
 const HUB = "https://carerelay-hub.vercel.app";
 const STAFF = "alderbrook-staff-demo";
 const SITES = ["registry", "clinic", "hospital", "lab", "insurer", "bloodbank", "donors", "pharmacy-linden", "pharmacy-harbour", "pharmacy-oakfield"];
@@ -132,10 +132,10 @@ function forgedSignature(body, kid) {
   return `${head}.${payload}.${b64(sig)}`;
 }
 
-/** The lab's private JWK from CARERELAY_KEYS (default ~/.config/carerelay/keys), or null. */
+/** The lab's private JWK from CARERELAY_KEYS (default a keys directory outside the repository), or null. */
 function labKey() {
   try {
-    const dir = process.env.CARERELAY_KEYS || `${process.env.HOME}/.config/carerelay/keys`;
+    const dir = process.env.CARERELAY_KEYS || `${process.env.HOME}/carerelay-keys`;
     return JSON.parse(readFileSync(`${dir}/lab.private.jwk.json`, "utf8"));
   } catch {
     return null;

@@ -119,7 +119,7 @@ export class ProviderSigner {
  * JWS (empty payload part) is accepted too.
  */
 export class SenderVerifier {
-  static PROVIDERS_URL = "https://carerelay-api.ritechy.com/registry/api/providers";
+  static PROVIDERS_URL = "https://api.carerelay.example/registry/api/providers";
   static CACHE_MS = 10 * 60 * 1000;
   /** An unknown sender refetches the list at most this often. */
   static REFETCH_MS = 60 * 1000;

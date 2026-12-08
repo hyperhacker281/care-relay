@@ -42,7 +42,7 @@ async function migrateWithRetry() {
 
 await migrateWithRetry();
 
-const host = (env.CARERELAY_API_HOST || "https://carerelay-api.ritechy.com").replace(/\/$/, "");
+const host = (env.CARERELAY_API_HOST || "https://api.carerelay.example").replace(/\/$/, "");
 const api = new InsurerApi({
   repo: repo,
   senders: new SenderVerifier({providersUrl: env.REGISTRY_PROVIDERS_URL || `${host}/registry/api/providers`}),

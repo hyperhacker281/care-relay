@@ -20,7 +20,7 @@ import { V2Seed } from "./v2-seed.js";
 export class LabV2Service {
   static LIVE = "live data from the lab's server";
 
-  static API_HOST = "https://carerelay-api.ritechy.com";
+  static API_HOST = "https://api.carerelay.example";
 
   static INBOX = {
     record_push: "/registry/api/records/inbox",

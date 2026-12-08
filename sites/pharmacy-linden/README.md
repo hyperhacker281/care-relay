@@ -11,7 +11,7 @@ medical advice. No real brands: a search for "EpiPen" finds the generic adrenali
 auto-injector.
 
 The site is independent: everything it needs is in this folder (Vercel project
-`carerelay-pharmacy-linden`, API on Coolify).
+`carerelay-pharmacy-linden`, API on the deployment platform).
 
 ## Run it
 
@@ -63,7 +63,7 @@ more than the card's token estimate.
 
 `js/dispensary-store.js`: `LiveDispensaryStore` (in a browser) reads and writes the
 pharmacy's server at the same-origin path `/pharmacy-linden/api/` (Vercel rewrites it to
-`https://carerelay-api.ritechy.com/pharmacy-linden/api/`); `DispensaryStore` is the
+`https://api.carerelay.example/pharmacy-linden/api/`); `DispensaryStore` is the
 seed data in memory and browser storage, the fallback and the store the Node tests use.
 Rules in `js/linden-rules.js` (stock from batch lines minus packs held for reserved
 prescriptions, search, slots, booking and compounding checks) are shared by the page, the

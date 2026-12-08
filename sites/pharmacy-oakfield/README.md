@@ -17,7 +17,7 @@ Oakfield is the only Alderbrook pharmacy with amoxicillin 250 mg/5 ml oral suspe
 adrenaline auto-injectors.
 
 The site is independent: everything it needs is in this folder (Vercel project
-`carerelay-pharmacy-oakfield`, API on Coolify).
+`carerelay-pharmacy-oakfield`, API on the deployment platform).
 
 ## Run it
 
@@ -59,7 +59,7 @@ shares; a call costs more than the card's estimate.
 ## Data
 
 `js/night-store.js`: `LiveNightStore` (browser) uses `/pharmacy-oakfield/api/` (Vercel
-rewrite to `https://carerelay-api.ritechy.com/pharmacy-oakfield/api/`); `NightStore` is the
+rewrite to `https://api.carerelay.example/pharmacy-oakfield/api/`); `NightStore` is the
 seed fallback and the tests' store. `js/oakfield-rules.js` is shared by page, bridge and
 server.
 

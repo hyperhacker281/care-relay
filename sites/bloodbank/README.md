@@ -72,7 +72,7 @@ CareRelay site.
 - `docker-compose.yml`: `api` (built from `server/Dockerfile`, port 8080, not published)
   and `db` (`postgres:16-alpine`, volume `bloodbank-db`, on the internal network
   `bloodbank-internal` only). Set `DB_PASSWORD` and `STAFF_CODE` (the page's demo code is `alderbrook-staff-demo`) in the deployment's environment.
-- Public address: `https://carerelay-api.ritechy.com/bloodbank/api/...`; `vercel.json`
+- Public address: `https://api.carerelay.example/bloodbank/api/...`; `vercel.json`
   rewrites `/bloodbank/api/*` there, so the browser only talks to this site.
 
 ```shell

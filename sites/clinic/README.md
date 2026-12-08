@@ -63,7 +63,7 @@ more than the card's token estimate.
 ## Backend (`server/`)
 
 The clinic's own API and Postgres. Public address
-`https://carerelay-api.ritechy.com/clinic/api/...`; `vercel.json` rewrites `/clinic/api/*`
+`https://api.carerelay.example/clinic/api/...`; `vercel.json` rewrites `/clinic/api/*`
 there.
 
 | Endpoint | Access | Does |
@@ -82,7 +82,7 @@ there.
 | `POST /clinic/api/outbound/:id/retry` | staff | send a queued or failed message again now |
 
 - **CareID**: ES256 compact JWS checked against the registry JWKS
-  (`https://carerelay-api.ritechy.com/registry/api/jwks`, cached 10 min): `iss`, `aud`
+  (`https://api.carerelay.example/registry/api/jwks`, cached 10 min): `iss`, `aud`
   `carerelay`, `exp`, `scope`. Guardians: the token's `guardian_of` and the clinic's own
   register (CR-1003 → CR-1004).
 - **Staff**: header `X-Staff-Code` = env `STAFF_CODE` (constant-time compare; 10 wrong codes
@@ -96,7 +96,7 @@ there.
   as delivered. Receivers should treat the code (`rxCode`, `orderCode`, `claimCode`) as the
   idempotency key: a retry sends the same body again.
 
-  `POST https://carerelay-api.ritechy.com/<pharmacy-key>/api/prescriptions/inbox`:
+  `POST https://api.carerelay.example/<pharmacy-key>/api/prescriptions/inbox`:
 
   ```json
   {
@@ -114,7 +114,7 @@ there.
   }
   ```
 
-  `POST https://carerelay-api.ritechy.com/lab/api/orders/inbox`:
+  `POST https://api.carerelay.example/lab/api/orders/inbox`:
 
   ```json
   {
@@ -130,7 +130,7 @@ there.
   }
   ```
 
-  `POST https://carerelay-api.ritechy.com/registry/api/basket/inbox` (replaces the old direct
+  `POST https://api.carerelay.example/registry/api/basket/inbox` (replaces the old direct
   insurer claim): `{type: "basket.add", patientId, providerRef: "WS-CL-…", serviceCode: "GP-VISIT",
   description, amountCents: 4500, serviceDate}`.
 - **Outbox**: the first send is tried at once (the answer waits up to 6 s); a failed one

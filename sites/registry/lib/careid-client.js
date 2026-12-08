@@ -23,7 +23,7 @@
  */
 export class CareIdClient {
   /** The registry's public API. */
-  static DEFAULT_API = "https://carerelay-api.ritechy.com/registry/api";
+  static DEFAULT_API = "https://api.carerelay.example/registry/api";
 
   /** The sessionStorage key. */
   static DEFAULT_KEY = "carerelay.careid";

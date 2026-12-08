@@ -2,7 +2,7 @@
 # Nothing here is shared with any other CareRelay site. No port is published: the
 # reverse proxy reaches the api service, and only the api reaches the database.
 # DB_PASSWORD, PROVIDER_PRIVATE_JWK and STAFF_CODE come from the deployment's
-# environment (Coolify), never from this file.
+# environment (the deployment platform), never from this file.
 #
 # DB isolation: the internal network has the fixed subnet 10.250.5.0/24, and Postgres
 # accepts TCP connections only from that subnet (its own pg_hba.conf, written at start),

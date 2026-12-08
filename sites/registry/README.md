@@ -172,7 +172,7 @@ Never edit `runtime/`, `alderbrook_care_registry.network.json`, `agent-mcp.json`
 
 ## Hosting
 
-`vercel.json` rewrites `/registry/api/*` to `https://carerelay-api.ritechy.com/registry/api/*`,
+`vercel.json` rewrites `/registry/api/*` to `https://api.carerelay.example/registry/api/*`,
 sends `Access-Control-Allow-Origin: *` on the public agent files and `/.well-known/jwks.json`,
 and the CSP on `runtime/sandbox-worker.js`. Nothing blocks framing of `bridge/`.
 

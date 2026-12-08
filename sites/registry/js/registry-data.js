@@ -11,7 +11,7 @@ export class RegistryData {
   static ISSUER = "https://carerelay-registry.vercel.app";
 
   /** The public API host every CareRelay server answers on. */
-  static API_HOST = "https://carerelay-api.ritechy.com";
+  static API_HOST = "https://api.carerelay.example";
 
   /** The kid of the registry's CareID signing key. */
   static CAREID_KID = "careid-registry-2026-11";

@@ -20,7 +20,7 @@ const BASE = "http://localhost:8080";
 // care v2 step 2 added find_providers, list_slots and book_slot.
 // care v2 step 4 added find_medicines.
 const CALL_BUDGET = 22000;
-const API = "https://carerelay-api.ritechy.com";
+const API = "https://api.carerelay.example";
 // A token that must never reach a prompt, a tool argument, a tool result or the log.
 const TOKEN = "synthetic-careid-token-for-tests";
 

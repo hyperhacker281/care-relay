@@ -324,7 +324,7 @@ test("claim basket: providers add bills, the patient picks, the registry signs c
   assert.equal(done.body.claimRef, "CLM-REG-0001");
   assert.equal(done.body.total, "€18.00");
   const last = sent.at(-1);
-  assert.equal(last.url, "https://carerelay-api.ritechy.com/insurer/api/claims/inbox");
+  assert.equal(last.url, "https://api.carerelay.example/insurer/api/claims/inbox");
   assert.equal(last.init.headers["x-carerelay-provider"], "registry");
   const claim = JSON.parse(last.init.body);
   assert.equal(claim.type, "claim.submit");
@@ -407,7 +407,7 @@ test("threads inbox: the insurer asks the patient for a document; the reply goes
   const reply = await call(app, "POST", `me/threads/${thread.id}/reply`, "CR-1002", {body: "Here it is.", documentId: doc.body.document.id});
   assert.equal(reply.body.forwarded, true);
   const out = sent.at(-1);
-  assert.equal(out.url, "https://carerelay-api.ritechy.com/insurer/api/threads/inbox");
+  assert.equal(out.url, "https://api.carerelay.example/insurer/api/threads/inbox");
   assert.equal(out.init.headers["x-carerelay-provider"], "registry");
   const body = JSON.parse(out.init.body);
   assert.deepEqual([body.type, body.ref, body.patientId, body.document.mime], ["doc.reply", "DR-7", "CR-1002", "application/pdf"]);

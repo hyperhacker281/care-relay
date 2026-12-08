@@ -35,7 +35,7 @@ export class InsurerV2 {
     this.base = base;
     this.repo = base.repo;
     this.signer = options.signer || null;
-    this.registryApi = (options.registryApi || "https://carerelay-api.ritechy.com/registry/api").replace(/\/$/, "");
+    this.registryApi = (options.registryApi || "https://api.carerelay.example/registry/api").replace(/\/$/, "");
     this.fetchFn = options.fetchFn || fetch;
     this.pending = Promise.resolve();
   }

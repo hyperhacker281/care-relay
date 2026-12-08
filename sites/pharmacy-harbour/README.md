@@ -12,7 +12,7 @@ real brands: "Harbour" is the shop's own label, and "EpiPen" finds the generic a
 auto-injector.
 
 The site is independent: everything it needs is in this folder (Vercel project
-`carerelay-pharmacy-harbour`, API on Coolify).
+`carerelay-pharmacy-harbour`, API on the deployment platform).
 
 ## Run it
 
@@ -59,7 +59,7 @@ key with only the reads its bridge shares; a call costs more than the card's est
 ## Data
 
 `js/shop-store.js`: `LiveShopStore` (browser) uses the same-origin `/pharmacy-harbour/api/`
-(Vercel rewrite to `https://carerelay-api.ritechy.com/pharmacy-harbour/api/`); `ShopStore`
+(Vercel rewrite to `https://api.carerelay.example/pharmacy-harbour/api/`); `ShopStore`
 is the seed fallback and the tests' store. `js/harbour-rules.js` (search, basket and order
 checks, locker times, delivery windows) is shared by page, bridge and server.
 

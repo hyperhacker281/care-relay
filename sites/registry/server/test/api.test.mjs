@@ -101,7 +101,7 @@ test("providers lists all ten listings with keys, all verified, as a plain list"
     assert.equal(listing.status, "verified");
     assert.deepEqual(listing.publicJwk, keys[listing.key]);
     assert.equal(listing.origin, `https://carerelay-${listing.key}.vercel.app`);
-    assert.equal(listing.apiBase, `https://carerelay-api.ritechy.com/${listing.key}/api`);
+    assert.equal(listing.apiBase, `https://api.carerelay.example/${listing.key}/api`);
     assert.match(listing.licenceId, /^ACR-[A-Z]{2}-\d{4}$/);
     assert.ok(listing.networkUrl.startsWith(`${listing.origin}/`));
     for (const field of ["name", "type", "verifiedSince", "kid"]) {

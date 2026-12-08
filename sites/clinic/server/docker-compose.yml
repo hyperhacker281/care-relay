@@ -2,7 +2,7 @@
 # Nothing here is shared with any other CareRelay site. No port is published: the
 # reverse proxy reaches the api service, and only the api reaches the database.
 # DB_PASSWORD, PROVIDER_PRIVATE_JWK (the clinic's private JWK, JSON on one line) and
-# STAFF_CODE come from the deployment's environment (Coolify), never from this file.
+# STAFF_CODE come from the deployment's environment (the deployment platform), never from this file.
 #
 # DB isolation: the internal network has the fixed subnet 10.250.3.0/24, and Postgres
 # accepts TCP connections only from that subnet (its own pg_hba.conf, written at start),
@@ -14,7 +14,7 @@ services:
       dockerfile: server/Dockerfile
     environment:
       # clinic-db exists only on the internal network, so the api never reaches the
-      # database through the proxy network Coolify adds (pg_hba would refuse that).
+      # database through the proxy network the deployment platform adds (pg_hba would refuse that).
       DB_HOST: clinic-db
       DB_PORT: "5432"
       DB_NAME: clinic
@@ -23,7 +23,7 @@ services:
       PROVIDER_PRIVATE_JWK: ${PROVIDER_PRIVATE_JWK:-}
       STAFF_CODE: ${STAFF_CODE:-}
       ALLOWED_ORIGINS: https://carerelay-clinic.vercel.app,https://carerelay-hub.vercel.app
-      CARERELAY_API_HOST: https://carerelay-api.ritechy.com
+      CARERELAY_API_HOST: https://api.carerelay.example
       PORT: "8080"
     expose:
       - "8080"

@@ -2,7 +2,7 @@
 # any other CareRelay site. No port is published: the reverse proxy reaches the api, and
 # only the api reaches the database, through the internal-only alias pharmacy-linden-db.
 # DB_PASSWORD, PROVIDER_PRIVATE_JWK (JSON on one line) and STAFF_CODE (demo value
-# alderbrook-staff-demo) come from the deployment environment (Coolify), never this file.
+# alderbrook-staff-demo) come from the deployment environment (the deployment platform), never this file.
 # DB isolation: the internal network has the fixed subnet 10.250.6.0/24 and Postgres
 # accepts TCP connections only from it (its own pg_hba.conf, written at start).
 services:
@@ -12,7 +12,7 @@ services:
       dockerfile: server/Dockerfile
     environment:
       # pharmacy-linden-db exists only on the internal network, so the api never reaches the
-      # database through the proxy network Coolify adds (pg_hba would refuse that).
+      # database through the proxy network the deployment platform adds (pg_hba would refuse that).
       DB_HOST: pharmacy-linden-db
       DB_PORT: "5432"
       DB_NAME: linden

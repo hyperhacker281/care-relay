@@ -8,7 +8,7 @@ import { Jws } from "./jws.js";
 export class CareIdVerifier {
   static ISSUER = "https://carerelay-registry.vercel.app";
   static AUDIENCE = "carerelay";
-  static JWKS_URL = "https://carerelay-api.ritechy.com/registry/api/jwks";
+  static JWKS_URL = "https://api.carerelay.example/registry/api/jwks";
   static CACHE_MS = 10 * 60 * 1000;
   /** Unknown kids refetch the keys at most this often. */
   static REFETCH_MS = 60 * 1000;

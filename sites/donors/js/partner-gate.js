@@ -7,7 +7,7 @@
  * Looks organisations up in the registry: GET /registry/api/providers/verify?origin=...
  */
 export class PartnerGate {
-  static VERIFY_URL = "https://carerelay-api.ritechy.com/registry/api/providers/verify";
+  static VERIFY_URL = "https://api.carerelay.example/registry/api/providers/verify";
 
   static TTL_MS = 10 * 60 * 1000;
 

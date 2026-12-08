@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/pharmacy-linden/api/:path*",
-      "destination": "https://carerelay-api.ritechy.com/pharmacy-linden/api/:path*"
+      "destination": "https://api.carerelay.example/pharmacy-linden/api/:path*"
     }
   ],
   "headers": [

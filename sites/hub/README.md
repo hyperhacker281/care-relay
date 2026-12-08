@@ -28,7 +28,7 @@ profile, `find_providers` measures distances from Alderbrook town centre (52.043
 ## CareID and privacy
 
 - `js/careid-client.js` (copied from the registry) logs in at
-  `POST https://carerelay-api.ritechy.com/registry/api/careid/login` and keeps the token in
+  `POST https://api.carerelay.example/registry/api/careid/login` and keeps the token in
   this tab's `sessionStorage` only.
 - Only `js/care-api.js` puts the token in an `Authorization` header, on provider API calls
   and the registry's own patient endpoints (`/registry/api/me/...`).
@@ -148,7 +148,7 @@ allows at most 4 partner calls per message and 1 per partner, so the instruction
 ask at most the 3 pharmacies + 1 other.
 
 `site.js` wraps `engine.onConsent`: before a card is shown it looks the partner's host up
-in `GET https://carerelay-api.ritechy.com/registry/api/providers` (cached per page). Not
+in `GET https://api.carerelay.example/registry/api/providers` (cached per page). Not
 listed, not `verified`, or registry unreachable: the call is declined, no card is shown,
 and the page says "Blocked: not verified by Alderbrook Care Registry". Verified: the card
 gets "✓ Verified by Alderbrook Care Registry (licence …)" on top. "Always allow" is kept

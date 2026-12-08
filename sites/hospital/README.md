@@ -58,7 +58,7 @@ call costs more than the card's token estimate.
 ## Backend (`server/`)
 
 The hospital's own API and Postgres. Public address
-`https://carerelay-api.ritechy.com/hospital/api/...`; `vercel.json` rewrites
+`https://api.carerelay.example/hospital/api/...`; `vercel.json` rewrites
 `/hospital/api/*` there.
 
 | Endpoint | Access | Does |
@@ -81,7 +81,7 @@ The hospital's own API and Postgres. Public address
 | `POST /hospital/api/staff/reset-demo` | staff | put this site's own tables back to the demo start in one transaction (wards, ER, amenities, slots, seeded appointments; claims and blood requests cleared) |
 
 - **CareID**: ES256 compact JWS checked against the registry JWKS
-  (`https://carerelay-api.ritechy.com/registry/api/jwks`, cached 10 min): `iss`, `aud`
+  (`https://api.carerelay.example/registry/api/jwks`, cached 10 min): `iss`, `aud`
   `carerelay`, `exp`, `scope`.
 - **Staff**: header `X-Staff-Code` = env `STAFF_CODE` (compared in constant time; 10 wrong
   codes a minute per client, then 429). Without `STAFF_CODE`, staff endpoints answer 503.

@@ -8,7 +8,7 @@ import { newCode } from "./codes.js";
  * records are returned only to the patient (CareID sub) or their guardian.
  */
 export class ClinicService {
-  static API_HOST = "https://carerelay-api.ritechy.com";
+  static API_HOST = "https://api.carerelay.example";
 
   /** How long a staff or patient answer waits for the first delivery try. */
   static DELIVERY_WAIT_MS = 6000;

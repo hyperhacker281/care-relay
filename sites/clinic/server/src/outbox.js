@@ -10,7 +10,7 @@
  * bill code as the idempotency key.
  */
 export class Outbox {
-  static API_HOST = "https://carerelay-api.ritechy.com";
+  static API_HOST = "https://api.carerelay.example";
   static MAX_ATTEMPTS = 10;
   static TIMEOUT_MS = 8000;
 

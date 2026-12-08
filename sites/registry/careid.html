@@ -104,7 +104,7 @@
     <section class="panel" aria-labelledby="dev-heading">
       <h2 id="dev-heading">For provider developers</h2>
       <ul class="plain">
-        <li>Public keys: <code>GET https://carerelay-api.ritechy.com/registry/api/jwks</code>, also at <a href=".well-known/jwks.json">/.well-known/jwks.json</a>. Cache them for 10 minutes.</li>
+        <li>Public keys: <code>GET https://api.carerelay.example/registry/api/jwks</code>, also at <a href=".well-known/jwks.json">/.well-known/jwks.json</a>. Cache them for 10 minutes.</li>
         <li>Check: <code>alg</code> ES256, <code>kid</code> in the JWKS, <code>iss</code> <code>https://carerelay-registry.vercel.app</code>, <code>aud</code> <code>carerelay</code>, <code>exp</code> in the future, and the scope you need.</li>
         <li>Browser module: copy <a href="lib/careid-client.js"><code>lib/careid-client.js</code></a> into your own site. It signs in, keeps the token in session storage and gives you <code>getToken()</code>.</li>
       </ul>
