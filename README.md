@@ -6,6 +6,8 @@ This is the **portfolio demo branch**. It has no backend, database, private infr
 
 ## Open the demo
 
+[Open the live network demo](https://care-relay-demo-git-demo-hypers-projects-e55131ba.vercel.app/) · [Run it locally](#run-locally) · [Verify the build](#verify)
+
 The root page is a **13-step interactive relay**: a patient request travels through CareID, care discovery, consent, diagnostics, three pharmacies, blood services and insurance before returning to one timeline. Play, pause, step through it, or jump between its eight chapters. Reduced-motion preferences are respected.
 
 | Route | Original site | What to try |
