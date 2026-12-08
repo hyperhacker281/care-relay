@@ -4,6 +4,8 @@ A polished, entirely synthetic hospital experience for the CareRelay portfolio. 
 is intentionally not the distributed source release: it contains one provider frontend,
 its local scenario store, and no backend, AI runtime, partner connection or live account.
 
+[Open the hosted demo](https://care-relay-demo-vert.vercel.app) · [Run it locally](#run-locally) · [Verify the claims](#verify)
+
 ![CareRelay provider demo](docs/demo-preview.png)
 
 ## Run locally
