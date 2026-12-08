@@ -1,1 +1,0 @@
-Vendored from cognizant-ai-labs/agentic-web commit c178171 (Apache-2.0). Do not edit; re-copy to update.

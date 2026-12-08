@@ -1,9 +1,0 @@
-# Only what the image needs from sites/bloodbank.
-*
-!js/blood-data.js
-!js/blood-rules.js
-!js/centre-page.js
-!server/package.json
-!server/package-lock.json
-!server/src
-!server/src/**

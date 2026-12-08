@@ -1,9 +1,0 @@
-# Only what the image needs from sites/hospital.
-*
-!js/hospital-data.js
-!js/hospital-rules.js
-!js/hospital-v2.js
-!server/package.json
-!server/package-lock.json
-!server/src
-!server/src/**

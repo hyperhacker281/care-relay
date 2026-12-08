@@ -1,7 +1,0 @@
-{
-  "protocol": "nsdeploy-agent-mcp/v1",
-  "network": "alderbrook_blood_centre",
-  "front_man": "blood_centre_assistant",
-  "available": false,
-  "reason": "This is a static bundle; a public MCP facade requires an application host."
-}

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2545">
+  <title>Alderbrook General Hospital · Synthetic CareRelay demo</title>
+  <meta name="description" content="Explore a fictional hospital and resettable local front-desk workflow. Entirely synthetic data; no remote services, patient accounts or AI keys.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="sections.js"></script>
+</head>
+<body>
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M12.5 5l7 7-7 7"/></symbol>
+      <symbol id="p-emergency" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+      <symbol id="p-cardiology" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.4 4.4 0 0 1 12 6.6a4.4 4.4 0 0 1 8.5 2.6c0 6.2-8.5 11.3-8.5 11.3z"/><path d="M5 12h3.5l1.5-2.5 2.5 5 1.5-2.5H19"/></symbol>
+      <symbol id="p-orthopaedics" viewBox="0 0 24 24" fill="currentColor"><path d="M8.6 7.2 16.8 15.4" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="5.6" cy="7.6" r="2.4"/><circle cx="7.6" cy="5.6" r="2.4"/><circle cx="16.4" cy="18.4" r="2.4"/><circle cx="18.4" cy="16.4" r="2.4"/></symbol>
+      <symbol id="p-maternity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5h16a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z"/><path d="M11.5 10.5V4a7 7 0 0 1 7.5 6.5"/><circle cx="8" cy="19.5" r="1.6"/><circle cx="15" cy="19.5" r="1.6"/></symbol>
+      <symbol id="p-paediatrics" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="6.5"/><circle cx="6.5" cy="6.5" r="2.4"/><circle cx="17.5" cy="6.5" r="2.4"/><path d="M9.5 16q2.5 1.8 5 0"/><path d="M9.7 12h.01M14.3 12h.01" stroke-width="2.6"/></symbol>
+      <symbol id="p-radiology" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M12 6v12M8 8.5h8M7.5 11.5h9M8 14.5h8"/></symbol>
+      <symbol id="p-oncology" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c-2.4 0-3.6 1.8-3.6 3.6 0 2.1 1.6 4.4 3.6 6.8 2-2.4 3.6-4.7 3.6-6.8 0-1.8-1.2-3.6-3.6-3.6z"/><path d="M10 10.4 5.2 20.6l3-.9 1.7 2.6L13 15"/><path d="M14 10.4l4.8 10.2-3-.9-1.7 2.6L11 15"/></symbol>
+      <symbol id="p-parking" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9.5 17V7h3.5a3.5 3.5 0 0 1 0 7H9.5"/></symbol>
+      <symbol id="p-cafe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v3M12 3.5v3"/></symbol>
+      <symbol id="p-chapel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v5M9.8 4.3h4.4M5 21.5V12l7-4.2 7 4.2v9.5z"/><path d="M10 21.5v-4.5a2 2 0 0 1 4 0v4.5"/></symbol>
+      <symbol id="p-interpreters" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h11v8H8l-3 3v-3H3z"/><path d="M10 15v2h6l3 3v-3h2V9h-4"/></symbol>
+      <symbol id="p-wheelchairs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4" r="1.6" fill="currentColor"/><path d="M10 7.5v5.5h5.5l2.5 6.5M10 10h5"/><path d="M7.5 10.8a5.6 5.6 0 1 0 7.4 7.2"/></symbol>
+      <symbol id="p-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a4.8 4.8 0 0 1 6.4 0"/><circle cx="12" cy="19.5" r="1.3" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="p-pharmacy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.8a4.9 4.9 0 0 1 6.9 6.9l-6.5 6.5a4.9 4.9 0 0 1-6.9-6.9z"/><path d="M6 7l7 7"/></symbol>
+      <symbol id="p-visiting" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+      <symbol id="p-staff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    </defs>
+  </svg>
+
+  <p class="demo-band" id="demo-note">Synthetic demo · fictional hospital · local browser data only · not medical advice.</p>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="4"/><path d="M9 7h4v7h6V7h4v18h-4v-7h-6v7H9z" fill="#fff"/></svg>
+        <span class="brand-text"><span class="brand-name">Alderbrook General</span><span class="brand-sub">Hospital · fictional provider</span></span>
+      </a>
+      <div class="head-actions">
+        <a class="head-link staff-link" href="#signin">Front desk demo</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark signs</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="lvl-badge">G</span> Main entrance · 1 Infirmary Road</p>
+        <h1 id="hero-heading">Care, clearly signposted.</h1>
+        <p class="lede">Explore Alderbrook General Hospital: a working provider interface with departments, clinic availability, visitor guidance and a resettable front desk.</p>
+        <p class="hero-buttons">
+          <a class="btn" href="#offer">Explore care and availability</a>
+          <a class="btn ghost staff-link" href="#signin">Open front desk demo</a>
+        </p>
+        <p class="emergency-note" id="fact-emergency"></p>
+      </div>
+      <div class="hero-stats" aria-label="Synthetic hospital status">
+        <article class="stat stat-er" id="er-card" data-level="ok">
+          <p class="stat-label">Synthetic emergency wait</p>
+          <div class="gauge-wrap">
+            <svg class="gauge" viewBox="0 0 240 130" aria-hidden="true"><path class="gauge-track" d="M20 120 A100 100 0 0 1 220 120" pathLength="100"/><path id="er-arc" class="gauge-arc" d="M20 120 A100 100 0 0 1 220 120" pathLength="100" stroke-dasharray="0 100"/></svg>
+            <p class="stat-value" id="er-wait">about 45 min</p>
+          </div>
+          <p class="stat-sub" id="er-patients">12 people waiting to be seen</p>
+          <p class="stat-foot" id="er-updated">Local synthetic snapshot</p>
+        </article>
+        <article class="stat">
+          <p class="stat-label">Beds free in this scenario</p>
+          <p class="stat-value" id="beds-free-total">—</p>
+          <p class="stat-sub" id="beds-free-note"></p>
+          <p class="stat-foot">Fictional capacity, not live hospital data.</p>
+          <a class="stat-link" href="#wards">Ward directory <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </section>
+    <p id="data-note" class="data-note" role="status"></p>
+
+    <section id="about" data-tab="About" class="panel" aria-labelledby="about-heading">
+      <div class="sign-head" style="--zone: var(--z-info)"><h2 id="about-heading">About the hospital</h2></div>
+      <p class="hint">A fictional general hospital with an emergency department, specialist clinics, wards, a children's unit and a maternity wing. Every person and measurement is synthetic.</p>
+      <h3 class="sub-sign">A provider within the full CareRelay source</h3>
+      <ul class="partners" id="partner-list"></ul>
+      <p class="hint demo-explainer">This static demo does not contact those organisations. It demonstrates the provider experience and local workflow, not a live multi-site network.</p>
+      <h3 class="sub-sign" id="wards">Ward directory</h3>
+      <p class="summary" id="beds-summary"></p>
+      <div class="building-wrap"><div id="building"></div><ol class="legend"><li><span class="swatch occ-0"></span>More room available</li><li><span class="swatch occ-1"></span>Filling</li><li><span class="swatch occ-2"></span>Nearly full</li><li><span class="swatch occ-3"></span>No beds free</li></ol></div>
+      <div id="bed-board" class="bed-board"></div>
+      <details class="wards"><summary>Ward measurements</summary><div class="table-scroll"><table class="grid"><thead><tr><th>Ward</th><th>Type</th><th>Total</th><th>Occupied</th><th>Cleaning</th><th>Free</th></tr></thead><tbody id="ward-rows"></tbody></table></div></details>
+    </section>
+
+    <section id="offer" data-tab="Care & availability" class="panel" aria-labelledby="offer-heading">
+      <div class="sign-head" style="--zone: var(--z-cardiology)"><h2 id="offer-heading">What we offer</h2></div>
+      <p class="hint">Choose a department for its location, specialists and languages. Search fictional clinic times below; searching never books or sends information.</p>
+      <form id="slot-form" class="form form-inline availability-form">
+        <div class="field"><label for="slot-department">Department</label><select id="slot-department"></select></div>
+        <div class="field"><label for="slot-date">Date (optional)</label><input id="slot-date" type="date"></div>
+        <div class="field"><label for="slot-language">Language (optional)</label><input id="slot-language" type="text" placeholder="For example, Polish" maxlength="60"></div>
+        <button type="submit">Find synthetic times</button>
+      </form>
+      <p id="booking-note" class="hint"></p>
+      <div id="slot-result" class="result" role="status" aria-live="polite"></div>
+      <ul class="departments" id="department-list"></ul>
+      <div class="dept-panel" id="dept-panel" role="region" aria-live="polite" aria-label="Department details" hidden></div>
+      <h3 class="sub-sign">Visitor guide</h3>
+      <ul class="amenities" id="amenity-list"></ul>
+    </section>
+
+    <section id="visit" data-tab="Visit us" class="panel facts" aria-labelledby="visit-heading">
+      <div class="sign-head" style="--zone: var(--z-oncology)"><h2 id="visit-heading">Visit us</h2></div>
+      <dl><dt>Address</dt><dd id="fact-address"></dd><dt>Phone</dt><dd id="fact-phone"></dd><dt>Visiting</dt><dd id="fact-visiting"></dd></dl>
+      <h3 class="sub-sign"><svg class="picto" aria-hidden="true"><use href="#p-visiting"/></svg> Visiting hours by ward</h3>
+      <dl class="visiting" id="visiting-list"></dl>
+    </section>
+
+    <section id="care" data-tab="Try the workflow" class="panel" aria-labelledby="care-heading">
+      <div class="sign-head" style="--zone: var(--z-orthopaedics)"><h2 id="care-heading">Try the provider workflow</h2></div>
+      <p class="hint">A safe, three-step tour using invented appointments. No sign-in service, patient hub or real clinical record is involved.</p>
+      <ol class="care-steps">
+        <li><span class="care-n">1</span><div><h3>Open the front desk</h3><p>Use the visible demo code to inspect three synthetic appointments.</p></div></li>
+        <li><span class="care-n">2</span><div><h3>Change the scenario</h3><p>Update the fictional emergency wait, complete a visit or record a local blood request.</p></div></li>
+        <li><span class="care-n">3</span><div><h3>Reset and repeat</h3><p>Restore the original appointments and clear every local bill and request made during your tour.</p></div></li>
+      </ol>
+      <p class="hero-buttons"><a class="btn" href="#signin">Open front desk demo</a></p>
+      <dl class="facts-list"><dt>Booking</dt><dd id="fact-booking"></dd><dt>Insurance</dt><dd id="fact-insurance"></dd><dt>Insurer fixture</dt><dd id="insurer-list"></dd></dl>
+    </section>
+
+    <section id="signin" data-tab="Front desk demo" data-staff-hide class="panel signin" aria-labelledby="signin-heading">
+      <div class="sign-head" style="--zone: var(--z-staff)"><svg class="picto" aria-hidden="true"><use href="#p-staff"/></svg><h2 id="signin-heading">Front desk demo</h2></div>
+      <p class="hint">This visible code is a demonstration convenience, not authentication. Only synthetic records already in this page are shown.</p>
+      <form id="staff-form" class="form signin-form">
+        <div class="field"><label for="staff-code">Front-desk demo code</label><input id="staff-code" name="code" type="password" maxlength="64" autocomplete="off" required></div>
+        <p class="hint demo-codes">Demo code: <code id="staff-demo-code"></code></p>
+        <p id="staff-error" class="error" role="alert"></p>
+        <button type="submit">Open synthetic workspace</button>
+      </form>
+    </section>
+
+    <section id="frontdesk" data-tab="Front desk" data-staff-only="desk" class="panel staff" aria-labelledby="staff-heading" hidden>
+      <div class="sign-head" style="--zone: var(--z-staff)"><svg class="picto" aria-hidden="true"><use href="#p-staff"/></svg><h2 id="staff-heading">Front desk · local scenario</h2></div>
+      <div id="staff-panel" class="steps" hidden>
+        <p id="staff-message" class="notice" role="status"></p>
+        <div class="staff-buttons"><button type="button" id="staff-refresh" class="quiet">Refresh local view</button><button type="button" id="staff-close" class="quiet">Close workspace</button></div>
+        <details class="more" open><summary>Appointments: complete a synthetic visit</summary><div class="table-scroll"><table class="grid"><thead><tr><th scope="col">Appointment</th><th scope="col">Synthetic patient</th><th scope="col">When</th><th scope="col">Clinic</th><th scope="col">Status</th><th scope="col">Complete</th></tr></thead><tbody id="staff-appointments"></tbody></table></div></details>
+        <details class="more" open><summary>Update the public status scenario</summary>
+          <form id="status-form" class="form form-inline">
+            <div class="field"><label for="status-wait">Wait in minutes</label><input id="status-wait" type="number" min="0" max="480" value="75" required></div>
+            <div class="field"><label for="status-patients">People waiting</label><input id="status-patients" type="number" min="0" max="200" value="8" required></div>
+            <button type="submit">Update synthetic status</button>
+          </form>
+          <p class="hint">Updates the status board above. It does not send data to a hospital.</p>
+        </details>
+        <details class="more"><summary>Local claim list</summary><div class="table-scroll"><table class="grid"><thead><tr><th scope="col">Synthetic bill</th><th scope="col">Synthetic patient</th><th scope="col">Services</th><th scope="col">Total</th><th scope="col">Storage</th></tr></thead><tbody id="staff-claims"></tbody></table></div></details>
+        <details class="more"><summary>Local blood requests</summary>
+          <form id="blood-form" class="form form-inline">
+            <div class="field"><label for="blood-group">Blood group</label><select id="blood-group" name="bloodGroup"></select></div>
+            <div class="field"><label for="blood-component">Component</label><select id="blood-component" name="component"></select></div>
+            <div class="field"><label for="blood-units">Units</label><input id="blood-units" name="units" type="number" min="1" max="20" value="2" required></div>
+            <div class="field"><label for="blood-urgency">Urgency</label><select id="blood-urgency" name="urgency"></select></div>
+            <div class="field"><label for="blood-ward">Ward</label><select id="blood-ward" name="wardId"></select></div>
+            <button type="submit">Record local request</button>
+          </form>
+          <p id="blood-error" class="error" role="alert"></p>
+          <p class="hint">Requests remain in this browser. No donor organisation or blood centre is contacted.</p>
+          <div class="table-scroll"><table class="grid"><thead><tr><th scope="col">Reference</th><th scope="col">Blood</th><th scope="col">Urgency</th><th scope="col">Needed by</th><th scope="col">Delivery</th></tr></thead><tbody id="staff-blood"></tbody></table></div>
+        </details>
+        <details class="more" open><summary>Reset demo data</summary><p class="hint">Restore the three synthetic appointments and original status, and remove local bills and blood requests. Reloading alone preserves your scenario.</p><button type="button" id="staff-reset" class="danger">Reset demo data</button></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer"><p>CareRelay portfolio provider demo. Every organisation, person and number is fictional. Nothing here is medical advice or a production healthcare service.</p></footer>
+</body>
+</html>

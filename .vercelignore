@@ -1,4 +1,3 @@
-sites/*/server/
-sites/*/tests/
 tests/
-.docs/
+scripts/
+README.md

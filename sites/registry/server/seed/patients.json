@@ -1,6 +1,0 @@
-[
-  {"id": "CR-1001", "name": "Alex Morgan", "dob": "1984-03-12", "guardianOf": [], "demoPassword": "demo-morgan"},
-  {"id": "CR-1002", "name": "Sam Lee", "dob": "1991-07-30", "guardianOf": [], "demoPassword": "demo-lee"},
-  {"id": "CR-1003", "name": "Maria Rossi", "dob": "1958-11-02", "guardianOf": ["CR-1004"], "demoPassword": "demo-rossi"},
-  {"id": "CR-1004", "name": "Jonas Weber", "dob": "2015-05-21", "guardianOf": [], "demoPassword": "demo-weber"}
-]
