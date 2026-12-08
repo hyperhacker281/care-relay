@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>CareRelay — Care, handed on.</title>
+  <title>CareRelay — Care, connected.</title>
   <meta name="description" content="An interactive, synthetic CareRelay demo: follow one patient request through eleven care organisations, then try every original site yourself.">
   <meta name="theme-color" content="#f6efe5">
   <link rel="icon" href="/hub/favicon.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="edition">A working network, not a slide deck.</p>
-        <h1 id="hero-title">Care,<br>handed on.</h1>
+        <h1 id="hero-title">Care,<br>connected.</h1>
         <p class="lede">One patient question. Eleven organisations. See exactly which agent speaks to which, what they exchange, and where the patient says yes.</p>
         <div class="hero-actions">
           <a class="primary" href="#relay">Follow one request <span aria-hidden="true">↓</span></a>
@@ -43,14 +43,14 @@
       <div class="hero-art" aria-hidden="true">
         <div class="letter-line">CareID</div>
         <div class="letter-line">Consent</div>
-        <div class="letter-line">Hand-off</div>
+        <div class="letter-line">Continuity</div>
         <span class="hero-stamp">11 sites<br>one origin</span>
       </div>
     </section>
 
     <section class="relay-section" id="relay" aria-labelledby="relay-title">
       <div class="section-intro">
-        <p class="chapter-label">The featured hand-off</p>
+        <p class="chapter-label">The featured journey</p>
         <h2 id="relay-title">“I’ve had chest pain<br>since this morning.”</h2>
         <p>The patient hub cannot diagnose Maria. It can use the network around her: find care, gather exactly the records she permits, prepare tests and medicines, and ask her insurer the right question.</p>
       </div>
@@ -59,7 +59,7 @@
         <div class="map-panel">
           <div class="panel-bar">
             <span class="live-dot" aria-hidden="true"></span>
-            <span id="relay-status">Ready to follow the request</span>
+            <span id="relay-status">Self-running tour · 13 exchanges</span>
             <span class="step-count"><strong id="step-now">00</strong> / <span id="step-all">13</span></span>
           </div>
           <div id="relay-map" class="relay-map" role="img" aria-label="Network map. The care coordinator in the patient hub passes a request between ten provider agents.">
@@ -67,11 +67,11 @@
           </div>
           <div class="map-caption" aria-live="polite">
             <span class="caption-label" id="caption-from">Patient</span>
-            <p id="caption-text">Press play to watch Maria’s request move through the network.</p>
+            <p id="caption-text">Maria’s request starts moving through the network automatically.</p>
           </div>
           <div class="relay-controls" aria-label="Walkthrough controls">
-            <button type="button" id="relay-play" class="play-button">Play the relay <span aria-hidden="true">▶</span></button>
-            <button type="button" id="relay-next" class="quiet-button">Next hand-off</button>
+            <button type="button" id="relay-play" class="play-button">Play the tour <span aria-hidden="true">▶</span></button>
+            <button type="button" id="relay-next" class="quiet-button">Next step</button>
             <button type="button" id="relay-reset" class="quiet-button" aria-label="Restart the relay">Restart</button>
           </div>
           <div class="progress-track" id="progress-track" aria-hidden="true"></div>
@@ -85,7 +85,7 @@
           <p class="patient-question">Chest pain since 07:40. Her usual prescription is due, and Luca has a paediatric appointment too.</p>
           <div class="transcript-head"><span>Agent-to-agent transcript</span><span>synthetic exchange</span></div>
           <ol class="transcript" id="transcript" aria-live="polite">
-            <li class="transcript-empty" id="transcript-empty">Each hand-off will appear here, with the request and the result.</li>
+            <li class="transcript-empty" id="transcript-empty">Each exchange will appear here, with the request and the result.</li>
           </ol>
         </aside>
       </div>
@@ -100,7 +100,7 @@
         <li data-act="7"><button type="button"><span>07</span><strong>Cover</strong><small>Claims + approval</small></button></li>
         <li data-act="8"><button type="button"><span>08</span><strong>One view</strong><small>Patient timeline</small></button></li>
       </ol>
-      <p class="map-explanation">This is a scripted illustration of the protocol. The full static sites below use bundled sample data and real client-side controls—not video mockups.</p>
+      <p class="map-explanation">The tour runs on its own as you arrive, and repeats. Pause it or step through each exchange whenever you like. The full sites below use bundled sample data and real client-side controls—not video mockups.</p>
     </section>
 
     <section class="consent-section" id="consent" aria-labelledby="consent-title">

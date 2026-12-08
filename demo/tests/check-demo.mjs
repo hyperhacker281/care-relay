@@ -41,11 +41,17 @@ try {
     }
   });
   await page.goto("http://127.0.0.1:4173/", {waitUntil: "networkidle"});
-  assert.equal(await page.locator("h1").innerText(), "Care,\nhanded on.");
+  assert.equal(await page.locator("h1").innerText(), "Care,\nconnected.");
   await page.screenshot({path: path.join(OUT, "landing-desktop.png"), fullPage: true});
-  await page.getByRole("button", {name: "Next hand-off"}).click();
-  await page.getByRole("button", {name: "Next hand-off"}).click();
-  assert.equal(await page.locator(".message").count(), 2);
+  // The tour must begin without a click once the map is in view.
+  await page.locator(".relay-shell").scrollIntoViewIfNeeded();
+  await page.waitForSelector(".message", {timeout: 8000});
+  await page.getByRole("button", {name: /Pause/}).click();
+  assert.ok((await page.locator(".message").count()) >= 1, "automatic tour produced no messages");
+  await page.locator('#chapter-strip [data-act="1"] button').click();
+  await page.waitForFunction(() => document.querySelectorAll(".message").length === 1);
+  await page.getByRole("button", {name: "Next step"}).click();
+  await page.waitForFunction(() => document.querySelectorAll(".message").length === 2);
   assert.match(await page.locator("#caption-text").innerText(), /free slots/);
   await page.screenshot({path: path.join(OUT, "relay-active.png"), fullPage: true});
   await page.locator("#grant-approve").click();

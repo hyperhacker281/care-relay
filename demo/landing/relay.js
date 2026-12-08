@@ -1,6 +1,7 @@
-// One request, shown as a sequence of agent-to-agent hand-offs.
-// This page illustrates the protocol with fixed synthetic messages. The actual site
-// workflows are available in /hub/ and the ten provider folders, not simulated here.
+// One patient request travelling through the care network as a continuous,
+// self-running agent-to-agent exchange. The tour starts on its own when it
+// comes into view and repeats gently, so a visitor can simply watch.
+// The real site workflows live in /hub/ and the ten provider folders.
 (() => {
   "use strict";
 
@@ -47,13 +48,17 @@
   const next = document.getElementById("relay-next");
   const reset = document.getElementById("relay-reset");
   const shell = document.querySelector(".relay-shell");
+  const caption = document.querySelector(".map-caption");
   const transcript = document.getElementById("transcript");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const packet = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  const trails = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  trails.setAttribute("id", "network-trails");
   let current = -1;
   let playing = false;
   let generation = 0;
   let started = false;
+  let auto = true;
 
   /**
    * @param {string} name
@@ -72,6 +77,7 @@
   function drawMap() {
     const ring = element("ellipse", {cx: 380, cy: 320, rx: 278, ry: 244, class: "net-ring"});
     svg.appendChild(ring);
+    svg.appendChild(trails);
     Object.entries(NODES).forEach(([key, node]) => {
       if (key === "hub") return;
       const edge = element("path", {d: `M380 323 L${node.x} ${node.y}`, class: "net-edge", id: `edge-${key}`});
@@ -121,6 +127,11 @@
     });
   }
 
+  /** @param {string} label @param {string} glyph */
+  function setPlayLabel(label, glyph) {
+    play.innerHTML = `${label} <span aria-hidden="true">${glyph}</span>`;
+  }
+
   /** Draw this step immediately; animate only its packet when motion is welcome. */
   function renderStep(index) {
     const step = STEPS[index];
@@ -129,12 +140,27 @@
     document.querySelectorAll(".net-node").forEach((node) => node.classList.remove("active"));
     document.getElementById(`node-${step.from}`).classList.add("active");
     document.getElementById(`node-${step.to}`).classList.add("active");
-    document.querySelectorAll(".moving-edge").forEach((edge) => edge.remove());
-    const edge = element("path", {d: route(step.from, step.to), class: "net-edge active moving-edge"});
-    svg.insertBefore(edge, document.getElementById("node-hub"));
+    // Keep the journey visible: earlier routes fade into a quiet trail.
+    document.querySelectorAll(".moving-edge").forEach((edge) => {
+      edge.classList.remove("active", "moving-edge");
+      edge.classList.add("trail");
+      edge.style.strokeDashoffset = "";
+    });
+    const edge = element("path", {d: route(step.from, step.to), pathLength: "1", class: "net-edge active moving-edge"});
+    trails.appendChild(edge);
+    if (!reduced.matches) {
+      edge.style.strokeDasharray = "1";
+      edge.style.strokeDashoffset = "1";
+      requestAnimationFrame(() => {
+        edge.style.strokeDashoffset = "0";
+      });
+    }
     document.getElementById("step-now").textContent = String(index + 1).padStart(2, "0");
     document.getElementById("caption-from").textContent = `${names[step.from]} → ${names[step.to]}`;
     document.getElementById("caption-text").textContent = step.text;
+    caption.classList.remove("caption-in");
+    void caption.offsetWidth;
+    caption.classList.add("caption-in");
     document.getElementById("relay-status").textContent = `Part ${step.act} of 8 · ${document.querySelector(`[data-act="${step.act}"] strong`).textContent}`;
     markChapter(step.act);
     document.querySelectorAll(".progress-tick").forEach((tick, tickIndex) => {
@@ -168,14 +194,17 @@
     const pathLength = edge.getTotalLength();
     return new Promise((resolve) => {
       const start = performance.now();
-      const duration = 850;
+      const duration = 950;
       const move = (now) => {
         if (generation !== thisGeneration) {
           resolve();
           return;
         }
         const progress = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - progress, 3);
+        // Ease in and out, so the packet leaves and arrives without a jolt.
+        const eased = progress < 0.5
+          ? 4 * progress * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
         const position = edge.getPointAtLength(pathLength * eased);
         packet.setAttribute("cx", position.x);
         packet.setAttribute("cy", position.y);
@@ -198,69 +227,103 @@
   /** Stop, but preserve the current place in the story. */
   function pause() {
     playing = false;
-    shell.classList.remove("is-playing");
-    play.innerHTML = `${current < 0 ? "Play the relay" : "Continue"} <span aria-hidden="true">▶</span>`;
+    shell.classList.remove("is-playing", "is-complete");
+    setPlayLabel(current < 0 ? "Play the tour" : "Continue", "▶");
   }
 
-  /** Play from here to the end, or replay after a complete run. */
-  async function run() {
-    if (current >= STEPS.length - 1) clear();
-    if (playing) return;
-    playing = true;
-    const token = ++generation;
-    shell.classList.add("is-playing");
-    play.innerHTML = `Pause <span aria-hidden="true">Ⅱ</span>`;
-    while (playing && current < STEPS.length - 1 && generation === token) {
-      await renderStep(current + 1);
-      if (!(await wait(reduced.matches ? 1600 : 2450, token))) return;
-    }
-    if (current >= STEPS.length - 1 && generation === token) {
-      pause();
-      play.innerHTML = `Replay the relay <span aria-hidden="true">↻</span>`;
-      document.getElementById("relay-status").textContent = "Complete · every organisation has answered";
-    }
-  }
-
-  /** Restore the quiet map. */
-  function clear() {
-    generation += 1;
+  /** Rebuild the quiet map without touching the surrounding page. */
+  function resetDom() {
     current = -1;
-    pause();
-    play.innerHTML = `Play the relay <span aria-hidden="true">▶</span>`;
     transcript.replaceChildren();
     const empty = document.createElement("li");
     empty.className = "transcript-empty";
     empty.id = "transcript-empty";
-    empty.textContent = "Each hand-off will appear here, with the request and the result.";
+    empty.textContent = "Each exchange will appear here, with the request and the result.";
     transcript.appendChild(empty);
-    document.querySelectorAll(".net-node.active, .moving-edge").forEach((node) => {
-      node.classList.remove("active");
-      if (node.classList.contains("moving-edge")) node.remove();
-    });
+    document.querySelectorAll(".net-node.active").forEach((node) => node.classList.remove("active"));
+    trails.replaceChildren();
     document.querySelectorAll("#chapter-strip li").forEach((item) => item.classList.remove("active"));
     document.querySelectorAll(".progress-tick").forEach((tick) => tick.classList.remove("done", "current"));
     packet.setAttribute("opacity", "0");
     document.getElementById("step-now").textContent = "00";
     document.getElementById("caption-from").textContent = "Patient";
-    document.getElementById("caption-text").textContent = "Press play to watch Maria’s request move through the network.";
-    document.getElementById("relay-status").textContent = "Ready to follow the request";
+    document.getElementById("caption-text").textContent = "Maria’s request starts moving through the network automatically.";
+    document.getElementById("relay-status").textContent = "Self-running tour · 13 exchanges";
+  }
+
+  /** A soft crossfade between loops, so the story never snaps back. */
+  async function softReset() {
+    generation += 1;
+    playing = false;
+    shell.classList.remove("is-playing", "is-complete");
+    shell.classList.add("is-resetting");
+    await new Promise((resolve) => setTimeout(resolve, reduced.matches ? 20 : 380));
+    resetDom();
+    shell.classList.remove("is-resetting");
+  }
+
+  /** Play from here to the end, then start a fresh, unhurried loop. */
+  async function run() {
+    if (playing) return;
+    if (current >= STEPS.length - 1) await softReset();
+    playing = true;
+    auto = true;
+    const token = ++generation;
+    shell.classList.add("is-playing");
+    shell.classList.remove("is-complete");
+    setPlayLabel("Pause tour", "Ⅱ");
+    while (playing && current < STEPS.length - 1 && generation === token) {
+      await renderStep(current + 1);
+      if (generation !== token) return;
+      if (!(await wait(reduced.matches ? 2600 : 2650, token))) return;
+    }
+    if (generation !== token) return;
+    playing = false;
+    shell.classList.remove("is-playing");
+    shell.classList.add("is-complete");
+    document.getElementById("relay-status").textContent = "Complete · every organisation has answered · the tour will repeat";
+    setPlayLabel("Replay the tour", "↻");
+    if (!auto) return;
+    if (!(await wait(3600, token))) return;
+    if (!auto || generation !== token) return;
+    await softReset();
+    run();
   }
 
   drawMap();
   const track = document.getElementById("progress-track");
   STEPS.forEach(() => track.appendChild(Object.assign(document.createElement("span"), {className: "progress-tick"})));
-  play.addEventListener("click", () => (playing ? pause() : run()));
-  next.addEventListener("click", async () => {
-    pause();
-    generation += 1;
-    if (current < STEPS.length - 1) await renderStep(current + 1);
+  play.addEventListener("click", () => {
+    if (playing) {
+      auto = false;
+      pause();
+    } else {
+      run();
+    }
   });
-  reset.addEventListener("click", clear);
+  next.addEventListener("click", async () => {
+    auto = false;
+    generation += 1;
+    playing = false;
+    shell.classList.remove("is-playing", "is-complete");
+    if (current < STEPS.length - 1) await renderStep(current + 1);
+    setPlayLabel("Continue", "▶");
+  });
+  reset.addEventListener("click", async () => {
+    auto = true;
+    await softReset();
+    run();
+  });
   document.querySelectorAll("#chapter-strip li").forEach((item) => {
-    item.querySelector("button").addEventListener("click", () => {
-      clear();
+    item.querySelector("button").addEventListener("click", async () => {
+      auto = false;
+      generation += 1;
+      playing = false;
       const index = STEPS.findIndex((step) => step.act === Number(item.dataset.act));
-      if (index >= 0) renderStep(index);
+      if (index < 0) return;
+      await softReset();
+      renderStep(index);
+      setPlayLabel("Continue", "▶");
     });
   });
   document.getElementById("grant-approve").addEventListener("click", (event) => {
@@ -269,17 +332,25 @@
     document.getElementById("grant-result").textContent = "GR-7K2QXM approved · three items · expires tomorrow at 09:00.";
   });
 
-  // Start when the map actually enters view, once. Scrolling away pauses politely;
-  // reduced-motion visitors get the same story entirely under their own control.
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting && !started && !reduced.matches) {
-        started = true;
-        run();
-      } else if (!entry.isIntersecting && playing) {
-        pause();
-      }
-    });
-  }, {threshold: 0.3});
-  observer.observe(shell);
+  // The tour begins when the map comes into view, then keeps its own pace.
+  // Pausing is always one explicit click away, and reduced-motion visitors see
+  // the same exchange with the travelling packet stilled.
+  const start = () => {
+    if (started) return;
+    started = true;
+    run();
+  };
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          start();
+          observer.disconnect();
+        }
+      });
+    }, {threshold: 0.25});
+    observer.observe(shell);
+  } else {
+    start();
+  }
 })();
