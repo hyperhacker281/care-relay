@@ -1,0 +1,11 @@
+.git
+.gitignore
+.vercel
+Dockerfile
+dist
+node_modules
+demo-results
+.env
+.env.*
+!.env.example
+*.log

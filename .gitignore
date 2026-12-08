@@ -13,3 +13,5 @@ node_modules/
 gitleaks-*.json
 playwright-report/
 test-results/
+dist/
+demo-results/

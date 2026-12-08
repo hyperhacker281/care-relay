@@ -1,172 +1,141 @@
 # CareRelay
 
-**A provider-centred prototype for consent-aware coordination across independent care
-services.** CareRelay explores how a patient hub, hospital, clinic, pharmacies, laboratory,
-blood centre, donor circle, insurer and trust registry could exchange only the information
-needed for a task—without turning one static website into the owner of the whole network.
+**A consent-aware care network you can actually explore.** Follow one synthetic patient request between agents, then open eleven original care websites under a single origin.
 
-The repository contains the complete prototype source on `main` and a deliberately smaller,
-fully synthetic provider demo on the local `demo` branch. All organisations and activity
-are fictional. This is not medical advice, a production healthcare product, or a claim of
-HIPAA compliance.
+This is the **portfolio demo branch**. It has no backend, database, private infrastructure, required API key or real patient data. All organisations, accounts and clinical activity are fictional. This is an engineering prototype, not medical advice or a production healthcare product.
 
-[Open the hosted provider demo](https://care-relay-demo-vert.vercel.app) · [Run it offline](#run-the-offline-provider-demo) · [Architecture](#architecture)
+## Open the demo
 
-![Alderbrook General Hospital synthetic provider demo](docs/demo-preview.png)
+The root page is a **13-step interactive relay**: a patient request travels through CareID, care discovery, consent, diagnostics, three pharmacies, blood services and insurance before returning to one timeline. Play, pause, step through it, or jump between its eight chapters. Reduced-motion preferences are respected.
 
-## What is implemented
+| Route | Original site | What to try |
+| --- | --- | --- |
+| `/` | Network walkthrough | Animated agent-to-agent transcript and interactive consent card |
+| `/hub/` | CareRelay Patient Hub | CareID sign-in, next steps, visits, family records, grants and claims |
+| `/registry/` | Alderbrook Care Registry | Provider verification, CareID and sharing registry |
+| `/hospital/` | Alderbrook General Hospital | Departments, specialists, beds and appointment workflows |
+| `/clinic/` | Willow Street Family Clinic | GP visits, prescriptions and test orders |
+| `/lab/` | Clearpath Diagnostics | Tests, fasting slots, home collection and reports |
+| `/pharmacy-linden/` | Linden Pharmacy | Compounding, counselling and local stock |
+| `/pharmacy-harbour/` | Harbourside Chemist | Delivery, lockers and click-and-collect |
+| `/pharmacy-oakfield/` | Oakfield 24h Pharmacy | Overnight care and emergency supply |
+| `/bloodbank/` | Alderbrook Blood Centre | Component stock and hospital blood supply |
+| `/donors/` | Alderbrook Donor Circle | Donor eligibility, matching and donation visits |
+| `/insurer/` | Meridian Health Mutual | Coverage, claims and pre-approval decisions |
 
-- **Eleven distinct static frontends:** patient hub, trust registry, hospital, clinic,
-  blood centre, donor circle, laboratory, insurer and three pharmacies.
-- **Ten native Node 22 APIs:** every organisation except the browser-only patient hub has
-  its own `server/` manifest, in-memory test repository, PostgreSQL repository and Compose
-  topology. The APIs use only the pinned `pg` runtime dependency.
-- **Local-data page fallbacks:** provider pages can render their fictional organisation
-  data when an API is unavailable. The hosted portfolio demo uses this approach only—there
-  is no hidden hosted database.
-- **Care workflows in source:** appointment and slot reads, staff workspaces, prescribing,
-  referrals, diagnostic orders, blood requests, prescription routing, claim baskets and
-  insurer rules. Exact behavior and endpoint shapes are documented beside each site.
-- **Agent runtime source:** each original site includes its generated agent manifest and a
-  vendored browser runtime for visitor-configured AI providers and cross-site action
-  bridges. This is prototype machinery, not a requirement for the offline portfolio demo.
-- **Resettable synthetic demo:** the `demo` branch turns the hospital into a responsive,
-  keyboard-navigable provider site with department details, visitor information, local
-  front-desk activity and a reset control. It needs no account, API key or remote service.
+Every provider page retains its own design and client-side interactions. A small **CareRelay** tab returns to the network map. No site is an iframe of another.
 
-## Architecture
+### Start with this account
 
 ```text
-Browser-only patient hub ── CareID token ──▶ provider API ──▶ that provider's PostgreSQL
-        │                                      │
-        │ consent-gated public action calls    │ signed server-to-server messages
-        ▼                                      ▼
-Independent static provider sites         registry / another provider API
-        │                                      │
-        └── optional visitor AI runtime        └── outbox and delivery status
+CareID:   CR-1003
+Password: demo-rossi
 ```
 
-Each organisation owns a folder, UI, API and database schema. Sites share conventions and
-message contracts rather than importing one another's runtime data. Public bridge reads
-and private patient API calls are different trust paths; see
-[Privacy and security notes](docs/privacy-and-security.md).
+Maria Rossi has a dependant (Luca), a clinic prescription, a lab result, a pending sharing request, an insurer message and a prepared claim basket. `CR-1001 / demo-morgan` is a second independent account. Try the tabs **Home**, **Visits**, **My records** and **Claims**. Both passwords are public demo fixtures, not credentials.
 
-**Verification scope:** the source describes the intended distributed design. This release
-does not claim that every cross-site journey, external AI provider, deployment or delivery
-integration was retested end to end. The hosted demo is explicitly one local provider site,
-not a live multi-site network.
+## What runs where
 
-## Run the offline provider demo
+```text
+                           / (network map + relay)
+                                   │
+             ┌─────────────────────┴─────────────────────┐
+             │                                           │
+     /hub/   original patient hub               /hospital/ … ten providers
+             │                                           │
+   same-origin /<org>/api/…                      local sample stores
+             │                                           │
+   in-browser fixture network                     client-side controls
+             │                                           │
+             └──────────── no live backend ──────────────┘
+```
 
-Use Node 22. No install, environment variables, database or AI key is needed.
+- `scripts/build-demo.mjs` copies only browser files from `sites/<key>/` to `dist/<key>/`.
+- The ten provider sites use their existing **local sample-data stores**. The optional live-store probe is disabled in the built output, so no eight-second timeout or unavailable-data warning interrupts the demo.
+- `demo/static/demo-api.js` answers the hub’s same-origin API paths with sample records. It supports the demo sign-ins, patient and dependant switching, care reads, profile/grant/basket views, common writes, finders and slots. Demo answers appear with current-relative dates.
+- The hub’s agent manifest uses the runtime’s **deterministic browser mock**, never an external model provider. This mock does not provide open-ended clinical intelligence. An **AI provider key is not included or required** for ordinary page workflows.
+- The landing relay is an explicit scripted protocol illustration, not a claim that a live clinical network is running.
+- The only third-party assets are the original Google Fonts stylesheets and font files. Application data and sample API responses stay in the browser.
+
+## Run locally
+
+No dependencies are needed to build. Node 22 or 24 works.
 
 ```bash
 git switch demo
-node scripts/serve-static.mjs . --port 8080
-# open http://127.0.0.1:8080/
+node scripts/build-demo.mjs
+node scripts/serve-static.mjs dist --port 8080
+# Open http://127.0.0.1:8080/
 ```
 
-Explore **What we offer**, open a department, switch between light and dark signage, then
-open the **Front desk demo**. The visible code is a demo convenience, not real
-authentication. Complete a synthetic visit or create a blood request, then use **Reset demo
-data**. Changes stay in the current browser's local storage and the demo makes no core-flow
-network requests beyond its own static assets.
-
-Return to the full source with:
+Or keep the VM clean and use Docker:
 
 ```bash
-git switch main
+git switch demo
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp \
+  -v "$PWD:/app" -w /app node:24-alpine node scripts/build-demo.mjs
+
+docker build -f demo/Dockerfile -t carerelay-demo .
+docker run --rm -p 8080:8080 carerelay-demo
+# Open http://127.0.0.1:8080/
 ```
 
-## Explore the original hospital source
+The Docker image contains only the generated static site and a small unprivileged server. It has no secrets, package installation or outbound client.
 
-From `main`, this renders the hospital's static content and its established public-data
-fallback. Unlike the `demo` branch, the original page retains its agent runtime, partner
-links and same-origin API probing; staff workspaces require their native backend.
+## Verify
+
+Run the dependency-free build and JavaScript checks in Docker:
 
 ```bash
-node scripts/serve-static.mjs sites/hospital --port 8081
-# open http://127.0.0.1:8081/
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp \
+  -v "$PWD:/app" -w /app node:24-alpine \
+  sh -c 'node scripts/build-demo.mjs && node --check demo/static/demo-api.js && node --check demo/landing/relay.js'
 ```
 
-The optional native hospital API requires Node 22, Docker Compose and a local database
-password. Its server tests use an in-memory repository and do not require PostgreSQL.
+The Playwright smoke test launches the built static site, checks the relay at desktop and mobile widths, loads all eleven sites, signs in with CareID, opens the core tabs, loads sample data across ten organisations, and fails on an uncaught browser error or a non-font external request.
 
 ```bash
-cd sites/hospital/server
-npm ci
-npm test
-cp .env.example .env       # fill DB_PASSWORD and optional settings locally; never commit .env
-docker compose --env-file .env up --build
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp \
+  -e PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+  -v "$PWD:/app" -w /app mcr.microsoft.com/playwright:v1.49.1-noble \
+  sh -c 'npm install --prefix /tmp/pw --no-package-lock --no-audit --no-fund playwright@1.49.1 && node demo/tests/check-demo.mjs'
 ```
 
-Compose deliberately publishes no API or database host port. Attach your own local reverse
-proxy to the Compose `default` network, or add a loopback-only API port mapping when you
-need to exercise it from the host. Leave signing keys unset to inspect the API without
-sending signed messages; outbound registry/donor URLs must be configured only for systems
-you intend to test. Keep `ALLOWED_ORIGINS` appropriate to your local client.
+Screenshots are written to `demo-results/` (gitignored). Original source/API test suites remain available on `main`; this branch intentionally deploys none of those backends.
 
-Other provider backends follow the same `npm ci && npm test` and Compose pattern. Consult
-`SITE=<name>` paths below and each site's README for endpoints and site-specific variables.
-Every `server/.env.example` is placeholder-only; empty values are not credentials.
+## Deploy to Vercel
 
-## Tests
+Connect the repository and select the **`demo`** branch. `vercel.json` supplies all settings:
 
-Node 22 is required by every API manifest. From the repository root:
-
-```bash
-# Static hospital page, browser stores and action-bridge unit tests (no services needed).
-node --test "sites/hospital/tests/*.test.mjs"
-
-# Native hospital API tests using the in-memory repository.
-(cd sites/hospital/server && npm ci && npm test)
-
-# All ten native API suites.
-for site in registry hospital clinic bloodbank donors lab insurer \
-  pharmacy-linden pharmacy-harbour pharmacy-oakfield; do
-  (cd "sites/$site/server" && npm ci && npm test) || exit 1
-done
-
-# Check generated agent-network files against their HOCON sources.
-node vendor/agentify-website/scripts/build_network.mjs \
-  sites/hospital/alderbrook_general_hospital.hocon \
-  --manifest sites/hospital/agent-manifest.json --check
-```
-
-The standalone portfolio browser check lives on `demo` and covers static asset loading,
-department interaction, front-desk sign-in, a synthetic write, reset and blocked outbound
-requests. See the demo README for its command. Do not use `tests/e2e/live.mjs` against a
-deployment you do not own; it is a live-environment test harness, not the offline check.
-
-## Repository map
-
-| Path | Contents |
+| Setting | Value |
 | --- | --- |
-| `sites/hub/` | Browser-only patient hub and CareID session logic |
-| `sites/registry/` | Provider registry, verification and CareID token source |
-| `sites/hospital/` | Alderbrook General Hospital site, staff flows and API |
-| `sites/clinic/` | Willow Street Family Clinic |
-| `sites/bloodbank/`, `sites/donors/` | Blood inventory, reservations and donor requests |
-| `sites/pharmacy-*/` | Three independent pharmacy experiences and APIs |
-| `sites/lab/`, `sites/insurer/` | Diagnostics and patient-submitted coverage workflows |
-| `sites/*/server/` | Native Node 22 HTTP API, PostgreSQL adapter, tests and Compose file |
-| `sites/*/runtime/` | Generated/vendored optional agent browser runtime |
-| `docs/` | Architecture contracts, design notes, public verification keys and audit notes |
-| `vendor/agentify-website/` | Vendored agent tooling and its own Apache-2.0 notice |
-| `scripts/serve-static.mjs` | Dependency-free local static server with JS/MJS MIME types |
-| `tests/e2e/` | Original live-environment harness; not used by the offline demo |
+| Build command | `node scripts/build-demo.mjs` |
+| Output directory | `dist` |
+| Install command | None |
+| Environment variables | None |
+| Serverless functions | None |
 
-## Deployment and safety boundaries
+Pushing `demo` creates the complete site as one static deployment. Batch changes before pushing if using a deployment-limited plan. `main` retains the source and API projects and has automatic deployment disabled.
 
-- Automatic Vercel deployment from `main` is disabled in root `vercel.json`; individual
-  source-site configs also keep deployment disabled and exclude native servers/tests.
-- `demo` has a separate root `vercel.json` for static files. It has no server directory,
-  API rewrite, live hub link, visitor AI key field or private-host configuration.
-- Do not point the demo at the native backend. Run backends only in an environment you
-  control, with explicit credentials, origin allow-lists and outbound destinations.
-- No root open-source licence is asserted here. Vendored third-party notices remain in
-  place; review them separately before redistribution.
+## Repository map (this branch)
 
-All patient names, account IDs, staff PINs and clinical activity are synthetic fixtures.
-The software has not been certified for clinical, security, privacy, accessibility or
-production use.
+| Path | Purpose |
+| --- | --- |
+| `demo/landing/` | Network-map landing page, responsive styling and relay animation |
+| `demo/static/demo-api.js` | Browser-local sample network used by the original hub |
+| `demo/static/ribbon.js` | Way back to the map from provider sites |
+| `demo/tests/check-demo.mjs` | Playwright smoke checks and browser screenshots |
+| `demo/Dockerfile` | Reproducible Docker build and unprivileged static runtime |
+| `scripts/build-demo.mjs` | Single-origin static assembly, exclusions and local-data patches |
+| `sites/` | Original eleven frontends and full prototype server source |
+| `scripts/serve-static.mjs` | Dependency-free local development server |
+
+## Privacy and scope
+
+- No Tailscale, private hosts, deployment credentials, hospital systems or real accounts are used.
+- Do not put private configuration, API keys or real medical records in this branch.
+- The native backend source is retained for study under `sites/*/server/`, but is excluded from the built and deployed static site. It requires a separately configured local PostgreSQL environment and is **not** part of this demo.
+- Consent cards and sample writes demonstrate the interaction contract; they are not production security guarantees or clinical validation.
+- No open-source licence is asserted by this release. Third-party and vendored notices remain in place.
+
+All patients, organisations, phone numbers, email addresses and clinical records are synthetic fixtures.
