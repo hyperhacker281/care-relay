@@ -5,12 +5,12 @@ services.** CareRelay explores how a patient hub, hospital, clinic, pharmacies, 
 blood centre, donor circle, insurer and trust registry could exchange only the information
 needed for a task—without turning one static website into the owner of the whole network.
 
-The repository contains the complete prototype source on `main` and a deliberately smaller,
-fully synthetic provider demo on the local `demo` branch. All organisations and activity
-are fictional. This is not medical advice, a production healthcare product, or a claim of
-HIPAA compliance.
+The repository contains the complete prototype source on `main` and a complete,
+fully synthetic single-origin network demo on the separate `demo` branch. All organisations
+and activity are fictional. This is not medical advice, a production healthcare product,
+or a claim of HIPAA compliance.
 
-[Open the hosted provider demo](https://care-relay-demo-vert.vercel.app) · [Run it offline](#run-the-offline-provider-demo) · [Architecture](#architecture)
+[Open the complete live network demo](https://care-relay-demo-git-demo-hypers-projects-e55131ba.vercel.app/) · [Run it offline](#run-the-offline-network-demo) · [Demo branch guide](https://github.com/hyperhacker281/care-relay/tree/demo)
 
 ![Alderbrook General Hospital synthetic provider demo](docs/demo-preview.png)
 
@@ -30,9 +30,9 @@ HIPAA compliance.
 - **Agent runtime source:** each original site includes its generated agent manifest and a
   vendored browser runtime for visitor-configured AI providers and cross-site action
   bridges. This is prototype machinery, not a requirement for the offline portfolio demo.
-- **Resettable synthetic demo:** the `demo` branch turns the hospital into a responsive,
-  keyboard-navigable provider site with department details, visitor information, local
-  front-desk activity and a reset control. It needs no account, API key or remote service.
+- **Interactive network demo:** the `demo` branch preserves all eleven frontends under
+  one origin and adds a 13-step agent-to-agent relay, responsive consent illustration and
+  browser-local patient-hub sample data. It needs no backend, account or real AI key.
 
 ## Architecture
 
@@ -52,25 +52,27 @@ and private patient API calls are different trust paths; see
 [Privacy and security notes](docs/privacy-and-security.md).
 
 **Verification scope:** the source describes the intended distributed design. This release
-does not claim that every cross-site journey, external AI provider, deployment or delivery
-integration was retested end to end. The hosted demo is explicitly one local provider site,
-not a live multi-site network.
+does not claim that every cross-site journey, external AI provider or delivery integration
+was retested end to end. The hosted demo is static and single-origin: its walkthrough is an
+illustration, its provider workflows use sample stores, and its hub answers sample API paths
+inside the browser. It is not a live clinical network or an open-ended AI service.
 
-## Run the offline provider demo
+## Run the offline network demo
 
-Use Node 22. No install, environment variables, database or AI key is needed.
+The demo requires no environment variables, database or AI key. Build it with Docker:
 
 ```bash
 git switch demo
-node scripts/serve-static.mjs . --port 8080
+docker build -f demo/Dockerfile -t carerelay-demo .
+docker run --rm -p 127.0.0.1:8080:8080 carerelay-demo
 # open http://127.0.0.1:8080/
 ```
 
-Explore **What we offer**, open a department, switch between light and dark signage, then
-open the **Front desk demo**. The visible code is a demo convenience, not real
-authentication. Complete a synthetic visit or create a blood request, then use **Reset demo
-data**. Changes stay in the current browser's local storage and the demo makes no core-flow
-network requests beyond its own static assets.
+The home page plays the relay and links to every original site. For the full patient story,
+open `/hub/` and use **CR-1003 / demo-rossi**, or **CR-1001 / demo-morgan**. These are public
+sample credentials, not accounts. Explore visits, records, grants and claims, then open the
+provider sites to try their local sample-data controls. The [demo branch README](https://github.com/hyperhacker281/care-relay/tree/demo)
+documents the build, local Node alternative and Playwright verification suite.
 
 Return to the full source with:
 
@@ -133,10 +135,11 @@ node vendor/agentify-website/scripts/build_network.mjs \
   --manifest sites/hospital/agent-manifest.json --check
 ```
 
-The standalone portfolio browser check lives on `demo` and covers static asset loading,
-department interaction, front-desk sign-in, a synthetic write, reset and blocked outbound
-requests. See the demo README for its command. Do not use `tests/e2e/live.mjs` against a
-deployment you do not own; it is a live-environment test harness, not the offline check.
+The `demo` branch's Playwright smoke test covers the relay at desktop and phone widths,
+all eleven sites, CareID sign-in, the main patient tabs, sample-data loading across ten
+organisations, and non-font external-request isolation. See the [demo branch guide](https://github.com/hyperhacker281/care-relay/tree/demo#verify)
+for its Docker command. Do not use `tests/e2e/live.mjs` against a deployment you do not own;
+it is a live-environment test harness, not the offline check.
 
 ## Repository map
 
