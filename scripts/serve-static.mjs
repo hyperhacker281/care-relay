@@ -7,6 +7,7 @@ const args = process.argv.slice(2);
 const portFlag = args.indexOf("--port");
 const port = Number(portFlag >= 0 ? args[portFlag + 1] : 8080);
 const root = path.resolve(args[0] && !args[0].startsWith("--") ? args[0] : ".");
+const host = process.env.HOST || "127.0.0.1";
 const mime = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
@@ -54,6 +55,6 @@ const server = http.createServer(async (request, response) => {
     response.writeHead(404, {"content-type": "text/plain; charset=utf-8"}).end("Not found");
   }
 });
-server.listen(port, "127.0.0.1", () => {
-  console.log(`Static site: http://127.0.0.1:${port}/ (serving ${root})`);
+server.listen(port, host, () => {
+  console.log(`Static site: http://${host}:${port}/ (serving ${root})`);
 });

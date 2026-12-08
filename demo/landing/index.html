@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CareRelay — Care, connected.</title>
+  <meta name="description" content="An interactive, synthetic CareRelay demo: follow one patient request through eleven care organisations, then try every original site yourself.">
+  <meta name="theme-color" content="#f6efe5">
+  <link rel="icon" href="/hub/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/relay.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the walkthrough</a>
+  <header class="mast">
+    <a class="wordmark" href="/" aria-label="CareRelay home">
+      <svg viewBox="0 0 40 32" aria-hidden="true"><circle cx="13" cy="16" r="9"/><circle cx="27" cy="16" r="9"/></svg>
+      <span>CareRelay</span>
+    </a>
+    <nav aria-label="On this page">
+      <a href="#relay">The relay</a>
+      <a href="#consent">Consent</a>
+      <a href="#sites">All 11 sites</a>
+    </nav>
+    <a class="mast-cta" href="/hub/">Open patient hub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="edition">A working network, not a slide deck.</p>
+        <h1 id="hero-title">Care,<br>connected.</h1>
+        <p class="lede">One patient question. Eleven organisations. See exactly which agent speaks to which, what they exchange, and where the patient says yes.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#relay">Follow one request <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="/hub/">Try the patient hub</a>
+        </div>
+        <p class="fiction-note">A fictional Alderbrook. Synthetic patients only. Every interaction below runs in this browser; there is no live API.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="letter-line">CareID</div>
+        <div class="letter-line">Consent</div>
+        <div class="letter-line">Continuity</div>
+        <span class="hero-stamp">11 sites<br>one origin</span>
+      </div>
+    </section>
+
+    <section class="relay-section" id="relay" aria-labelledby="relay-title">
+      <div class="section-intro">
+        <p class="chapter-label">The featured journey</p>
+        <h2 id="relay-title">“I’ve had chest pain<br>since this morning.”</h2>
+        <p>The patient hub cannot diagnose Maria. It can use the network around her: find care, gather exactly the records she permits, prepare tests and medicines, and ask her insurer the right question.</p>
+      </div>
+
+      <div class="relay-shell">
+        <div class="map-panel">
+          <div class="panel-bar">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="relay-status">Self-running tour · 13 exchanges</span>
+            <span class="step-count"><strong id="step-now">00</strong> / <span id="step-all">13</span></span>
+          </div>
+          <div id="relay-map" class="relay-map" role="img" aria-label="Network map. The care coordinator in the patient hub passes a request between ten provider agents.">
+            <svg id="network-svg" viewBox="0 0 760 650" aria-hidden="true"></svg>
+          </div>
+          <div class="map-caption" aria-live="polite">
+            <span class="caption-label" id="caption-from">Patient</span>
+            <p id="caption-text">Maria’s request starts moving through the network automatically.</p>
+          </div>
+          <div class="relay-controls" aria-label="Walkthrough controls">
+            <button type="button" id="relay-play" class="play-button">Play the tour <span aria-hidden="true">▶</span></button>
+            <button type="button" id="relay-next" class="quiet-button">Next step</button>
+            <button type="button" id="relay-reset" class="quiet-button" aria-label="Restart the relay">Restart</button>
+          </div>
+          <div class="progress-track" id="progress-track" aria-hidden="true"></div>
+        </div>
+
+        <aside class="message-panel" aria-label="Messages between agents">
+          <div class="patient-request">
+            <div class="patient-avatar" aria-hidden="true">MR</div>
+            <div><strong>Maria Rossi</strong><span>CareID CR-1003 · synthetic patient</span></div>
+          </div>
+          <p class="patient-question">Chest pain since 07:40. Her usual prescription is due, and Luca has a paediatric appointment too.</p>
+          <div class="transcript-head"><span>Agent-to-agent transcript</span><span>synthetic exchange</span></div>
+          <ol class="transcript" id="transcript" aria-live="polite">
+            <li class="transcript-empty" id="transcript-empty">Each exchange will appear here, with the request and the result.</li>
+          </ol>
+        </aside>
+      </div>
+
+      <ol class="chapter-strip" id="chapter-strip" aria-label="The eight parts of the relay">
+        <li data-act="1"><button type="button"><span>01</span><strong>Trust</strong><small>CareID + registry</small></button></li>
+        <li data-act="2"><button type="button"><span>02</span><strong>Find care</strong><small>Hospital + clinic</small></button></li>
+        <li data-act="3"><button type="button"><span>03</span><strong>Consent</strong><small>Chosen records only</small></button></li>
+        <li data-act="4"><button type="button"><span>04</span><strong>Diagnostics</strong><small>Orders + results</small></button></li>
+        <li data-act="5"><button type="button"><span>05</span><strong>Medicines</strong><small>Three pharmacies</small></button></li>
+        <li data-act="6"><button type="button"><span>06</span><strong>Blood</strong><small>Stock + donors</small></button></li>
+        <li data-act="7"><button type="button"><span>07</span><strong>Cover</strong><small>Claims + approval</small></button></li>
+        <li data-act="8"><button type="button"><span>08</span><strong>One view</strong><small>Patient timeline</small></button></li>
+      </ol>
+      <p class="map-explanation">The tour runs on its own as you arrive, and repeats. Pause it or step through each exchange whenever you like. The full sites below use bundled sample data and real client-side controls—not video mockups.</p>
+    </section>
+
+    <section class="consent-section" id="consent" aria-labelledby="consent-title">
+      <div class="consent-copy">
+        <p class="chapter-label">The rule at every hop</p>
+        <h2 id="consent-title">The network asks.<br>The patient decides.</h2>
+        <p>A doctor’s agent can request a record. It cannot decide to read it. A grant names the organisation, purpose, exact items and expiry; the patient can stop sharing. The hub keeps a visible sharing log.</p>
+        <ul class="consent-rules">
+          <li><strong>Scoped</strong>Two conditions and a lab report—not the whole history.</li>
+          <li><strong>Expiring</strong>A 24-hour grant for this visit, not permanent access.</li>
+          <li><strong>Visible</strong>Every organisation contacted is named in the log.</li>
+        </ul>
+      </div>
+      <div class="grant-wrap">
+        <article class="grant-card" id="grant-card">
+          <div class="grant-top"><span>Sharing request</span><code>GR-7K2QXM</code></div>
+          <h3>Willow Street Family Clinic</h3>
+          <p class="grant-purpose">Medicine review on 1 December</p>
+          <div class="grant-items">
+            <label><input type="checkbox" checked disabled><span><strong>Type 2 diabetes</strong><small>condition · verified</small></span></label>
+            <label><input type="checkbox" checked disabled><span><strong>Metformin 500 mg</strong><small>medicine · verified</small></span></label>
+            <label><input type="checkbox" checked disabled><span><strong>HbA1c report</strong><small>lab report · 1 document</small></span></label>
+          </div>
+          <div class="grant-expiry"><span>Access ends</span><strong>Tomorrow, 09:00</strong></div>
+          <button type="button" id="grant-approve">Approve these three items</button>
+          <p class="grant-result" id="grant-result" aria-live="polite">Nothing is shared until the patient approves.</p>
+        </article>
+        <div class="grant-shadow" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="sites-section" id="sites" aria-labelledby="sites-title">
+      <div class="section-intro wide">
+        <p class="chapter-label">The complete network</p>
+        <h2 id="sites-title">Eleven original sites.<br>One address.</h2>
+        <p>Open any organisation. Its own visual identity, sample records and interactions are preserved; the small CareRelay tab brings you back here.</p>
+      </div>
+      <div class="site-register">
+        <a class="site-row hub-row" href="/hub/"><span class="site-dot"></span><strong>Patient hub</strong><span>Home, assistant, visits, records and claims</span><code>/hub/</code><span class="open-label">Open <b aria-hidden="true">↗</b></span></a>
+        <a class="site-row registry-row" href="/registry/"><span class="site-dot"></span><strong>Alderbrook Care Registry</strong><span>CareID, provider verification and sharing grants</span><code>/registry/</code><span class="open-label">Open <b aria-hidden="true">↗</b></span></a>
+        <a class="site-row hospital-row" href="/hospital/"><span class="site-dot"></span><strong>Alderbrook General Hospital</strong><span>Departments, beds, specialists and appointments</span><code>/hospital/</code><span class="open-label">Open <b aria-hidden="true">↗</b></span></a>
+        <a class="site-row clinic-row" href="/clinic/"><span class="site-dot"></span><strong>Willow Street Family Clinic</strong><span>GP visits, prescriptions and diagnostic orders</span><code>/clinic/</code><span class="open-label">Open <b aria-hidden="true">↗</b></span></a>
+        <a class="site-row lab-row" href="/lab/"><span class="site-dot"></span><strong>Clearpath Diagnostics</strong><span>Tests, fasting slots, home collection and reports</span><code>/lab/</code><span class="open-label">Open <b aria-hidden="true">↗</b></span></a>
+        <a class="site-row linden-row" href="/pharmacy-linden/"><span class="site-dot"></span><strong>Linden Pharmacy</strong><span>Compounding, counselling and prescription stock</span><code>/pharmacy-linden/</code><span class="open-label">Open <b aria-hidden="true">↗</b></span></a>
+        <a class="site-row harbour-row" href="/pharmacy-harbour/"><span class="site-dot"></span><strong>Harbourside Chemist</strong><span>Home delivery, lockers and click-and-collect</span><code>/pharmacy-harbour/</code><span class="open-label">Open <b aria-hidden="true">↗</b></span></a>
+        <a class="site-row oakfield-row" href="/pharmacy-oakfield/"><span class="site-dot"></span><strong>Oakfield 24h Pharmacy</strong><span>Overnight opening and emergency supply</span><code>/pharmacy-oakfield/</code><span class="open-label">Open <b aria-hidden="true">↗</b></span></a>
+        <a class="site-row bloodbank-row" href="/bloodbank/"><span class="site-dot"></span><strong>Alderbrook Blood Centre</strong><span>Blood components, stock and hospital supply</span><code>/bloodbank/</code><span class="open-label">Open <b aria-hidden="true">↗</b></span></a>
+        <a class="site-row donors-row" href="/donors/"><span class="site-dot"></span><strong>Alderbrook Donor Circle</strong><span>Donor eligibility, matching and donation visits</span><code>/donors/</code><span class="open-label">Open <b aria-hidden="true">↗</b></span></a>
+        <a class="site-row insurer-row" href="/insurer/"><span class="site-dot"></span><strong>Meridian Health Mutual</strong><span>Coverage, claims and pre-approval decisions</span><code>/insurer/</code><span class="open-label">Open <b aria-hidden="true">↗</b></span></a>
+      </div>
+      <div class="demo-login">
+        <div><span>Start with a complete patient story</span><strong>CR-1003 <i>/</i> demo-rossi</strong></div>
+        <p>Maria’s account includes her dependant Luca, a prescription, a lab result, a sharing request and a claim basket. <strong>CR-1001 / demo-morgan</strong> works too.</p>
+        <a href="/hub/">Sign in with CareID <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="build-section" aria-labelledby="build-title">
+      <div class="build-copy">
+        <p class="chapter-label">No magic endpoint</p>
+        <h2 id="build-title">Static files.<br>Real controls.</h2>
+        <p>The demo build places the eleven original frontends under one origin. Their local sample stores power provider workflows. The hub’s cross-organisation calls are answered by a transparent, in-browser fixture layer.</p>
+        <p>No hospital, insurer, model provider or account is contacted. Demo edits belong to this browser tab and reset on reload.</p>
+      </div>
+      <div class="code-sheet">
+        <div class="code-head"><span>Same protocol, local answers</span><code>demo-api.js</code></div>
+        <pre><code>Patient hub
+  └─ /hospital/api/appointments
+       ├─ signed with CareID
+       ├─ recorded in sharing log
+       └─ answered by sample data
+
+Patient consent required
+       before any record is shared.</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="wordmark" href="/"><svg viewBox="0 0 40 32" aria-hidden="true"><circle cx="13" cy="16" r="9"/><circle cx="27" cy="16" r="9"/></svg><span>CareRelay</span></a>
+    <p>A fictional care network for engineering demonstration. Not medical advice. No real patient data.</p>
+    <a href="#main">Back to the top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
